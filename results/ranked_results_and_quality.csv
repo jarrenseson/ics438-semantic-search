@@ -1,0 +1,201 @@
+rank,question_id,title,similarity,configuration,query,token_f1,bertscore_f1,rouge_l_f1
+1,20061970,Python unique values in a list,0.8567059,Title only,How can I keep only the unique items in a Python list?,0.5555555555555556,0.8946555,0.4444444444444444
+2,39748350,Python remove duplicates from the list?,0.8387723,Title only,How can I keep only the unique items in a Python list?,0.3333333333333333,0.89431036,0.2222222222222222
+3,9180940,How to get rid of repetitive elements in a Python list?,0.8330412,Title only,How can I keep only the unique items in a Python list?,0.43478260869565216,0.93396354,0.43478260869565216
+4,21634650,Python: separating a list by unique values,0.8192133,Title only,How can I keep only the unique items in a Python list?,0.42105263157894735,0.8948573,0.21052631578947367
+5,26417670,"Finding unique entries, using a list. Python",0.81032676,Title only,How can I keep only the unique items in a Python list?,0.42105263157894735,0.89504904,0.3157894736842105
+6,33171410,find unique value from python list,0.79791695,Title only,How can I keep only the unique items in a Python list?,0.3333333333333333,0.8819018,0.3333333333333333
+7,2849450,How to remove duplicates from a list?,0.78991294,Title only,How can I keep only the unique items in a Python list?,0.3157894736842105,0.91748947,0.3157894736842105
+8,10370750,Removing duplicate elements from a List,0.7787298,Title only,How can I keep only the unique items in a Python list?,0.2222222222222222,0.8852198,0.2222222222222222
+9,33551570,How to show only unique values in a list?,0.76924455,Title only,How can I keep only the unique items in a Python list?,0.5714285714285714,0.94824624,0.5714285714285714
+10,4343560,Remove duplicates from list,0.7673925,Title only,How can I keep only the unique items in a Python list?,0.125,0.86722076,0.125
+1,9180940,How to get rid of repetitive elements in a Python list?,0.81040007,80% title + 20% body,How can I keep only the unique items in a Python list?,0.43478260869565216,0.93396354,0.43478260869565216
+2,20061970,Python unique values in a list,0.7937958,80% title + 20% body,How can I keep only the unique items in a Python list?,0.5555555555555556,0.8946555,0.4444444444444444
+3,33171410,find unique value from python list,0.77543426,80% title + 20% body,How can I keep only the unique items in a Python list?,0.3333333333333333,0.8819018,0.3333333333333333
+4,39748350,Python remove duplicates from the list?,0.7737596,80% title + 20% body,How can I keep only the unique items in a Python list?,0.3333333333333333,0.89431036,0.2222222222222222
+5,21634650,Python: separating a list by unique values,0.7593214,80% title + 20% body,How can I keep only the unique items in a Python list?,0.42105263157894735,0.8948573,0.21052631578947367
+6,9936840,Unique lists from a list,0.7399771,80% title + 20% body,How can I keep only the unique items in a Python list?,0.35294117647058826,0.87725383,0.35294117647058826
+7,6685710,Deleting repeats in a list python,0.73891044,80% title + 20% body,How can I keep only the unique items in a Python list?,0.4444444444444444,0.8783122,0.3333333333333333
+8,26417670,"Finding unique entries, using a list. Python",0.7377695,80% title + 20% body,How can I keep only the unique items in a Python list?,0.42105263157894735,0.89504904,0.3157894736842105
+9,15604040,Remove near-duplicate elements in Python list while preserving variables,0.7256281,80% title + 20% body,How can I keep only the unique items in a Python list?,0.2727272727272727,0.8750164,0.2727272727272727
+10,2849450,How to remove duplicates from a list?,0.72525275,80% title + 20% body,How can I keep only the unique items in a Python list?,0.3157894736842105,0.91748947,0.3157894736842105
+1,1459150,"How to undo ""git commit --amend"" done instead of ""git commit""",0.74170315,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.34782608695652173,0.8709424,0.34782608695652173
+2,11149020,"After using git commit -a, how to revert it back",0.741606,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.2727272727272727,0.87313557,0.18181818181818182
+3,18027410,Remove previous commit from git while keeping latest changes?,0.7379347,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.9043998,0.2857142857142857
+4,22254300,How can I edit a previous commit and without erasing the commits ahead of it in git?,0.7324647,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.3448275862068966,0.91632605,0.27586206896551724
+5,35734830,I made mistakes and want to simply go back a few commits on Git,0.7123298,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.15384615384615385,0.86530364,0.15384615384615385
+6,18008460,Git revert lastet commit,0.6970692,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.25,0.83493364,0.25
+7,14078820,how to undo git add before commit,0.6939846,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.42105263157894735,0.8931206,0.42105263157894735
+8,6794110,git revert back to certain commit,0.6917757,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.2222222222222222,0.85324806,0.2222222222222222
+9,22682870,Git - Undo pushed commits,0.6883249,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.25,0.8521849,0.125
+10,4795600,Reverting part of a commit with git,0.68769157,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.21052631578947367,0.86168796,0.10526315789473684
+1,22254300,How can I edit a previous commit and without erasing the commits ahead of it in git?,0.7861446,Title only,How can I undo my last Git commit while keeping my edits?,0.3448275862068966,0.91632605,0.27586206896551724
+2,35734830,I made mistakes and want to simply go back a few commits on Git,0.7825078,Title only,How can I undo my last Git commit while keeping my edits?,0.15384615384615385,0.86530364,0.15384615384615385
+3,18027410,Remove previous commit from git while keeping latest changes?,0.7785486,Title only,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.9043998,0.2857142857142857
+4,11149020,"After using git commit -a, how to revert it back",0.75583816,Title only,How can I undo my last Git commit while keeping my edits?,0.2727272727272727,0.87313557,0.18181818181818182
+5,1459150,"How to undo ""git commit --amend"" done instead of ""git commit""",0.7517361,Title only,How can I undo my last Git commit while keeping my edits?,0.34782608695652173,0.8709424,0.34782608695652173
+6,29862310,Git: how to go back to a previous commit,0.7486216,Title only,How can I undo my last Git commit while keeping my edits?,0.2857142857142857,0.88204575,0.19047619047619047
+7,4795600,Reverting part of a commit with git,0.7303931,Title only,How can I undo my last Git commit while keeping my edits?,0.21052631578947367,0.86168796,0.10526315789473684
+8,18008460,Git revert lastet commit,0.72753376,Title only,How can I undo my last Git commit while keeping my edits?,0.25,0.83493364,0.25
+9,6794110,git revert back to certain commit,0.7239133,Title only,How can I undo my last Git commit while keeping my edits?,0.2222222222222222,0.85324806,0.2222222222222222
+10,1969740,"GIT undo a commit that isn't the most recent, rebase all commits since",0.7236374,Title only,How can I undo my last Git commit while keeping my edits?,0.23076923076923078,0.8495859,0.15384615384615385
+1,29669370,How can I find the values in a table that occur more than once?,0.92050475,Title only,How do I find values that occur more than once in a SQL table?,0.8571428571428571,0.971443,0.6428571428571429
+2,10424900,SQL query for finding a value appearing more than once,0.91624683,Title only,How do I find values that occur more than once in a SQL table?,0.4166666666666667,0.91483134,0.25
+3,35330300,SQL Query to Find Multiple Rows with Same Column Value,0.83482254,Title only,How do I find values that occur more than once in a SQL table?,0.16666666666666666,0.8637043,0.08333333333333333
+4,18251520,SQL Query for rows having one value repeated in more then one column,0.82290906,Title only,How do I find values that occur more than once in a SQL table?,0.2222222222222222,0.8848473,0.07407407407407407
+5,24755630,Find Duplicate Column Values for a single row in Table,0.7790271,Title only,How do I find values that occur more than once in a SQL table?,0.4166666666666667,0.8780091,0.3333333333333333
+6,15495340,SQL query - select rows with at least two duplicate values,0.7633487,Title only,How do I find values that occur more than once in a SQL table?,0.16666666666666666,0.88094735,0.08333333333333333
+7,32706960,mysql: find rows with repeated values plus condition,0.7619164,Title only,How do I find values that occur more than once in a SQL table?,0.18181818181818182,0.87406456,0.18181818181818182
+8,2872470,How to find duplicate values in SQL Server,0.76108587,Title only,How do I find values that occur more than once in a SQL table?,0.45454545454545453,0.91378385,0.45454545454545453
+9,19211160,Finding duplicate values in a table with a twist,0.7574277,Title only,How do I find values that occur more than once in a SQL table?,0.34782608695652173,0.8966719,0.34782608695652173
+10,4049650,What SQL query for multiple rows with one value the same in each?,0.75216895,Title only,How do I find values that occur more than once in a SQL table?,0.14814814814814814,0.89067847,0.07407407407407407
+1,29669370,How can I find the values in a table that occur more than once?,0.8576181,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.8571428571428571,0.971443,0.6428571428571429
+2,10424900,SQL query for finding a value appearing more than once,0.84282964,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.4166666666666667,0.91483134,0.25
+3,18251520,SQL Query for rows having one value repeated in more then one column,0.7753785,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.2222222222222222,0.8848473,0.07407407407407407
+4,35330300,SQL Query to Find Multiple Rows with Same Column Value,0.75788134,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.16666666666666666,0.8637043,0.08333333333333333
+5,24755630,Find Duplicate Column Values for a single row in Table,0.756153,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.4166666666666667,0.8780091,0.3333333333333333
+6,32590360,How to find duplicate entries with different values in one column SQL Server 2008 R2,0.7321043,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.3448275862068966,0.8922394,0.3448275862068966
+7,32581280,Select rows if column has same value more times,0.7302311,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.08695652173913043,0.8628675,0.08695652173913043
+8,2872470,How to find duplicate values in SQL Server,0.72597915,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.45454545454545453,0.91378385,0.45454545454545453
+9,10177610,Finding duplicates SQL,0.72491854,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.11764705882352941,0.8558928,0.11764705882352941
+10,32706960,mysql: find rows with repeated values plus condition,0.7230831,80% title + 20% body,How do I find values that occur more than once in a SQL table?,0.18181818181818182,0.87406456,0.18181818181818182
+1,28452310,Python ordering a dictionary value,0.9030329,80% title + 20% body,How can I order a Python dictionary by its values?,0.4,0.9093549,0.26666666666666666
+2,28711550,Sorting by value in a python dictionary?,0.87462884,80% title + 20% body,How can I order a Python dictionary by its values?,0.47058823529411764,0.92505246,0.35294117647058826
+3,35041220,Python - order dictionary data,0.873942,80% title + 20% body,How can I order a Python dictionary by its values?,0.42857142857142855,0.87687683,0.2857142857142857
+4,20577840,python dictionary sorting in descending order based on values,0.86914897,80% title + 20% body,How can I order a Python dictionary by its values?,0.42105263157894735,0.86936796,0.3157894736842105
+5,17280220,How to order Dictionary (or similar Collection) by key AND value?,0.8622346,80% title + 20% body,How can I order a Python dictionary by its values?,0.38095238095238093,0.90418303,0.38095238095238093
+6,27093870,sorting dictionary values in python - descending alphabetically,0.86168563,80% title + 20% body,How can I order a Python dictionary by its values?,0.35294117647058826,0.87207925,0.23529411764705882
+7,29224470,Sort by values (descending) and then keys (ascending) in Python dictionary,0.85784024,80% title + 20% body,How can I order a Python dictionary by its values?,0.38095238095238093,0.8674314,0.19047619047619047
+8,18691260,Sorting with a python dictionary,0.85255235,80% title + 20% body,How can I order a Python dictionary by its values?,0.4,0.89499146,0.4
+9,35972960,Sorting list of values in the returned dictionary in ascending order-Python,0.8523558,80% title + 20% body,How can I order a Python dictionary by its values?,0.36363636363636365,0.8774409,0.18181818181818182
+10,7546170,Sorting a dictionary in python,0.8484823,80% title + 20% body,How can I order a Python dictionary by its values?,0.4,0.89618886,0.26666666666666666
+1,28452310,Python ordering a dictionary value,0.9415574,Title only,How can I order a Python dictionary by its values?,0.4,0.9093549,0.26666666666666666
+2,20577840,python dictionary sorting in descending order based on values,0.9120558,Title only,How can I order a Python dictionary by its values?,0.42105263157894735,0.86936796,0.3157894736842105
+3,28711550,Sorting by value in a python dictionary?,0.9091383,Title only,How can I order a Python dictionary by its values?,0.47058823529411764,0.92505246,0.35294117647058826
+4,35041220,Python - order dictionary data,0.9033594,Title only,How can I order a Python dictionary by its values?,0.42857142857142855,0.87687683,0.2857142857142857
+5,17280220,How to order Dictionary (or similar Collection) by key AND value?,0.89823306,Title only,How can I order a Python dictionary by its values?,0.38095238095238093,0.90418303,0.38095238095238093
+6,27093870,sorting dictionary values in python - descending alphabetically,0.89772177,Title only,How can I order a Python dictionary by its values?,0.35294117647058826,0.87207925,0.23529411764705882
+7,35972960,Sorting list of values in the returned dictionary in ascending order-Python,0.89352834,Title only,How can I order a Python dictionary by its values?,0.36363636363636365,0.8774409,0.18181818181818182
+8,35794320,How to sort a dictionary in Python?,0.8931415,Title only,How can I order a Python dictionary by its values?,0.47058823529411764,0.9350665,0.35294117647058826
+9,5792190,Python: Element order in dictionary,0.89096063,Title only,How can I order a Python dictionary by its values?,0.4,0.88654816,0.26666666666666666
+10,3417760,How to sort a Python dict by value,0.8888362,Title only,How can I order a Python dictionary by its values?,0.4444444444444444,0.9344097,0.4444444444444444
+1,38394540,How to check if array contains a value in Javascript,0.97195053,Title only,How do I check whether a JavaScript array contains a value?,0.6666666666666666,0.9476539,0.5714285714285714
+2,35360030,Javascript: How can i check if a array contains certain values,0.928192,Title only,How do I check whether a JavaScript array contains a value?,0.6363636363636364,0.9385376,0.5454545454545454
+3,36663800,How to check an array for a value? javascript,0.89903015,Title only,How do I check whether a JavaScript array contains a value?,0.6,0.9378946,0.5
+4,15156510,How to check if variable value is contained within an array Javascript,0.8945206,Title only,How do I check whether a JavaScript array contains a value?,0.43478260869565216,0.92900777,0.2608695652173913
+5,5252650,Test for value in Javascript Array,0.89060706,Title only,How do I check whether a JavaScript array contains a value?,0.35294117647058826,0.89802206,0.23529411764705882
+6,3685970,Check if an array contains a value,0.8886862,Title only,How do I check whether a JavaScript array contains a value?,0.5555555555555556,0.94258904,0.5555555555555556
+7,24273810,check javascript array value is not empty,0.86818796,Title only,How do I check whether a JavaScript array contains a value?,0.4444444444444444,0.87170994,0.4444444444444444
+8,34031690,Check if an array contains something other than null in javascript?,0.86300075,Title only,How do I check whether a JavaScript array contains a value?,0.36363636363636365,0.9113798,0.2727272727272727
+9,33509450,JavaScript/jQuery check that array contains all a certain value?,0.85542506,Title only,How do I check whether a JavaScript array contains a value?,0.5714285714285714,0.892876,0.47619047619047616
+10,24688520,javascript- check if value of object in array is not exist,0.85364044,Title only,How do I check whether a JavaScript array contains a value?,0.36363636363636365,0.88199645,0.18181818181818182
+1,35360030,Javascript: How can i check if a array contains certain values,0.8840158,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.6363636363636364,0.9385376,0.5454545454545454
+2,38394540,How to check if array contains a value in Javascript,0.8796282,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.6666666666666666,0.9476539,0.5714285714285714
+3,36663800,How to check an array for a value? javascript,0.8574077,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.6,0.9378946,0.5
+4,3685970,Check if an array contains a value,0.83244824,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.5555555555555556,0.94258904,0.5555555555555556
+5,33509450,JavaScript/jQuery check that array contains all a certain value?,0.8297924,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.5714285714285714,0.892876,0.47619047619047616
+6,24273810,check javascript array value is not empty,0.8241895,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.4444444444444444,0.87170994,0.4444444444444444
+7,31327820,Javascript: check for key in array that might not exist,0.81342953,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.2857142857142857,0.88240224,0.19047619047619047
+8,34031690,Check if an array contains something other than null in javascript?,0.8049477,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.36363636363636365,0.9113798,0.2727272727272727
+9,34770990,How see if array contains object without using JQuery,0.8030499,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.3,0.8974046,0.3
+10,37709660,Check if array with objects contains an object in JS,0.79694414,80% title + 20% body,How do I check whether a JavaScript array contains a value?,0.2857142857142857,0.9020794,0.2857142857142857
+1,8955250,How to align a div in center of page,0.8268974,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.6363636363636364,0.9395426,0.6363636363636364
+2,36775580,How to horizontally center a <div> using CSS?,0.8089309,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.38095238095238093,0.90066594,0.2857142857142857
+3,4982280,How do i float a div to the center?,0.7853271,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5454545454545454,0.9287234,0.5454545454545454
+4,24038790,Positioning a Div at the center of the web page bneath a div,0.7850991,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5384615384615384,0.9071539,0.46153846153846156
+5,4666330,Center div horizontally,0.7758894,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.25,0.8157201,0.125
+6,15886740,centering div horizontally,0.7707038,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.125,0.8270247,0.125
+7,12309900,How do I float a div in the center of the screen,0.75317085,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.64,0.9518915,0.64
+8,19903130,Align contents of a div in the center,0.75251126,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5714285714285714,0.8839739,0.47619047619047616
+9,12698750,Create a fixed div in the centre of a page,0.751097,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.6086956521739131,0.930714,0.6086956521739131
+10,16975370,call div and put it in center of page?,0.7488729,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.45454545454545453,0.90931875,0.45454545454545453
+1,8955250,How to align a div in center of page,0.8840884,Title only,How can I place a div in the horizontal center of a page?,0.6363636363636364,0.9395426,0.6363636363636364
+2,36775580,How to horizontally center a <div> using CSS?,0.8382853,Title only,How can I place a div in the horizontal center of a page?,0.38095238095238093,0.90066594,0.2857142857142857
+3,24038790,Positioning a Div at the center of the web page bneath a div,0.83557755,Title only,How can I place a div in the horizontal center of a page?,0.5384615384615384,0.9071539,0.46153846153846156
+4,16975370,call div and put it in center of page?,0.8298876,Title only,How can I place a div in the horizontal center of a page?,0.45454545454545453,0.90931875,0.45454545454545453
+5,12309900,How do I float a div in the center of the screen,0.82288635,Title only,How can I place a div in the horizontal center of a page?,0.64,0.9518915,0.64
+6,23824950,Div in the center?,0.8137841,Title only,How can I place a div in the horizontal center of a page?,0.47058823529411764,0.88244784,0.47058823529411764
+7,15886740,centering div horizontally,0.8087764,Title only,How can I place a div in the horizontal center of a page?,0.125,0.8270247,0.125
+8,24314380,"Centering div in the middle of the page, special case",0.80576223,Title only,How can I place a div in the horizontal center of a page?,0.43478260869565216,0.8878972,0.43478260869565216
+9,12698750,Create a fixed div in the centre of a page,0.8053373,Title only,How can I place a div in the horizontal center of a page?,0.6086956521739131,0.930714,0.6086956521739131
+10,4666330,Center div horizontally,0.80212986,Title only,How can I place a div in the horizontal center of a page?,0.25,0.8157201,0.125
+1,32309770,How to read from a text file in python line by line,0.8397184,Title only,How do I read a large text file one line at a time in Python?,0.5925925925925926,0.9177116,0.5185185185185185
+2,40139460,Processing file with large amount of data on one line (in Python),0.83045685,Title only,How do I read a large text file one line at a time in Python?,0.4444444444444444,0.9054499,0.37037037037037035
+3,13909150,Read a File 8 Lines at a Time Python,0.8157416,Title only,How do I read a large text file one line at a time in Python?,0.5833333333333334,0.8911865,0.5833333333333334
+4,39479090,Read n lines of a big text file,0.80414647,Title only,How do I read a large text file one line at a time in Python?,0.34782608695652173,0.8793424,0.34782608695652173
+5,39243710,Python performance on reading files with extremely long lines,0.7918621,Title only,How do I read a large text file one line at a time in Python?,0.08333333333333333,0.88537323,0.08333333333333333
+6,8037070,What's the fastest way to read a text file line-by-line?,0.7858892,Title only,How do I read a large text file one line at a time in Python?,0.35714285714285715,0.90880865,0.35714285714285715
+7,7409780,Reading entire file in Python,0.78477955,Title only,How do I read a large text file one line at a time in Python?,0.3,0.9087797,0.3
+8,32583830,Python - Loadtext with specific lines for huge file,0.77641654,Title only,How do I read a large text file one line at a time in Python?,0.17391304347826086,0.8732601,0.08695652173913043
+9,13459290,read through first N lines of a file in python,0.7734783,Title only,How do I read a large text file one line at a time in Python?,0.4,0.88460463,0.4
+10,6229910,Reading lines from text file in python (windows),0.76203895,Title only,How do I read a large text file one line at a time in Python?,0.34782608695652173,0.8965267,0.34782608695652173
+1,40139460,Processing file with large amount of data on one line (in Python),0.8072265,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.4444444444444444,0.9054499,0.37037037037037035
+2,32309770,How to read from a text file in python line by line,0.7801393,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.5925925925925926,0.9177116,0.5185185185185185
+3,32583830,Python - Loadtext with specific lines for huge file,0.7607508,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.17391304347826086,0.8732601,0.08695652173913043
+4,13909150,Read a File 8 Lines at a Time Python,0.75863045,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.5833333333333334,0.8911865,0.5833333333333334
+5,39479090,Read n lines of a big text file,0.74739105,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.34782608695652173,0.8793424,0.34782608695652173
+6,39243710,Python performance on reading files with extremely long lines,0.74561,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.08333333333333333,0.88537323,0.08333333333333333
+7,7409780,Reading entire file in Python,0.73875815,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.3,0.9087797,0.3
+8,8037070,What's the fastest way to read a text file line-by-line?,0.72633356,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.35714285714285715,0.90880865,0.35714285714285715
+9,38800810,How to split large txt file into small txt files by line using python,0.72567123,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.3448275862068966,0.89734477,0.3448275862068966
+10,291740,How do I split a huge text file in python,0.72415906,80% title + 20% body,How do I read a large text file one line at a time in Python?,0.64,0.9433238,0.64
+1,6979120,How to convert java.lang.string To java.util.date in java,0.86731863,80% title + 20% body,How can I turn a date string into a Java date object?,0.2,0.87590283,0.2
+2,36172920,How to convert string of type YY/MM/DD to java.util.Date?,0.84071714,80% title + 20% body,How can I turn a date string into a Java date object?,0.17391304347826086,0.8918542,0.17391304347826086
+3,8854780,Parse Date String to Some Java Object,0.8310735,80% title + 20% body,How can I turn a date string into a Java date object?,0.42105263157894735,0.8815829,0.42105263157894735
+4,11446420,Parse a String to Date in Java,0.81760025,80% title + 20% body,How can I turn a date string into a Java date object?,0.42105263157894735,0.8820148,0.3157894736842105
+5,21711030,Java converting a Date to a different format,0.8164989,80% title + 20% body,How can I turn a date string into a Java date object?,0.4,0.89436346,0.3
+6,23521160,String to Date parse java,0.816013,80% title + 20% body,How can I turn a date string into a Java date object?,0.35294117647058826,0.84620667,0.23529411764705882
+7,17292170,convert java.util.Date directly into desired format?,0.81505775,80% title + 20% body,How can I turn a date string into a Java date object?,0.1111111111111111,0.8757816,0.1111111111111111
+8,26522840,Convert Date String Formats in Java,0.812765,80% title + 20% body,How can I turn a date string into a Java date object?,0.3333333333333333,0.8810358,0.3333333333333333
+9,12328130,how to convert string date in to Date class object,0.81078255,80% title + 20% body,How can I turn a date string into a Java date object?,0.45454545454545453,0.922136,0.36363636363636365
+10,882420,Parse String to Date with Different Format in Java,0.80390966,80% title + 20% body,How can I turn a date string into a Java date object?,0.2857142857142857,0.86324453,0.19047619047619047
+1,6979120,How to convert java.lang.string To java.util.date in java,0.89677274,Title only,How can I turn a date string into a Java date object?,0.2,0.87590283,0.2
+2,8854780,Parse Date String to Some Java Object,0.8758138,Title only,How can I turn a date string into a Java date object?,0.42105263157894735,0.8815829,0.42105263157894735
+3,11446420,Parse a String to Date in Java,0.86729085,Title only,How can I turn a date string into a Java date object?,0.42105263157894735,0.8820148,0.3157894736842105
+4,36172920,How to convert string of type YY/MM/DD to java.util.Date?,0.86673045,Title only,How can I turn a date string into a Java date object?,0.17391304347826086,0.8918542,0.17391304347826086
+5,26522840,Convert Date String Formats in Java,0.85228646,Title only,How can I turn a date string into a Java date object?,0.3333333333333333,0.8810358,0.3333333333333333
+6,34825920,String to Date Parsing Java,0.8514087,Title only,How can I turn a date string into a Java date object?,0.35294117647058826,0.86209863,0.23529411764705882
+7,17292170,convert java.util.Date directly into desired format?,0.8503594,Title only,How can I turn a date string into a Java date object?,0.1111111111111111,0.8757816,0.1111111111111111
+8,36539930,Convert string to DateTime object with Java 8,0.8485641,Title only,How can I turn a date string into a Java date object?,0.3,0.9031748,0.2
+9,21711030,Java converting a Date to a different format,0.8449817,Title only,How can I turn a date string into a Java date object?,0.4,0.89436346,0.3
+10,23521160,String to Date parse java,0.84235245,Title only,How can I turn a date string into a Java date object?,0.35294117647058826,0.84620667,0.23529411764705882
+1,38104350,Merging two Pandas dataframes on multiple differently-named columns,0.8169514,Title only,How do I combine two pandas tables using a column they share?,0.19047619047619047,0.8971546,0.19047619047619047
+2,36725720,Merging two dataframes with same column names but different number of columns in pandas,0.7963258,Title only,How do I combine two pandas tables using a column they share?,0.23076923076923078,0.88281834,0.15384615384615385
+3,37414090,How do I concatenate columns in two pandas dataframes with different indexes and non-unique keys,0.7843744,Title only,How do I combine two pandas tables using a column they share?,0.35714285714285715,0.9128887,0.35714285714285715
+4,32657760,"Join pandas tables, keeping one index",0.7829932,Title only,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.882276,0.2222222222222222
+5,34954380,merge and sum two dataframes where columns match python pandas,0.7711057,Title only,How do I combine two pandas tables using a column they share?,0.18181818181818182,0.87599075,0.18181818181818182
+6,38439070,python pandas merge/vlookup tables,0.7709314,Title only,How do I combine two pandas tables using a column they share?,0.23529411764705882,0.85079855,0.23529411764705882
+7,28907680,Merging two dataframes but different column values,0.7702639,Title only,How do I combine two pandas tables using a column they share?,0.21052631578947367,0.8806571,0.21052631578947367
+8,35916910,Merging dataframe tables using two keys,0.76829493,Title only,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.89337254,0.2222222222222222
+9,31750540,Pandas merge dataframes on same column,0.7672086,Title only,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.8812645,0.2222222222222222
+10,32250200,How can I merge two pandas DataFrames based on a function instead of just where values are equal?,0.7582723,Title only,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.9184225,0.3333333333333333
+1,37414090,How do I concatenate columns in two pandas dataframes with different indexes and non-unique keys,0.7719563,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.35714285714285715,0.9128887,0.35714285714285715
+2,38104350,Merging two Pandas dataframes on multiple differently-named columns,0.76245314,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.19047619047619047,0.8971546,0.19047619047619047
+3,36725720,Merging two dataframes with same column names but different number of columns in pandas,0.76083916,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.23076923076923078,0.88281834,0.15384615384615385
+4,38439070,python pandas merge/vlookup tables,0.7393958,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.23529411764705882,0.85079855,0.23529411764705882
+5,32657760,"Join pandas tables, keeping one index",0.7367568,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.882276,0.2222222222222222
+6,35916910,Merging dataframe tables using two keys,0.7220494,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.89337254,0.2222222222222222
+7,34954380,merge and sum two dataframes where columns match python pandas,0.720432,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.18181818181818182,0.87599075,0.18181818181818182
+8,28907680,Merging two dataframes but different column values,0.71975094,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.21052631578947367,0.8806571,0.21052631578947367
+9,31503980,Pandas join 2 dataframes,0.7092997,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.125,0.8777993,0.125
+10,31750540,Pandas merge dataframes on same column,0.70700556,80% title + 20% body,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.8812645,0.2222222222222222
+1,6712310,Pushing git branch to the remote with new branch name,0.71070313,80% title + 20% body,How can I change the name of my current local Git branch?,0.36363636363636365,0.8756411,0.18181818181818182
+2,13815860,How to name a (no branch)-branch on git,0.6999633,80% title + 20% body,How can I change the name of my current local Git branch?,0.38095238095238093,0.8863039,0.2857142857142857
+3,39486010,Rename a committed branch,0.6955523,80% title + 20% body,How can I change the name of my current local Git branch?,0.125,0.8810406,0.125
+4,33490450,Rename remote git branch without fetch,0.68999004,80% title + 20% body,How can I change the name of my current local Git branch?,0.2222222222222222,0.87627506,0.2222222222222222
+5,38958570,How to determine local cloned branch name and push changes back - Git,0.6775246,80% title + 20% body,How can I change the name of my current local Git branch?,0.4166666666666667,0.8984348,0.25
+6,35307480,git push renames branch,0.6705158,80% title + 20% body,How can I change the name of my current local Git branch?,0.25,0.8476726,0.25
+7,19896900,How to change the name of a gist in github?,0.6696269,80% title + 20% body,How can I change the name of my current local Git branch?,0.45454545454545453,0.9381873,0.45454545454545453
+8,30367930,How to create git dev branch with same name as earlier deleted dev branch?,0.66293687,80% title + 20% body,How can I change the name of my current local Git branch?,0.3076923076923077,0.90775687,0.23076923076923078
+9,31477290,Config default Git branch name,0.65370315,80% title + 20% body,How can I change the name of my current local Git branch?,0.35294117647058826,0.8758615,0.23529411764705882
+10,6245570,How to get the current branch name in Git?,0.6492005,80% title + 20% body,How can I change the name of my current local Git branch?,0.5714285714285714,0.94108427,0.38095238095238093
+1,38958570,How to determine local cloned branch name and push changes back - Git,0.74703395,Title only,How can I change the name of my current local Git branch?,0.4166666666666667,0.8984348,0.25
+2,6712310,Pushing git branch to the remote with new branch name,0.7261482,Title only,How can I change the name of my current local Git branch?,0.36363636363636365,0.8756411,0.18181818181818182
+3,13815860,How to name a (no branch)-branch on git,0.7160625,Title only,How can I change the name of my current local Git branch?,0.38095238095238093,0.8863039,0.2857142857142857
+4,39486010,Rename a committed branch,0.71051496,Title only,How can I change the name of my current local Git branch?,0.125,0.8810406,0.125
+5,23254640,How do I change the git branch from which I branched?,0.70648336,Title only,How can I change the name of my current local Git branch?,0.5217391304347826,0.92408955,0.5217391304347826
+6,33490450,Rename remote git branch without fetch,0.70471466,Title only,How can I change the name of my current local Git branch?,0.2222222222222222,0.87627506,0.2222222222222222
+7,31477290,Config default Git branch name,0.70017236,Title only,How can I change the name of my current local Git branch?,0.35294117647058826,0.8758615,0.23529411764705882
+8,6245570,How to get the current branch name in Git?,0.6995043,Title only,How can I change the name of my current local Git branch?,0.5714285714285714,0.94108427,0.38095238095238093
+9,19896900,How to change the name of a gist in github?,0.697715,Title only,How can I change the name of my current local Git branch?,0.45454545454545453,0.9381873,0.45454545454545453
+10,28859410,Specify Git Rename after changes,0.6891179,Title only,How can I change the name of my current local Git branch?,0.11764705882352941,0.8603604,0.11764705882352941

@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+*.py[cod]
+
+# Local datasets and generated arrays can be several gigabytes.
+data/raw/*
+data/embeddings/*
+data/cache/*
