@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from stackoverflow_search.tfidf import fit_csv, TfidfIndex, tokenize
 from stackoverflow_search.search import SearchEngine, cosine_similarity, top_indices
 from stackoverflow_search.evaluation import evaluate_models, token_f1, rouge_l_f1
+from stackoverflow_search.posts import load_posts
 
 
 class SearchTests(unittest.TestCase):
@@ -127,6 +128,15 @@ class SearchTests(unittest.TestCase):
     def test_metrics(self):
         self.assertEqual(token_f1("python list", "list python"), 1)
         self.assertEqual(rouge_l_f1("python list", "list python"), 0.5)
+
+    def test_posts_preserve_similarity_order(self):
+        hits, _ = self.tfidf.search("python list", k=3)
+        posts = load_posts(hits, self.csv)
+        self.assertEqual(posts["question_id"].tolist(), hits["question_id"].tolist())
+        self.assertTrue(posts["similarity"].is_monotonic_decreasing)
+        expected = self.questions.set_index("Id")["Body"]
+        self.assertEqual(posts["body"].tolist(), expected.loc[posts["question_id"]].tolist())
+        self.assertEqual(posts.iloc[0]["url"], f"https://stackoverflow.com/questions/{posts.iloc[0]['question_id']}")
 
 
 if __name__ == "__main__":

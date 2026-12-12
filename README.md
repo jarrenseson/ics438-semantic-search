@@ -38,7 +38,7 @@ tests/test_search.py        TF-IDF calculations and common search checks
 1. Open a notebook in Jupyter or VS Code. Start its kernel in the project folder or a folder below it.
 2. Select your Python environment and run the setup cell. It installs `requirements.txt` in that kernel and adds `src/` to the import path.
 3. Run `mpnet_vectorizer.ipynb` if MPNet files are missing. Run `tfidf_vectorizer.ipynb` to create TF-IDF files.
-4. Run `interactive_search.ipynb`. Choose `1` for TF-IDF or `2` for MPNet. Enter your question. Change `TITLE_WEIGHT` and `TOP_K` in the settings cell if needed.
+4. Run `interactive_search.ipynb`. Choose `1` for TF-IDF or `2` for MPNet. Enter your question. The output shows the top 10 posts in descending cosine similarity, with full titles, body text, scores, and links. Change `TITLE_WEIGHT` and `TOP_K` in the settings cell if needed.
 5. Run `evaluation.ipynb` to compare both models. It saves five CSV reports in `results/model_comparison/`. BERTScore is enabled by default; set `INCLUDE_BERTSCORE = False` to skip its separate RoBERTa model.
 
 The loader uses `data/raw/Questions.csv` if present. Otherwise, KaggleHub supplies version 2 of `stackoverflow/stacksample`. Internet access is needed if data or model weights are not cached. The MPNet vectorizer also expects Answers.csv and Tags.csv beside a local Questions.csv, as in the original dataset.
