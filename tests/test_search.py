@@ -1,4 +1,3 @@
-import json
 import sys
 import unittest
 from pathlib import Path
@@ -85,6 +84,7 @@ class SearchTests(unittest.TestCase):
                 np.testing.assert_array_equal(top_indices(scores, k, "full"), top_indices(scores, k, "partial"))
 
     def test_cosine_and_zero_vectors(self):
+        self.assertEqual(cosine_similarity([1, 0], [1, 0]), 1)
         self.assertAlmostEqual(cosine_similarity([1, 1], np.array([1, 0])), 1 / np.sqrt(2), places=6)
         self.assertEqual(cosine_similarity([0, 0], np.array([1, 0])), 0)
         with self.assertRaises(ValueError):
@@ -100,6 +100,16 @@ class SearchTests(unittest.TestCase):
     def test_out_of_vocabulary(self):
         hits, _ = self.tfidf.search("unseenword", k=3)
         self.assertTrue(hits.empty)
+        with self.assertRaises(ValueError):
+            self.tfidf.search("unseenword", k=0)
+
+    def test_pruning(self):
+        output = self.folder / "pruned"
+        metadata = fit_csv(self.csv, output, min_df=2, max_features=1)
+        self.assertEqual(metadata["features"], 1)
+        # All three terms have equal document frequency; ties use term order.
+        import json
+        self.assertEqual(json.loads((output / "vocabulary.json").read_text()), {"list": 0})
 
     def test_row_alignment(self):
         engine = SearchEngine("numpy-tfidf", self.questions.iloc[::-1], tfidf_folder=self.folder / "tfidf")

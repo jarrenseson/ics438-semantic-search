@@ -1,0 +1,26 @@
+{
+  "completed_at_utc": "2026-12-12T05:56:56.984171+00:00",
+  "documents": 1264216,
+  "dataset": "stackoverflow/stacksample/versions/2",
+  "models": [
+    "numpy-tfidf",
+    "all-mpnet-base-v2"
+  ],
+  "tfidf_features_per_field": 50000,
+  "tfidf_min_df": 2,
+  "k": 10,
+  "queries": 10,
+  "benchmark_repetitions": 3,
+  "include_bertscore": true,
+  "bert_score_model": "roberta-base",
+  "bert_score_layers": 10,
+  "ranking_equivalence": "all full/partial comparisons passed",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sentence-transformers": "6.3.0",
+    "torch": "2.15.0",
+    "bert-score": "0.3.13"
+  },
+  "notes": "Quality measures compare query wording with retrieved titles. No human relevance labels. Warm-up excludes initial loading; disk cache and host load affect timings. Existing MPNet arrays were reused."
+}

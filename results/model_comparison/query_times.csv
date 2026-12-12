@@ -1,0 +1,41 @@
+model,configuration,query,search_ms,returned_count
+numpy-tfidf,Title only,How can I keep only the unique items in a Python list?,100.09860002901405,10
+numpy-tfidf,80% title + 20% body,How can I keep only the unique items in a Python list?,1363.6174999410287,10
+all-mpnet-base-v2,Title only,How can I keep only the unique items in a Python list?,185.35180005710572,10
+all-mpnet-base-v2,80% title + 20% body,How can I keep only the unique items in a Python list?,337.9410000052303,10
+all-mpnet-base-v2,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,335.44890000484884,10
+all-mpnet-base-v2,Title only,How can I undo my last Git commit while keeping my edits?,187.96270003076643,10
+numpy-tfidf,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,1481.1056999024004,10
+numpy-tfidf,Title only,How can I undo my last Git commit while keeping my edits?,94.26789998542517,10
+numpy-tfidf,Title only,How do I find values that occur more than once in a SQL table?,92.26199996192008,10
+numpy-tfidf,80% title + 20% body,How do I find values that occur more than once in a SQL table?,1360.4893001029268,10
+all-mpnet-base-v2,Title only,How do I find values that occur more than once in a SQL table?,178.2875000499189,10
+all-mpnet-base-v2,80% title + 20% body,How do I find values that occur more than once in a SQL table?,317.6286000525579,10
+all-mpnet-base-v2,80% title + 20% body,How can I order a Python dictionary by its values?,313.6096999514848,10
+all-mpnet-base-v2,Title only,How can I order a Python dictionary by its values?,179.86749997362494,10
+numpy-tfidf,80% title + 20% body,How can I order a Python dictionary by its values?,1437.1050000190735,10
+numpy-tfidf,Title only,How can I order a Python dictionary by its values?,92.07089990377426,10
+numpy-tfidf,Title only,How do I check whether a JavaScript array contains a value?,91.4796000579372,10
+numpy-tfidf,80% title + 20% body,How do I check whether a JavaScript array contains a value?,1392.9022999946028,10
+all-mpnet-base-v2,Title only,How do I check whether a JavaScript array contains a value?,173.16349991597235,10
+all-mpnet-base-v2,80% title + 20% body,How do I check whether a JavaScript array contains a value?,317.65699991956353,10
+all-mpnet-base-v2,80% title + 20% body,How can I place a div in the horizontal center of a page?,322.53300002776086,10
+all-mpnet-base-v2,Title only,How can I place a div in the horizontal center of a page?,171.85739998240024,10
+numpy-tfidf,80% title + 20% body,How can I place a div in the horizontal center of a page?,1444.760199985467,10
+numpy-tfidf,Title only,How can I place a div in the horizontal center of a page?,94.19929992873222,10
+numpy-tfidf,Title only,How do I read a large text file one line at a time in Python?,93.00479991361499,10
+numpy-tfidf,80% title + 20% body,How do I read a large text file one line at a time in Python?,1387.208400061354,10
+all-mpnet-base-v2,Title only,How do I read a large text file one line at a time in Python?,182.22550000064075,10
+all-mpnet-base-v2,80% title + 20% body,How do I read a large text file one line at a time in Python?,312.2064000926912,10
+all-mpnet-base-v2,80% title + 20% body,How can I turn a date string into a Java date object?,323.5568000236526,10
+all-mpnet-base-v2,Title only,How can I turn a date string into a Java date object?,183.9316999539733,10
+numpy-tfidf,80% title + 20% body,How can I turn a date string into a Java date object?,1417.9639000212774,10
+numpy-tfidf,Title only,How can I turn a date string into a Java date object?,93.11799996066839,10
+numpy-tfidf,Title only,How do I combine two pandas tables using a column they share?,92.01980009675026,10
+numpy-tfidf,80% title + 20% body,How do I combine two pandas tables using a column they share?,1395.3345000045374,10
+all-mpnet-base-v2,Title only,How do I combine two pandas tables using a column they share?,175.45029998291284,10
+all-mpnet-base-v2,80% title + 20% body,How do I combine two pandas tables using a column they share?,315.4726999346167,10
+all-mpnet-base-v2,80% title + 20% body,How can I change the name of my current local Git branch?,316.4226000662893,10
+all-mpnet-base-v2,Title only,How can I change the name of my current local Git branch?,178.15870000049472,10
+numpy-tfidf,80% title + 20% body,How can I change the name of my current local Git branch?,1379.966099979356,10
+numpy-tfidf,Title only,How can I change the name of my current local Git branch?,90.3429000172764,10

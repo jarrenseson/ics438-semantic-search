@@ -1,4 +1,3 @@
-import json
 from pathlib import Path
 from time import perf_counter
 
@@ -17,6 +16,10 @@ def cosine_similarity(query, documents, *, inverse=None):
     query = np.asarray(query, dtype=np.float32)
     if query.ndim != 1 or not query.size or not np.isfinite(query).all():
         raise ValueError("Use a finite, nonempty query vector.")
+    if not isinstance(documents, TfidfIndex):
+        documents = np.asarray(documents)
+        if documents.ndim not in (1, 2):
+            raise ValueError("Use a vector or a matrix of document rows.")
     if documents.shape[-1] != query.size:
         raise ValueError("Query and document dimensions differ.")
     norm = np.linalg.norm(query)
@@ -109,6 +112,8 @@ class SearchEngine:
         question = " ".join(question.split())
         if not question or not 0 <= title_weight <= 1:
             raise ValueError("Enter a question and a title weight between 0 and 1.")
+        if not 1 <= k <= len(self.questions) or method not in ("partial", "full"):
+            raise ValueError("Use a valid k and either partial or full ranking.")
         scores = np.zeros(len(self.questions), dtype=np.float32)
         query = None
         for field, weight in (("title", title_weight), ("body", 1 - title_weight)):
