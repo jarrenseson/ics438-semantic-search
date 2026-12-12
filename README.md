@@ -1,40 +1,77 @@
-# Stack Overflow semantic search
+# Stack Overflow question search
 
-This project creates question embeddings, searches for related questions, and measures search quality and speed.
+Compare NumPy TF-IDF with `sentence-transformers/all-mpnet-base-v2`. Both models search the same raw question titles and bodies with cosine similarity.
 
-## Folder structure
+## Structure
 
 ```text
-finalfinal/
-|-- notebooks/
-|   |-- vectorizer.ipynb      # Create and check the embedding files
-|   `-- liveQuery.ipynb       # Search questions and run evaluations
-|-- data/
-|   |-- raw/                 # Optional local Questions.csv
-|   |-- embeddings/          # Title and question-body .npy files
-|   `-- cache/               # Cached inverse vector magnitudes
-|-- results/                 # Saved evaluation and benchmark CSV files
-|-- requirements.txt
-`-- README.md
+notebooks/
+  mpnet_vectorizer.ipynb     Generate MPNet title and body embeddings
+  tfidf_vectorizer.ipynb     Fit NumPy TF-IDF and save sparse vectors
+  evaluation.ipynb           Compare both models and ranking methods
+  interactive_search.ipynb   Enter a question and select a model
+src/stackoverflow_search/
+  paths.py                  Shared paths and dataset version
+  tfidf.py                  NumPy TF-IDF fitting, storage, and queries
+  search.py                 Shared cosine similarity and ranked search
+  evaluation.py             Quality metrics and paired timing measurements
+data/
+  raw/                      Optional local Questions.csv
+  embeddings/
+    all-mpnet-base-v2/
+      title_embeddings.npy
+      body_embeddings.npy
+      question_ids.npy
+      metadata.json
+    numpy-tfidf/
+      title/                Fitted vocabulary, IDF, and sparse title vectors
+      body/                 Fitted vocabulary, IDF, and sparse body vectors
+  cache/all-mpnet-base-v2/   Cached inverse vector magnitudes
+results/
+  legacy_mpnet/             Earlier MPNet-only reports
+  model_comparison/         New evaluation reports
+tests/test_search.py        TF-IDF calculations and common search checks
 ```
 
-## Run the notebooks
+## Run
 
-1. Open a notebook in Jupyter or VS Code. Start its kernel in this project folder or a folder below it.
-2. Select your Python environment. The first cell installs the packages from `requirements.txt` in the active kernel and sets the project paths.
-3. Run `notebooks/vectorizer.ipynb` from top to bottom to create embeddings. Skip this step if the files in `data/embeddings/` are already available.
-4. Run `notebooks/liveQuery.ipynb` from top to bottom. Enter a programming question when prompted.
+1. Open a notebook in Jupyter or VS Code. Start its kernel in the project folder or a folder below it.
+2. Select your Python environment and run the setup cell. It installs `requirements.txt` in that kernel and adds `src/` to the import path.
+3. Run `mpnet_vectorizer.ipynb` if MPNet files are missing. Run `tfidf_vectorizer.ipynb` to create TF-IDF files.
+4. Run `interactive_search.ipynb`. Choose `1` for TF-IDF or `2` for MPNet. Enter your question. Change `TITLE_WEIGHT` and `TOP_K` in the settings cell if needed.
+5. Run `evaluation.ipynb` to compare both models. It saves five CSV reports in `results/model_comparison/`. BERTScore is enabled by default; set `INCLUDE_BERTSCORE = False` to skip its separate RoBERTa model.
 
-The vectorizer downloads the Stack Overflow sample dataset through KaggleHub. The search notebook uses `data/raw/Questions.csv` if present. Otherwise, it uses the KaggleHub download. Keep question rows in the same order as the rows used to create the embeddings.
+The loader uses `data/raw/Questions.csv` if present. Otherwise, KaggleHub supplies version 2 of `stackoverflow/stacksample`. Internet access is needed if data or model weights are not cached. The MPNet vectorizer also expects Answers.csv and Tags.csv beside a local Questions.csv, as in the original dataset.
 
-In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to search scores. Set `RUN_EVALUATION` to `False` to skip the evaluation. Evaluation writes CSV files to `results/`.
+Keep the same question rows, text, and order when comparing models. Each generated model saves question IDs. Search rejects a row-ID mismatch. Existing MPNet arrays were moved without regeneration. Their IDs were recorded from the cached dataset after a row-count check; their original row correspondence is assumed. ID checks cannot detect text edits that keep the same IDs. Rebuild both models after a dataset change.
 
-## Update the project
+## TF-IDF calculation and storage
 
-- Change text preparation and embedding generation in `notebooks/vectorizer.ipynb`.
-- Change search, ranking, and evaluation in `notebooks/liveQuery.ipynb`.
-- Change required Python packages in `requirements.txt`.
-- Keep large generated files in `data/embeddings/`. Incomplete runs use `.partial.npy` files in that folder.
-- Keep inverse-magnitude caches in `data/cache/`. Cache names include the embedding file's modification time and size. The search notebook creates a new cache when these values change.
+The implementation uses NumPy and Python token counts. It does not call a ready-made TF-IDF implementation. Tokens are lowercase words, with support for terms such as `C++`, `C#`, and `pandas.DataFrame`.
 
-The notebooks retain their saved outputs. These outputs describe earlier runs. Run the cells again to obtain current results.
+- Term frequency: `1 + ln(count)` for a term present in a document.
+- Inverse document frequency: `ln((1 + N) / (1 + df)) + 1`.
+- Normalize each document vector to unit L2 length. Apply the fitted vocabulary and IDF values to each query.
+- Keep terms present in at least two documents. Keep at most 50,000 terms per field, selected by document frequency. Change these settings in the TF-IDF notebook.
+
+Title and body vocabularies are fitted separately on raw `Title` and `Body`. Raw bodies include HTML, as in the existing MPNet generation. The original MPNet text-cleaning cells remain, but generation uses the raw columns.
+
+Each TF-IDF field folder stores `values.npy`, `indices.npy`, and `indptr.npy` as sparse CSR arrays. It also stores `idf.npy`, `vocabulary.json`, `question_ids.npy`, and `metadata.json`. Loading uses NumPy memory maps. Generation reads CSV chunks and writes nonzero values to disk. It never creates a dense document-by-vocabulary matrix.
+
+Both search paths call `cosine_similarity` in `search.py`. TF-IDF document rows are already normalized. MPNet scores use cached inverse magnitudes. A query with no known TF-IDF terms returns no matches. Title weight 1 uses titles, 0 uses bodies, and 0.8 combines both scores.
+
+## Evaluation
+
+Evaluation uses ten fixed questions, the same top-k count, and the same title-weight settings for both models. It records Token F1, ROUGE-L F1, optional BERTScore F1, and search time. It checks that full sorting and partial selection return identical ranked IDs. Warm-up searches exclude initial model loading from measured latency. Disk caching and execution order can still affect timing.
+
+Quality scores compare queries with retrieved titles. They are wording-similarity proxy measures. They do not establish human relevance or answer correctness. Empty searches remain in timing reports with a returned count of zero; quality metrics describe returned titles only. Skipped BERTScore values are blank in CSV files.
+
+## Development
+
+Run checks from the project folder:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Large arrays, raw datasets, model metadata, and caches stay local under `data/` and are excluded from Git. Recreate them with the vectorizer notebooks after cloning. Downloaded model weights remain in the Hugging Face cache. Result CSV files may be committed for review.

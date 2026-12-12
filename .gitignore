@@ -7,3 +7,5 @@ __pycache__/
 data/raw/*
 data/embeddings/*
 data/cache/*
+
+.test-search/
