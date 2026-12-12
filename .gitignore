@@ -9,3 +9,8 @@ data/embeddings/*
 data/cache/*
 
 .test-search/
+node_modules/
+.next/
+*.tsbuildinfo
+.env.local
+*.log

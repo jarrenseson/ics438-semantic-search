@@ -8,3 +8,7 @@ tqdm
 beautifulsoup4
 joblib>=1.3
 bert_score
+
+fastapi
+uvicorn
+httpx

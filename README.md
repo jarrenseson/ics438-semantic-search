@@ -5,38 +5,55 @@ Compare NumPy TF-IDF with `sentence-transformers/all-mpnet-base-v2`. Both models
 ## Structure
 
 ```text
-notebooks/
-  mpnet_vectorizer.ipynb     Generate MPNet title and body embeddings
-  tfidf_vectorizer.ipynb     Fit NumPy TF-IDF and save sparse vectors
-  evaluation.ipynb           Compare both models and ranking methods
-  interactive_search.ipynb   Enter a question and select a model
-src/stackoverflow_search/
-  paths.py                  Shared paths and dataset version
-  tfidf.py                  NumPy TF-IDF fitting, storage, and queries
-  search.py                 Shared cosine similarity and ranked search
-  evaluation.py             Quality metrics and paired timing measurements
-data/
-  raw/                      Optional local Questions.csv
-  embeddings/
-    all-mpnet-base-v2/
-      title_embeddings.npy
-      body_embeddings.npy
-      question_ids.npy
-      metadata.json
-    numpy-tfidf/
-      title/                Fitted vocabulary, IDF, and sparse title vectors
-      body/                 Fitted vocabulary, IDF, and sparse body vectors
-  cache/all-mpnet-base-v2/   Cached inverse vector magnitudes
-results/
-  legacy_mpnet/             Earlier MPNet-only reports
-  model_comparison/         New evaluation reports
-tests/test_search.py        TF-IDF calculations and common search checks
+frontend/                   Next.js web application
+  app/                      Search page, CSS, and API forwarding routes
+  lib/                      Backend connection helper
+  package.json              Node dependencies and run commands
+backend/                    Python application
+  src/stackoverflow_search/ Search, vectorizers, evaluation, and FastAPI
+  tests/                    Search and HTTP API tests
+  scripts/                  Interactive notebook audit
+  requirements.txt          Python dependencies
+notebooks/                  Model generation, evaluation, interactive search
+  mpnet_vectorizer.ipynb
+  tfidf_vectorizer.ipynb
+  evaluation.ipynb
+  interactive_search.ipynb
+data/                       Shared local datasets, vectors, and caches
+  raw/
+  embeddings/all-mpnet-base-v2/
+  embeddings/numpy-tfidf/title/
+  embeddings/numpy-tfidf/body/
+  cache/all-mpnet-base-v2/
+results/                    Evaluation and audit reports
 ```
 
-## Run
+## Run the web interface
+
+Start the backend from the repository root:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r backend/requirements.txt
+.\.venv\Scripts\python.exe -m uvicorn stackoverflow_search.api:app --app-dir backend/src --host 127.0.0.1 --port 8000
+```
+
+In a second terminal:
+
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:3000. Choose a model, enter a question, and search. The ten highest-scoring posts appear with their cosine scores, source links, and expandable bodies. The first search may take longer while weights load. Full post loading currently scans the raw CSV.
+
+See [frontend setup](frontend/README.md) and [backend setup](backend/README.md). The backend reuses the notebook search implementation. Next.js handles presentation and forwards API requests; Python owns all vector calculations and dataset access.
+
+## Run the notebooks
+
 
 1. Open a notebook in Jupyter or VS Code. Start its kernel in the project folder or a folder below it.
-2. Select your Python environment and run the setup cell. It installs `requirements.txt` in that kernel and adds `src/` to the import path.
+2. Select your Python environment and run the setup cell. It installs `backend/requirements.txt` in that kernel and adds `backend/src/` to the import path.
 3. Run `mpnet_vectorizer.ipynb` if MPNet files are missing. Run `tfidf_vectorizer.ipynb` to create TF-IDF files.
 4. Run `interactive_search.ipynb`. Choose `1` for TF-IDF or `2` for MPNet. Enter your question. The output shows the top 10 posts in descending cosine similarity, with full titles, body text, scores, and links. Change `TITLE_WEIGHT` and `TOP_K` in the settings cell if needed.
 5. Run `evaluation.ipynb` to compare both models. It saves five CSV reports in `results/model_comparison/`. BERTScore is enabled by default; set `INCLUDE_BERTSCORE = False` to skip its separate RoBERTa model.
@@ -71,7 +88,7 @@ Quality scores compare queries with retrieved titles. They are wording-similarit
 Run checks from the project folder:
 
 ```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -m unittest discover -s backend/tests -v
 ```
 
 Large arrays, raw datasets, model metadata, and caches stay local under `data/` and are excluded from Git. Recreate them with the vectorizer notebooks after cloning. Downloaded model weights remain in the Hugging Face cache. Result CSV files may be committed for review.
