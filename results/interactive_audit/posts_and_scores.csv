@@ -1,0 +1,3116 @@
+rank,question_id,title,similarity,body,url,model,query,token_f1,rouge_l_f1,bertscore_f1
+1,10708430,Python's append() only allows unique items in a list?,0.58347076,"<p>The python documentation implies that duplicate items can exist within a list, and this is supported by the assignmnet: list = [""word1"", ""word1""]. However, Python's append() doesn't seem to add an item if it's already in the list. Am I missing something here or is this a deliberate attempt at a set() like behaviour?</p>
+
+<pre><code>&gt;&gt; d = {}
+&gt;&gt; d[""word1""] = 1
+&gt;&gt; d[""word2""] = 2
+&gt;&gt; d[""word2""] = 3
+
+&gt;&gt; vocab = []
+&gt;&gt; for word,freq in d.iteritems():
+&gt;&gt; ...  vocab.append(word)
+
+&gt;&gt; for item in vocab:
+&gt;&gt; ...  print item
+</code></pre>
+
+<p>returns:</p>
+
+<pre><code>word1 
+word2
+</code></pre>
+
+<p>Where's the second word2?</p>
+",https://stackoverflow.com/questions/10708430,numpy-tfidf,How can I keep only the unique items in a Python list?,0.6363636363636364,0.5454545454545454,0.9142977
+2,27804020,How can I swap items in a Python list?,0.5677455,"<p>The problem was to write the python code to generate all the permutations of the numbers {1,2,3,...,n}. So, I write this code: </p>
+
+<pre><code>def permute(n):
+
+  if n==len(a):
+    print a
+    return
+
+  for i in range(n,len(a)):
+    swap(i,n)
+    permute(n+1)
+    swap(i,n)
+
+
+def swap(x,y):
+  a[x],a[y]=a[y],a[x]
+
+a=[1,2,3,4]       #any list 
+permute(0)
+</code></pre>
+
+<p>And it worked perfectly. But then thanks to the free time that I did have, I modified it a bit and wrote this code:</p>
+
+<pre><code>def permute(n):
+
+  if n==len(a):
+    print a
+    return
+
+  for i in range(n,len(a)):
+    swap(a[i],a[n])           #modification
+    permute(n+1)
+    swap(a[i],a[n])           #modification
+
+
+def swap(x,y):
+  x,y=y,x                     #modification
+
+a=[1,2,3,4]
+permute(0)
+</code></pre>
+
+<p>This time it didn't work. But after then, I read a bit about how the assigning of variables to values is different in python.</p>
+
+<p>But still I would like to know what, according to you, is wrong with the second code, so that I can cross-check and discuss what I think is going wrong! That's my first question.</p>
+
+<p>My second question is how the swapping of values takes place in a python list? Is it something different from what will happen with simple values? Because both the codes above seem to apply so. But I cannot figure out it a way I can make myself understand, plus it further confused me that then how python manipulates its lists. </p>
+
+<p>I am sure there is something in the design of Python language that I don't know about leading to all these confusions. Help me sort them out and if possible, use somewhat picture visualizations. It would be very easy then for me to understand what's going on!! </p>
+",https://stackoverflow.com/questions/27804020,numpy-tfidf,How can I keep only the unique items in a Python list?,0.7619047619047619,0.7619047619047619,0.96176887
+3,20061970,Python unique values in a list,0.5661758,"<p>I am new to Python and  I am finding set() to be a bit confusing. Can someone offer some help with finding and creating a new list of unique numbers( another words eliminate duplicates)?</p>
+
+<pre><code>import string
+import re
+
+def go():
+        import re
+        file = open(""C:/Cryptography/Pollard/Pollard/newfile.txt"",""w"")
+        filename = ""C:/Cryptography/Pollard/Pollard/primeFactors.txt""
+        with open(filename, 'r') as f:
+                lines = f.read()
+
+                found = re.findall(r'[\d]+[^\d.\d+()+\s]+[^\s]+[\d+\w+\d]+[\d+\^+\d]+[\d+\w+\d]+', lines)
+                a = found
+                for i in range(5):
+                         a[i] = str(found[i])
+                         print(a[i].split('x'))
+</code></pre>
+
+<p>Now</p>
+
+<pre><code>print(a[i].split('x')) 
+</code></pre>
+
+<p>....gives the following output</p>
+
+<pre><code>['2', '3', '1451', '40591', '258983', '11409589', '8337580729',
+'1932261797039146667']
+
+['2897', '514081', '585530047', '108785617538783538760452408483163']
+
+['2', '3', '5', '19', '28087', '4947999059',
+'2182718359336613102811898933144207']
+
+['3', '5', '53', '293', '31159', '201911', '7511070764480753',
+'22798192180727861167']
+
+['2', '164493637239099960712719840940483950285726027116731']
+</code></pre>
+
+<p>How do I output a list of only non repeating numbers? I read on the forums that ""set()"" can do this, but I have tried this with no avail. Any help is much appreciated!</p>
+",https://stackoverflow.com/questions/20061970,numpy-tfidf,How can I keep only the unique items in a Python list?,0.5555555555555556,0.4444444444444444,0.8946555
+4,20126470,Java How To Keep Unique Values In A List of Objects,0.55111754,"<p>I currently am retrieving a list of objects <code>List&lt;NprDto&gt;</code> (The NprDto class contains accountId, theDate1, and theDate2) from a query that returns results where the NprDto has duplicate accountIds. I need to have a <code>List&lt;NproDto&gt;</code> of only unique accountIds but keep the object. It only needs to add the first accountId it comes across and ignores the rest. </p>
+
+<p>I'm currently trying this:</p>
+
+<pre><code>private List&lt;NprDto&gt; getUniqueAccountList(List&lt;NprDto&gt; nonUniqueAccountList) throws Exception {
+
+    Map&lt;Long,NprDto&gt; uniqueAccountsMapList = new HashMap&lt;Long,NprDto&gt;();
+    List&lt;NprDto&gt; uniqueAccountsList = null;
+
+    if(nonUniqueAccountList != null &amp;&amp; !nonUniqueAccountList.isEmpty()) {
+        for(NprDto nprDto : nonUniqueAccountList) {
+            uniqueAccountsMapList.put(Long.valueOf(nprDto.getAccountId()), nprDto);
+        }
+    }
+
+    uniqueAccountsList = new ArrayList&lt;NprDto&gt;(uniqueAccountsMapList.values());
+
+    return uniqueAccountsList;
+
+}
+</code></pre>
+
+<p>But this doesn't seem to be  working because when I iterate through the returned uniqueAccountsList later it only picks up the first object.</p>
+
+<p>Any help would be greatly appreciated.</p>
+",https://stackoverflow.com/questions/20126470,numpy-tfidf,How can I keep only the unique items in a Python list?,0.5217391304347826,0.5217391304347826,0.88921374
+5,27932380,How can i select items from the list,0.5499802,"<p>I am not able to get items in the list. All I get is an item from the span. How can I get items in the select. If I don't use span in the css selector, then the script generates an error that the element is not visible. </p>
+
+<p>This is the HTML of the page:</p>
+
+<pre><code>&lt;table&gt;
+&lt;tbody&gt;
+    &lt;tr&gt;
+        &lt;td&gt;
+            &lt;div&gt;
+                &lt;div class=""select2-container select2-container-active"" id=""s2id_agency"" style=""width: 150px;""&gt;
+                &lt;a href=""javascript:void(0)"" onclick=""return false;"" class=""select2-choice"" tabindex=""-1""&gt;   
+                &lt;span&gt;01_me&lt;/span&gt;
+                &lt;abbr class=""select2-search-choice-close"" style=""display:none;""&gt;&lt;/abbr&gt;   
+                &lt;div&gt;
+                &lt;b&gt;&lt;/b&gt;
+                &lt;/div&gt;
+                &lt;/a&gt;
+                &lt;input class=""select2-focusser select2-offscreen"" type=""text""&gt;&lt;/div&gt;
+                &lt;select name=""agency"" id=""agency"" style=""width:150px;"" class=""select2-offscreen"" tabindex=""-1""&gt;
+                &lt;option value=""14814""&gt;01_me&lt;/option&gt;
+                &lt;option value=""14333""&gt;A_RLAgency&lt;/option&gt;
+                &lt;option value=""14771""&gt;Agency_20150111183734&lt;/option&gt;
+                &lt;option value=""14254""&gt;RLAgency&lt;/option&gt;
+                &lt;option value=""14065""&gt;unknown_agency&lt;/option&gt;&lt;/select&gt;
+            &lt;/div&gt;
+        &lt;/td&gt;
+    &lt;/tr&gt;   
+&lt;/tbody&gt;
+</code></pre>
+
+<p></p>
+
+<p>This is my script:</p>
+
+<pre><code>        try {
+        WebDriverWait wait = new WebDriverWait(driver, 30);
+        List&lt;String&gt; displayed = new ArrayList&lt;String&gt;();
+        List&lt;String&gt; sorted = new ArrayList&lt;String&gt;();
+
+        List&lt;WebElement&gt; verifyAgency = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(By
+                .cssSelector(""#s2id_agency &gt; a.select2-choice &gt; span"")));
+
+
+        System.out.println(""NUMBER OF ROWS IN THIS TABLE = ""
+                + verifyAgency.size());
+
+
+        for (WebElement element : verifyAgency) {
+            System.out.println("""" + element.getText());
+            displayed.add(element.getText());
+            sorted.add(element.getText());
+        }
+
+        Collections.sort(sorted);
+        log.info(sorted);
+        if (!displayed.equals(sorted)) {
+
+            final String failedMsg = ""Agency is not in alphabatical ordr."";
+            log.error(failedMsg, null);
+            boolean passed = false;
+            Assert.assertFalse(passed, failedMsg);
+            System.out.println(failedMsg);
+        }
+
+    } catch (Exception e) {
+
+        final String failedMsg = ""Failed trying to check agency names in alphabetical order."";
+        log.error(failedMsg, null);
+        boolean passed = false;
+        Assert.assertFalse(passed, failedMsg);
+        System.out.println(failedMsg);
+    }
+</code></pre>
+",https://stackoverflow.com/questions/27932380,numpy-tfidf,How can I keep only the unique items in a Python list?,0.6,0.5,0.9103094
+6,10877930,how to get the unique items in jquery,0.54745793,"<p>I have the html file like below:</p>
+
+<pre><code>&lt;div id=""ultreecurri"" style=""float:left;""&gt;
+&lt;ul&gt;
+
+&lt;li id=""li1"" class=""popupul"" style=""text-align: left;""&gt;International&lt;/li&gt;
+&lt;li id=""li10"" class=""popupul"" style=""text-align: left;""&gt;Science&lt;/li&gt;
+&lt;li id=""li332"" class=""popupul"" style=""text-align: left;""&gt;Physics&lt;/li&gt;
+&lt;li id=""li2"" class=""popupul"" style=""text-align: left;""&gt;Africa&lt;/li&gt;
+&lt;li id=""li3"" class=""popupul"" style=""text-align: left;""&gt;Asia&lt;/li&gt;
+&lt;li id=""li5"" class=""popupul"" style=""text-align: left;""&gt;Caribbean&lt;/li&gt;
+&lt;li id=""li8"" class=""popupul"" style=""text-align: left;""&gt;North America&lt;/li&gt;
+&lt;li id=""li9"" class=""popupul"" style=""text-align: left;""&gt;South America&lt;/li&gt;
+&lt;li id=""li1"" class=""popupul"" style=""text-align: left;""&gt;International&lt;/li&gt;
+&lt;li id=""li10"" class=""popupul"" style=""text-align: left;""&gt; Science&lt;/li&gt;
+&lt;li id=""li332"" class=""popupul"" style=""text-align: left;""&gt;Physics&lt;/li&gt;
+&lt;li id=""li2"" class=""popupul"" style=""text-align: left;""&gt;Africa&lt;/li&gt;
+&lt;li id=""li3"" class=""popupul"" style=""text-align: left;""&gt;Asia&lt;/li&gt;
+&lt;li id=""li5"" class=""popupul"" style=""text-align: left;""&gt;Caribbean&lt;/li&gt;
+&lt;li id=""li8"" class=""popupul"" style=""text-align: left;""&gt;North America&lt;/li&gt;
+&lt;li id=""li9"" class=""popupul"" style=""text-align: left;""&gt;South America&lt;/li&gt;
+ &lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>how can i get the unique text of li items according to their liids.</p>
+",https://stackoverflow.com/questions/10877930,numpy-tfidf,How can I keep only the unique items in a Python list?,0.5,0.5,0.908583
+7,12237010,Only list unique values,0.54528296,"<p>I have two collection_select drop down menus that are currently set up like so:</p>
+
+<pre><code>&lt;div class=""field""&gt;
+    &lt;%= f.label :country_cont, ""Country"" %&gt;
+    &lt;%= f.collection_select(:country_cont, Country.all, :country, :country) %&gt;
+&lt;/div&gt;
+
+&lt;div class=""field""&gt;
+    &lt;%= f.label :city_cont, ""City"" %&gt;
+    &lt;%= f.collection_select(:city_cont, Job.all, :city, :city) %&gt;
+&lt;/div&gt;
+</code></pre>
+
+<p>What I would like is for the drop down to only display a list of unique values from my database tables (for example in City rather than displaying London 5 times because there are 5 rows that have that city I would like London to only be listed once). </p>
+
+<p>Any advice on this would be much appreciated! :)</p>
+",https://stackoverflow.com/questions/12237010,numpy-tfidf,How can I keep only the unique items in a Python list?,0.375,0.25,0.88319385
+8,33729310,how can i do math to items in a list in python?,0.54522836,"<p>I have this test file:</p>
+
+<pre><code>123 52 65 75 
+40 58 34 8
+
+98 89 89 98 
+45 34 29 49
+</code></pre>
+
+<p>and I would like to take every two numbers and multiply them together. I'm having some issues. I know I should do some kind of assignment, where I would start at x=0 and end at x+= 1 with a counter and everything, but I need help on getting started. </p>
+
+<p>Here's what I have so far:</p>
+
+<p>I have a file that's full of numbers and I want to take every three numbers in the file, add them together, and then divide that by 2. Here's what I have so far:</p>
+
+<pre><code>text= input('file: ')
+f = open(text, 'r')
+for line in f:
+    counter = 0
+    for n in line:
+        counter *= int(n)
+    print(counter)
+</code></pre>
+
+<p>This multiplies all of the numbers in the line together, but I just want every two. I feel like I'm close but need some advice. </p>
+",https://stackoverflow.com/questions/33729310,numpy-tfidf,How can I keep only the unique items in a Python list?,0.6666666666666666,0.5833333333333334,0.92512393
+9,33551570,How to show only unique values in a list?,0.5409965,"<p>If I have a list like the following: <code>1, 1, 1, 2, 3, 4, 4, 5, 5, 6</code>.</p>
+
+<p>I would like to somehow obtain the result of <code>2, 3, 6</code>. So that is, find the duplicate values, and not just remove the duplicates, but actually delete the values which were duplicate entirely (or rather, only return the values which weren't found to be duplicate).</p>
+
+<p>Is there a way to do this in Notepad++/Excel or something else?</p>
+",https://stackoverflow.com/questions/33551570,numpy-tfidf,How can I keep only the unique items in a Python list?,0.5714285714285714,0.5714285714285714,0.94824624
+10,7590950,List of unique items in a list of tuples,0.5215563,"<p>I have a list of tuples like this: <code>mylist = [(1,2,3),(6,1,1),(7,8,1),(3,4,5)]</code>. If I use the list comprehension <code>slist = [item for sublist in mylist for item in sublist]</code>, I could get <code>slist = [1,2,3,6,1,1,7,8,1,3,4,5]</code>.</p>
+
+<p>How should I modify if I need only unique elements in <code>slist</code> like this <code>[1,2,3,6,7,8,4,5]</code>?</p>
+",https://stackoverflow.com/questions/7590950,numpy-tfidf,How can I keep only the unique items in a Python list?,0.47619047619047616,0.47619047619047616,0.8990377
+1,39748350,Python remove duplicates from the list?,0.8493856,"<p>I have list like this(they are dimension values) </p>
+
+<pre><code>val = [6'6 X 9'8, 6'6"" X 9'8""]
+</code></pre>
+
+<p>I am using the set function to remove the duplicates.</p>
+
+<pre><code>val = set(val)
+</code></pre>
+
+<p>Output:</p>
+
+<pre><code>{6'6 X 9'8, 6'6"" X 9'8""}
+</code></pre>
+
+<p>I want the any value in the output if both values are same(digits should be equal):</p>
+
+<pre><code>either 6'6 X 9'8 or 6'6"" X 9'8""
+
+
+Separate values are like this ` 6'6 X 9'8` and 6'6"" X 9'8""
+</code></pre>
+
+<p>I want to remove the duplicates if values are completely different. Here in my case the values actually are same but the units are different(see the unit of number 6, in first value 6 has no mark but in second value 6 has mark of "").However set function giving considering both values different.</p>
+
+<p>Is there any way i can only check duplicates if only numbers are same.</p>
+",https://stackoverflow.com/questions/39748350,numpy-tfidf,How do I remove duplicates from a Python list?,0.6666666666666666,0.5333333333333333,0.93425983
+2,2849450,How to remove duplicates from a list?,0.8392916,"<p>I want to remove duplicates from a list but what I am doing is not working:</p>
+
+<pre><code>List&lt;Customer&gt; listCustomer = new ArrayList&lt;Customer&gt;();    
+for (Customer customer: tmpListCustomer)
+{
+  if (!listCustomer.contains(customer)) 
+  {
+    listCustomer.add(customer);
+  }
+ }
+</code></pre>
+",https://stackoverflow.com/questions/2849450,numpy-tfidf,How do I remove duplicates from a Python list?,0.75,0.75,0.9706657
+3,4343560,Remove duplicates from list,0.81128293,"<p>I have datatype:</p>
+
+<pre><code>data SidesType = Sides Int Int Int deriving (Show)
+</code></pre>
+
+<p>And I need a function which get a list of SidesType and remove duplicates from it.</p>
+
+<pre><code>*Main&gt; let a = [Sides 3 4 5,Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+*Main&gt; removeDuplicateFromList [] a
+[Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+</code></pre>
+
+<p>Here is my solution:</p>
+
+<pre><code>removeElementFromList :: [SidesType] -&gt; SidesType -&gt; [SidesType]
+removeElementFromList lst element  = 
+                      let (Sides a b c) = element
+                      in [(Sides x y z) | (Sides x y z) &lt;- lst, (x /= a) || (y /= b)]
+
+removeDuplicateFromList :: [SidesType] -&gt; [SidesType] -&gt; [SidesType]
+removeDuplicateFromList inlist outlist 
+                        | (length outlist) == 0 = inlist
+                        | otherwise = 
+                          let element = head outlist
+                              b = tail outlist
+                              filtered = removeElementFromList b element
+                      in removeDuplicateFromList (inlist ++ [element]) filtered
+</code></pre>
+
+<p>I am just wondering if there is any other way to write this code in more haskell-way ?</p>
+",https://stackoverflow.com/questions/4343560,numpy-tfidf,How do I remove duplicates from a Python list?,0.6153846153846154,0.6153846153846154,0.9194
+4,39237350,How do I remove consecutive duplicates from a list?,0.7890351,"<p>How do I remove consecutive duplicates from a list like this in python?</p>
+
+<pre><code>lst = [1,2,2,4,4,4,4,1,3,3,3,5,5,5,5,5]
+</code></pre>
+
+<p>Having a unique list or set wouldn't solve the problem as there are some repeated values like 1,...,1 in the previous list.</p>
+
+<p>I want the result to be like this:</p>
+
+<pre><code>newlst = [1,2,4,1,3,5]
+</code></pre>
+
+<p>Would you also please consider the case when I have a list like this 
+ <code>[4, 4, 4, 4, 2, 2, 3, 3, 3, 3, 3, 3]</code> 
+and I want the result to be <code>[4,2,3,3]</code> 
+rather than <code>[4,2,3]</code> .</p>
+",https://stackoverflow.com/questions/39237350,numpy-tfidf,How do I remove duplicates from a Python list?,0.8888888888888888,0.8888888888888888,0.9800722
+5,33403850,Remove duplicates from the list,0.78368455,"<p>I have a main List to store different lists that could be added at any time to main List. The problem I have is to delete the same values from the lists in the main list. So for example:</p>
+
+<p><strong>Initial List of lists:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'r')], [('not', 'p'), 'q'], ['p', 'q'], ['q', 'q'],
+ ['r', 'q']]
+</code></pre>
+
+<p><strong>Desired return:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'r')], [('not', 'p'), 'q'], ['p', 'q'], ['q'], ['r', 'q']]
+</code></pre>
+
+<p><strong>Second example</strong></p>
+
+<p><strong>Initial:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'q')], [('not', 'p'), 'q'], ['p', 'q'], ['q', 'q'],
+ [('not', r'), 'q']]
+</code></pre>
+
+<p><strong>return</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q')],
+ [('not', 'p'), 'q'], ['p', 'q'], ['q'], [('not', r'), 'q']]
+</code></pre>
+
+<p>Importantly, <strong>order must be the same</strong> and only the list inside the main list need not to have duplicates. I have seen many suggestions on stack overflow but none of them work because checking element by element would just leave me with 'diamond' or 'box' values on its own. Where in fact I need <code>('diamond','q')</code> tuple to be added in full. This question is different to similar questions because I want to sort a single list inside the main list.</p>
+",https://stackoverflow.com/questions/33403850,numpy-tfidf,How do I remove duplicates from a Python list?,0.5714285714285714,0.5714285714285714,0.92475927
+6,8761960,Remove duplicates in list,0.75958693,"<p>I got a list of objects(ip, domainname). and want to find the duplicates in them and remove the ones that has not got www in front of the domainname.</p>
+
+<p>so if it is in the list</p>
+
+<pre><code> 192.168.0.0   www.stackoverflow.com
+ 192.168.0.1   stackoverflow.com
+</code></pre>
+
+<p>I want to remove stackoverflow.com.</p>
+
+<p>So far this is my code I am passing my list of objects to this function: </p>
+
+<pre><code>  static List&lt;ServerBindings&gt; removeDuplicates(List&lt;ServerBindings&gt; inputList)
+        {
+            Dictionary&lt;string, string&gt; uniqueStore = new Dictionary&lt;string, string&gt;();
+            List&lt;ServerBindings&gt; finalList = new List&lt;ServerBindings&gt;();
+            foreach (var currValue in inputList)
+            {
+                if (!uniqueStore.ContainsKey(currValue.DomainName))
+                {
+                        uniqueStore.Add(currValue.DomainName, currValue.IPAddress);
+                        finalList.Add(new ServerBindings { DomainName = uniqueStore.Keys.ToString(), IPAddress = uniqueStore.Values.ToString() });
+                }
+            }
+
+            return finalList;
+        }
+</code></pre>
+
+<p>I have tried linq but as im new to it i tried to groupby but dont know how to say select ones where it has www in front of domain name.</p>
+
+<p><strong>EDIT  :::</strong></p>
+
+<p>tested this again and seems not to work...I mean the linq query selects only the ones that have www in front and ignores the ones without....to clarify if in list we have www.test.com, test.com and test3.com the end result should be www.test.com and test3.com</p>
+",https://stackoverflow.com/questions/8761960,numpy-tfidf,How do I remove duplicates from a Python list?,0.46153846153846156,0.46153846153846156,0.9158591
+7,29154280,How to remove duplicates from list<object>,0.7585931,"<p>I have a object in java called foo.
+I can do <code>foo.getDate();</code> and that will give me the date of one item.
+But now I have a <code>list&lt;foo&gt;</code> and I want to get per item one date.
+So if I loop through my list I will see this output:</p>
+
+<pre><code>3-1-2015
+3-1-2015
+5-1-2015
+8-1-2015
+8-1-2015
+</code></pre>
+
+<p>But I want to see:</p>
+
+<pre><code>3-1-2015
+5-1-2015
+8-1-2015
+</code></pre>
+
+<p>So I want that only the first item with a unique date will be added to the list.
+How can I do this in Java? </p>
+
+<p>Thanks in advance! </p>
+",https://stackoverflow.com/questions/29154280,numpy-tfidf,How do I remove duplicates from a Python list?,0.625,0.625,0.9228944
+8,9013730,Remove duplicates in a list (c#),0.7190831,"<p>I want to remove duplicates in a list using following code, but it does not work. Anyone could enlighten me? Thanks.</p>
+
+<pre><code>public sealed class Pairing
+{
+    public int Index { get; private set; }
+    public int Length { get; private set; }
+    public int Offset { get; private set; }
+
+    public Pairing(int index, int length, int offset)
+    {
+        Index = index;
+        Length = length;
+        Offset = offset;
+    }
+}
+
+
+class MyComparer : IEqualityComparer&lt;Pairing&gt;
+{
+    public bool Equals(Pairing x, Pairing y)
+    {
+        return ((x.Index == y.Index) &amp;&amp; (x.Length == y.Length) &amp;&amp; (x.Offset == y.Offset));
+    }
+
+    public int GetHashCode(Pairing obj)
+    {
+        return obj.GetHashCode();
+    }
+}
+class Program
+{
+    static void Main(string[] args)
+    {
+        List&lt;Pairing&gt; ps = new List&lt;Pairing&gt;();
+        ps.Add(new Pairing(2, 4, 14));
+        ps.Add(new Pairing(1, 2, 4));
+        ps.Add(new Pairing(2, 4, 14));
+
+        var unique = ps.Distinct(new MyComparer());
+        foreach (Pairing p in unique)
+        {
+            Console.WriteLine(""{0}\t{1}\t{2}"", p.Index, p.Length, p.Offset);
+        }
+        Console.ReadLine();
+    }
+}
+</code></pre>
+",https://stackoverflow.com/questions/9013730,numpy-tfidf,How do I remove duplicates from a Python list?,0.5333333333333333,0.5333333333333333,0.91956
+9,30342910,How do i remove duplicates in mongodb?,0.7088404,"<p>I have a database which consists of few collections , i have tried copying from one collection to another .
+In this process connection was lost and had to recopy them
+now i find around 40000 records duplicates.</p>
+
+<p>Format of my data:</p>
+
+<pre><code>{ 
+    ""_id"" : ObjectId(""555abaf625149715842e6788""), 
+    ""reviewer_name"" : ""Sudarshan A"", 
+    ""emp_name"" : ""Wilson Erica"", 
+    ""evaluation_id"" : NumberInt(550056), 
+    ""teamleader_id"" : NumberInt(17199), 
+    ""reviewer_id"" : NumberInt(1659), 
+    ""team_manager"" : ""Las Vegas"", 
+    ""teammanager_id"" : NumberInt(12245), 
+    ""team_leader"" : ""Thomas Donald"", 
+    ""emp_id"" : NumberInt(7781)
+}
+</code></pre>
+
+<p>here only evaluation id is unique.</p>
+
+<p>Queries that i have tried:</p>
+
+<pre><code>ensureIndex({id:1}, {unique:true, dropDups:true})
+</code></pre>
+",https://stackoverflow.com/questions/30342910,numpy-tfidf,How do I remove duplicates from a Python list?,0.625,0.625,0.9313436
+10,21136360,How to remove duplicates,0.7036922,"<p>I have this code:</p>
+
+<pre><code>&lt;?php
+session_start();
+include (""includes/conexiones.php"");
+
+$sql = ""SELECT * FROM trabajos ORDER BY id DESC LIMIT 1"";
+$resultado = mysql_query($sql);
+$fila = mysql_fetch_array($resultado);
+$lastid = $fila[""id""];
+
+if ($_POST[""cserv""] != """") {
+    $servicio = $_POST[""cserv""];
+}
+
+if ($_POST[""cdirv""] != """") {
+    $direccion = $_POST[""cdirv""];
+}
+
+if ($_POST[""cobserv""] != """") {
+    $observaciones = $_POST[""cobserv""];
+}
+
+if ($_POST[""cfotov""] != """") {
+    $foto = $_FILES[""cfotov""][""name""];
+    ini_set('post_max_size', '100M');
+    ini_set('upload_max_filesize', '100M');
+    ini_set('max_execution_time', '1000');
+    ini_set('max_input_time', '1000');
+    $fototmp = $_FILES[""cfotov""][""tmp_name""];
+    list($ancho, $alto) = getimagesize($fototmp);
+    $nuevoancho = 600;
+    $nuevoalto = 600 * $alto / $ancho;
+    $nuevaimg = imagecreatetruecolor($nuevoancho, $nuevoalto);
+    $idnuevaimg = imagecreatefromjpeg($fototmp);
+    imagecopyresized($nuevaimg, $idnuevaimg, 0, 0, 0, 0, $nuevoancho, $nuevoalto, $ancho, $alto);
+    imagejpeg($nuevaimg, ""imagenes/grandes/"" . $fotov . $lastid + 1);
+    $fototmp = $_FILES[""cfotov""][""tmp_name""];
+    list($ancho, $alto) = getimagesize($fototmp);
+    $nuevoancho = 144;
+    $nuevoalto = 144 * $alto / $ancho;
+    $nuevaimg = imagecreatetruecolor($nuevoancho, $nuevoalto);
+    $idnuevaimg = imagecreatefromjpeg($fototmp);
+    imagecopyresized($nuevaimg, $idnuevaimg, 0, 0, 0, 0, $nuevoancho, $nuevoalto, $ancho, $alto);
+}
+
+imagejpeg($nuevaimg, ""imagenes/peques/"" . $foto . $lastid + 1);
+$sql = ""INSERT INTO trabajos (servicio, direccion, observaciones, foto) VALUES ('$servicio',   '$direccion', '$observaciones', '$foto')"";
+mysql_query($sql);
+$idtrabajo = mysql_insert_id();
+header(""location:insertartrabajo2.php?vid=$idtrabajo"");
+?&gt;
+</code></pre>
+
+<p>The problem is in this line: <code>imagejpeg ($nuevaimg,""imagenes/grandes/"".$fotov.$lastid+1);</code></p>
+
+<p>where ""<code>$fotov</code>"" is the image name, ""<code>$lastid</code>"" is the last number in my database and ""+1"" is to increment that last number...</p>
+
+<p>But it doesn't run</p>
+
+<p>WhatÂ´s the right way to concatenate the variables? I know I have an error, but I can't find it</p>
+",https://stackoverflow.com/questions/21136360,numpy-tfidf,How do I remove duplicates from a Python list?,0.46153846153846156,0.46153846153846156,0.9268514
+1,32927580,Combine Two Tables in query,0.509493,"<p>I have two Tables in a SQL 2008 database that I need to merge two column's when I run the query. </p>
+
+<p><strong>Table1</strong> I need <code>Emply_ID</code>, <code>Emply_Name</code>, <code>Emply_HomeDept</code>, <code>Emply_Shift</code></p>
+
+<p><strong>Table2</strong> I need <code>Emply_ID</code>, <code>Emply_OtherDept</code>, <code>Emply_AltShift</code>.</p>
+
+<p>What I'd to be able to do is produce a single row, combining <code>HomeDept</code> and <code>OtherDept</code> together and <code>Shift</code> and <code>AltShift</code> together. So I would end up with</p>
+
+<pre><code>00124|John Doe|Loading,Packing,Shipping|Shift1,Shift2,Shift3
+</code></pre>
+",https://stackoverflow.com/questions/32927580,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.35294117647058826,0.35294117647058826,0.8556017
+2,35599330,Combine two tables in a new table,0.48475805,"<p>My two tables are:</p>
+
+<pre><code>PkID | HouseFk | house_extra_id | Price | discount_id
+1    | 5       | 6              | 1205  | 0
+
+PkID | HouseFk | PacketFk | Price | discount_id
+1    | 6       | 7        | 500   | 0
+</code></pre>
+
+<p>How can I combine those two into a new table which is not stored in a database but only used for output. I already tried <code>join</code> and <code>union all</code> but I can't get the desired table structure. I want the columns of the first and the second table, with <code>NULL</code> values where needed like so:</p>
+
+<pre><code>PkID | HouseFk | house_extra_id | Price | discount_id | PacketFk
+1    | 5       | 6              | 1205  | 0           | NULL
+1    | 6       | NULL           | 500   | 0           | 7
+</code></pre>
+
+<p>If I use <code>join</code> on <code>HouseFk</code> I only get combined rows where <code>HouseFk</code> value is present in both tables and <code>union all</code> leaves out some of my columns!</p>
+",https://stackoverflow.com/questions/35599330,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.42105263157894735,0.42105263157894735,0.88540673
+3,27267680,MySQL Query; Combine two tables,0.47923708,"<p>I have two tables: <code>Invoice</code> </p>
+
+<pre><code> id number   date      client end client city   vracht
+  1   4271   2014-5-28 ALLIN  STIHO      ZWOLLE 0
+</code></pre>
+
+<p>and <code>Materials</code>.</p>
+
+<pre><code> id number material thickness length width amount price
+  1 14271  Ocoume          10   2500  1220    150   2,3
+  2 14271  Ocoume          15   2500  1220     60   2,3
+  3 14271  Ocoume          18   2500  1220    125   2,3
+  4 14271  Ocoume          22   2500  1220     44   2,3
+  5 14271  Ocoume          40   2150  1000     72   2,3
+  6 14271  Ocoume          18   3100  1530     25   2,3
+</code></pre>
+
+<p>In the <code>Invoice</code> table are the invoices. In the <code>Materials</code> table are the materials that belong to the invoices. </p>
+
+<p>What I want is to combine those, which have the same invoice number (number column in the table), with a select-query, like this:</p>
+
+<pre><code>number date      client end client city   vracht material thickness length width amount price
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          10   2500  1220    150   2,3
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          15   2500  1220     60   2,3
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          18   2500  1220    125   2,3
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          22   2500  1220     44   2,3
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          40   2150  1000     72   2,3
+ 14271 2014-5-28 ALLIN  STIHO      ZWOLLE      0 Ocoume          18   3100  1530     25   2,3
+</code></pre>
+
+<p>How would this query look?</p>
+",https://stackoverflow.com/questions/27267680,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.35294117647058826,0.35294117647058826,0.879373
+4,1998770,Combine two tables in SQLite,0.47873747,"<p>I have two tables, ta and tb:</p>
+
+<p>ta:</p>
+
+<pre><code>key col1  
+--------
+k1 a 
+k2 c 
+</code></pre>
+
+<p>tb:</p>
+
+<pre><code>key col2  
+-------
+k2 cc 
+k3 ee 
+</code></pre>
+
+<p>They connected by ""key"". I want to know how can I get a table, tc, like:</p>
+
+<pre><code>key col1 col2  
+-------------
+k1 a  
+k2 c cc 
+k3  ee
+</code></pre>
+
+<p>Is there a easy method instead of inserting every record? They are one million records of tables so I need an effective way. Thanks!</p>
+",https://stackoverflow.com/questions/1998770,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.35294117647058826,0.35294117647058826,0.88015544
+5,31331310,Pandas combine rows that share an association,0.4786709,"<p>I have a dataframe of user - item combinations.</p>
+
+<pre><code>    user    item
+0   user1   item1
+1   user1   item2
+2   user1   item3
+3   user2   item1
+4   user2   item4
+5   user3   item1
+6   user3   item2
+7   user3   item4
+</code></pre>
+
+<p>What I want to do is get an edge list of items that share the same user (simpler) or a co-occurrence matrix of how often two items share the same user (more complicated). To be more clear, the co-occurrence matrix would show how often two items are bought together.</p>
+
+<p>Here is an example of the Edge list</p>
+
+<pre><code>    pair1   pair2
+0   item1   item2
+1   item2   item3
+2   item3   item1
+3   item1   item4
+4   item1   item4
+5   item1   item2
+6   item2   item4
+</code></pre>
+
+<p>Co-occurrence matrix</p>
+
+<pre><code>         item1  item2   item3   item4
+item1      5      2       1       2
+item2      2      4       1       1
+item3      1      1       2       0
+item4      2      1       0       3
+</code></pre>
+",https://stackoverflow.com/questions/31331310,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.3157894736842105,0.21052631578947367,0.89736253
+6,4703320,mySQL - query to combine two tables,0.47278658,"<p>I have two tables. The first one holds information about cities:</p>
+
+<p>Locations:</p>
+
+<pre><code>locID     |   locationID    |  locationName    |  countryCode    |
+1         |      2922239    |     Berlin       |      de         |
+2         |      291074     |     Paris        |      fr         |
+3         |      295522     |    Orlando       |      us         |
+3         |      292345     |    Tokyo         |      jp         |
+</code></pre>
+
+<p>There is a second table, which holds alternative names for locations. There might be NO alternative name for a location in the Locations table:
+AlternateNames:</p>
+
+<pre><code>altNameID |   locationID    |  alternateName    |
+1         |      2922239    |     Berlino       | 
+2         |      2922239    |     Berlina       |
+3         |      2922239    |     capital       |
+4         |      291074     |     Parisa        |
+5         |      291074     |     Pariso        | 
+6         |      295522     |     Orlandola     |
+7         |      295522     |     Orlandolo     |
+</code></pre>
+
+<p>What I would like to get is the locationID, name and the countryCode of a location for a location name search like ""Berlin"", or ""Ber"":</p>
+
+<pre><code>|   locationID   |   name       |  countryCode    |
+|   2922239      |   Berlin     |        de       | 
+</code></pre>
+
+<p>However, if the user searches for ""Berlino"", I would like to get the alternateName back:</p>
+
+<pre><code>|   locationID   |   name       |  countryCode    |
+|   2922239      |   Berlino    |        de       | 
+</code></pre>
+
+<p>The ""locationName"" has a higher priority than the alternateName, if the searchterm matches both.</p>
+
+<p>I can't figure out how to build a query to do that. Since the name can come from one of the two tables, it seems quite difficult to me.</p>
+
+<p>Any help is really appreciated!</p>
+",https://stackoverflow.com/questions/4703320,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.3333333333333333,0.8882096
+7,10972410,pandas: combine two columns in a DataFrame,0.47213382,"<p>I have a pandas DataFrame that has multiple columns in it:</p>
+
+<pre><code>Index: 239897 entries, 2012-05-11 15:20:00 to 2012-06-02 23:44:51
+Data columns:
+foo                   11516  non-null values
+bar                   228381  non-null values
+Time_UTC              239897  non-null values
+dtstamp               239897  non-null values
+dtypes: float64(4), object(1)
+</code></pre>
+
+<p>where <code>foo</code> and <code>bar</code> are columns which contain the same data yet are named differently. Is there are a way to move the rows which make up <code>foo</code> into <code>bar</code>, ideally whilst maintaining the name of <code>bar</code>? </p>
+
+<p>In the end the DataFrame should appear as:</p>
+
+<pre><code>Index: 239897 entries, 2012-05-11 15:20:00 to 2012-06-02 23:44:51
+Data columns:
+bar                   239897  non-null values
+Time_UTC              239897  non-null values
+dtstamp               239897  non-null values
+dtypes: float64(4), object(1)
+</code></pre>
+
+<p>That is the NaN values that made up bar were replaced by the values from <code>foo</code>.</p>
+",https://stackoverflow.com/questions/10972410,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.42105263157894735,0.3157894736842105,0.89172447
+8,20230860,MySQL how do I combine these tables?,0.47002068,"<p>I have three tables:</p>
+
+<pre><code>blog_posts
+  int id (auto increment)
+  varchar(255) title
+  text content
+
+blog_tags
+  int id (auto increment)
+  varchar(63) name
+
+blog_posttags
+  int id (auto increment)
+  int post_id
+  int tag_id
+</code></pre>
+
+<p>How can I get (preferably with as few as possibly queries) this data like a multidimensional array with the following structure?</p>
+
+<p>I can figure out how to make the array from the database, but not how to get it done like this without making a query for every blogpost I receive to see which tags belong to it. </p>
+
+<pre><code>$blogposts = array(
+    array(
+        'id' =&gt; 0,
+        'title' =&gt; 'blogpost title',
+        'content' =&gt; 'blogpost content',
+        'tags' =&gt; array(
+            'tagname1', 'tagname2', 'tagname3', ...,
+        )
+    ),
+    ... (multiple blogposts because WHERE condition may return more than 1)
+)
+</code></pre>
+
+<p>I'd imagine I have to use <code>UNION</code> or <code>JOIN</code> or something like that, but I'm not really experienced with advanced MySQL statements.</p>
+
+<p>Edit: You may assume that a <code>tag_id</code> in <code>blog_posttags</code> also exists in <code>blog_tags</code>, same goes with <code>post_id</code> and <code>blog_posts</code>.</p>
+",https://stackoverflow.com/questions/20230860,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.5263157894736842,0.5263157894736842,0.915338
+9,896390,How do I combine two JQuery functions,0.46825585,"<p>Could someone please give me a hand and tell me what is wrong with this script? The answer that was posted did not work. What I get when I use that code is the entire html page being submitted. This is what I can see from the console. Can someone please help me out? Thanks.</p>
+
+<p><hr /></p>
+
+<pre><code>$(function() {
+    $('#add_customer_form').submit(function() {
+        var data = $(this).serialize();
+        var url = $(this).attr('action');
+        var method = $(this).attr('method');
+        $.ajax({
+            url: url,
+            type: method,
+            data: data,
+            dataType: 'json',
+            success: function(data) {
+                var $div = $('&lt;div&gt;').attr('id', 'message').html(data.message);
+                if(data.success == 0) {
+                    $div.addClass('error');
+                } else {
+                    // START CHANGE
+                    // you need to get `datastring` from somewhere
+                    $.ajax({
+                       type: ""POST"",
+                       url: ""body.php?action=admCustomer"",
+                       data: dataString,
+                       success: function(){
+                           $('#contact input[type=text]').val('');
+                           $div.addClass('success');
+                       }
+                    });
+                    // END CHANGE
+                }
+                $('body').append($div);
+            }
+        });
+        return false;
+    });
+});
+</code></pre>
+",https://stackoverflow.com/questions/896390,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.5263157894736842,0.5263157894736842,0.9242214
+10,32624660,How do I combine two files into one?,0.45018563,"<p>i have 2 and possibly more files to process. 
+file 1:</p>
+
+<pre><code>20150115,6601,30,4303.60,751,9000707480,20141201,TM985761,6870904569,USD,FX0000000000000000000001
+20150115,6601,30,4303.60,751,9000707480,20141201,TM951728,6870904569,USD,FX0000000000000000000002
+</code></pre>
+
+<p>file 2:  </p>
+
+<pre><code>20150115,6601,30,2400.00,751,9000707845,20141201,TM960897,6870904569,USD,FX0000000000000000000003
+20150115,6601,30,2400.00,751,9000707845,20141201,TM946939,6870904569,USD,FX0000000000000000000004
+</code></pre>
+
+<p>so how to combine these files into </p>
+
+<p>file 3:</p>
+
+<pre><code>20150115,6601,30,4303.60,751,9000707480,20141201,TM985761,6870904569,USD,FX0000000000000000000001
+20150115,6601,30,4303.60,751,9000707480,20141201,TM951728,6870904569,USD,FX0000000000000000000002
+20150115,6601,30,2400.00,751,9000707845,20141201,TM960897,6870904569,USD,FX0000000000000000000003
+20150115,6601,30,2400.00,751,9000707845,20141201,TM946939,6870904569,USD,FX0000000000000000000004
+</code></pre>
+
+<p>by now, im unable to process multiple files using below </p>
+
+<pre><code>cd /npcs/Rel2A/PROD/inbound/FXCSV/received
+for i in `ls -l *.csv.dat | awk '/^-/ {print $NF}'`
+do
+cp $i /npcs/Rel2A/PROD/inbound/FXCSV/bckp_files/$i.orig
+      echo $i
+awk -F, '{for(i=1;i&lt;=NF;i++){printf ""%-20s"", $i};printf ""\n""}'  $i  &gt; fxcsv00.dat
+</code></pre>
+
+<p>please help</p>
+",https://stackoverflow.com/questions/32624660,numpy-tfidf,How do I combine two pandas tables using a column they share?,0.5,0.5,0.92894727
+1,31750540,Pandas merge dataframes on same column,0.7591162,"<p>I am writing a scraper and I want loop through a list of links and merge all results as columns to a dataframe on same key (like a left join).</p>
+
+<p>I run this code in the Ipython Notebook, the resulting csv that comes from the dataframe does not make sense, however if after running the script I merge df and df2 on the mutual column ""questions"", I get the join that I need, but in the script there's something wrong.</p>
+
+<p>Here's the whole script, there's log in with requests but you don't have to make a user, you can run it as a guest and you just won't get all answers in the review.</p>
+
+<pre><code>import requests
+from bs4 import BeautifulSoup as bs
+import csv
+import pandas as pd
+
+get_url = 'https://www.g2crowd.com/login?form=login'
+post_url = 'https://www.g2crowd.com/user_sessions'
+review_url = 'https://www.g2crowd.com/survey_responses/salesforce-crm-review-29972'
+
+links = []
+
+with open(""links.csv"", ""r"") as f:
+    spamreader = csv.reader(f, delimiter=',')
+    for row in spamreader:
+        links.append(row)
+links = links[1:]
+
+s = requests.Session()
+r = s.get(get_url)
+soup = bs(r.text)
+token = soup.select('input[name=""authenticity_token""]')[0]['value']
+username = 'email@gmail.com'
+password = 'password'
+
+payload = {""user_session[login_email]"": ""email@gmail.com"", ""user_session[password]"": ""password""}
+payload['authenticity_token'] = token
+Referer = dict(Referer=get_url)
+r = s.post(post_url, data=payload, headers=Referer)
+print r.status_code
+
+df = pd.read_csv(""data.csv"")
+#df = df.set_index('questions')
+for link in links:
+    r = s.get(link[0])
+    soup = bs(r.text)
+    title = soup.title.contents[0]
+    question_wrapper = soup.findAll(""div"", class_=""question-wrapper"")
+    print len(question_wrapper)
+    questions = []
+    answers = []
+    scraped_titles = []
+    tricky_title = 'Salesforce CRM Review by G2 Crowd User in Transportation/Trucking/Railroad - March 13, 2013'
+    with open(""scraped_titles.csv"", ""r"") as f:
+        spamreader = csv.reader(f, delimiter=',')
+        for row in spamreader:
+            scraped_titles.append(row[0])
+        scraped_titles = set(scraped_titles)
+        if (title not in scraped_titles and title != tricky_title):
+            for question in question_wrapper:
+                q = question.label.contents[0]
+                a = question.div.contents[0].text
+                questions.append(q)
+                answers.append(a)
+                #qa = zip(questions, answers)
+                qa = dict(questions=questions, answers=answers)
+                df2 = pd.DataFrame(qa)
+                #df2 = df2.set_index('questions', inplace=True)
+                #df2.to_csv(title + "".csv"", encoding='utf-8')
+                df = pd.merge(df, df2, how='left', on='questions')
+
+            with open(""scraped_titles.csv"", ""a"") as csvwriter:
+                spamreader = csv.writer(csvwriter, delimiter=',')
+                spamreader.writerow([unicode(title).encode(""utf-8"")])
+        else:
+            pass
+df.to_csv(""all_data.csv"", encoding='utf-8')
+</code></pre>
+
+<p>I also tried to save every review to .csv and then merge everything with Pandas, but I get a weird, rare undocumented error:</p>
+
+<blockquote>
+  <p>Error: new-line character seen in unquoted field - do you need to open 
+  the file in universal-newline mode?</p>
+</blockquote>
+
+<p>I have been trying to find my error for a pretty while, if somebody can point it out it would be extremely helpful.
+Also, I hope I have formatted the post according to the rules, if not please help me to correct it.</p>
+",https://stackoverflow.com/questions/31750540,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.5882352941176471,0.47058823529411764,0.91199905
+2,38089010,Merge a list of pandas dataframes,0.68663776,"<p>There has been many similar questions but none specifically to this.</p>
+
+<p>I have a list of data frames and I need to merge them together using a unique column <code>(date)</code>. Field names are different so concat is out. </p>
+
+<p>I can manually use <code>df[0].merge(df[1],on='Date').merge(df[3],on='Date)</code> etc. to merge each df one by one, but the issue is that the number of data frames in the list differs with user input.</p>
+
+<p>Is there any way to merge that just combines all data frames in a list at one go? Or perhaps some for in loop at does that?</p>
+
+<p>I am using Python 2.7.</p>
+",https://stackoverflow.com/questions/38089010,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.47058823529411764,0.35294117647058826,0.88777804
+3,37855450,Merge Pandas DataFrames in Python,0.6834831,"<p>I have two pandas dataframes. The first one contains 3401 row 1 column, the second one is 4 row with 3 column. </p>
+
+<p>But what I got is (exemple output of my script): </p>
+
+<pre><code> DataFrame1      |     DataFrame2 
+</code></pre>
+
+<hr>
+
+<pre><code> - email1        |     -Id1  -Project1 -Descr1
+ - email2        |     -Id2  -Project2 -Descr2
+ - email3        |     -Id3  -Project3 -Descr3
+ - email4        |     -Id4  -Project4 -Descr4
+ - email5        |     -None -None     -None 
+  ... ....       |      ... ...   
+ - email3401     |     -None -None     -None
+</code></pre>
+
+<p>What I want to do is for every mail, I want to get something like that : </p>
+
+<pre><code> - mail1, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4
+ - mail2, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4
+ ... ...
+ - mail3401, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4 
+</code></pre>
+
+<p>Thanks for Advices !</p>
+
+<p>Here is my code : </p>
+
+<pre><code>     path = r""/Users/kd/path""
+     allFiles = glob.glob(path + ""/*.csv"")
+     frame = pd.DataFrame()
+     file_names = []
+     j=0
+     for file_ in allFiles:
+         name = os.path.splitext(file_)[0]
+         i = int(name[-1])
+         file_names.append(name)
+         df = pd.read_csv(file_, index_col = None, header = 0)
+         if j&gt;0:
+            globals()[""self.dfInternautes%s""%i] =   pd.concat([globals([""self.dfInternautes%s""%i], df], axis=1)
+         else: 
+            globals()[""self.dfInternautes%s""%i] = df
+         j += 1
+</code></pre>
+",https://stackoverflow.com/questions/37855450,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.375,0.375,0.89900166
+4,39128620,Unable to merge multiIndexed pandas dataframes,0.66365945,"<p>I believe I am ultimately looking for a way to change the dtype of data frame indices.  Please allow me to explain:</p>
+
+<p>Each df is multi-indexed on (the same) four levels.  One level consists of  mixed labels of integers, integer and letters (like D8), and just letters.  </p>
+
+<p>However, for df1, the integers within the index labels are surrounded by quotation marks, while for df2, the same integer lables are free of any quotes; i.e.,</p>
+
+<pre><code>df1.index.levels[1]  
+Index(['Z5', '02', '1C', '26', '2G', '2S', '30', '46', '48', '5M', 'CSA', etc...'],     dtype='object', name='BMDIV')
+
+df2.index.levels[1]  
+Index([   26,    30,    46,    48,    72,  '1C',  '5M',  '7D',  '7Y',  '8F',
+        '8J',  'AN',  'AS',  'C3',  'CA', etc.
+      dtype='object', name='BMDIV')
+</code></pre>
+
+<p>When I try to merge these tables  </p>
+
+<pre><code>df_merge = pd.merge(df1, df2, how='left', left_index=True, right_index=True)
+</code></pre>
+
+<p>I get: </p>
+
+<blockquote>
+  <p>TypeError: type object argument after * must be a sequence, not map</p>
+</blockquote>
+
+<p>Is there a way to change, for example, the type of label in df2 so that the numbers are in quotes and therefore presumably match the corresponding labels in df1?</p>
+",https://stackoverflow.com/questions/39128620,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.35294117647058826,0.35294117647058826,0.90411377
+5,32480380,Expand and merge Pandas dataframes,0.61516005,"<p>I have two dataframes I would like to merge.
+DF1 has this form</p>
+
+<pre><code>index c1 c2
+a1    1  2
+a1    2  1
+a1    3  1
+b1    5  2
+b1    4  7
+</code></pre>
+
+<p>DF2 is another set of data, which shares a condensed version of the index</p>
+
+<pre><code>index  c3  c4
+a1     9   10
+b1     7   8
+</code></pre>
+
+<p>I would like to populate DF1 with the data from DF2</p>
+
+<pre><code>index c1 c2 c3 c4
+a1    1  2  9  10
+a1    2  1  9  10
+a1    3  1  9  10
+b1    5  2  7  8
+b1    4  7  7  8
+</code></pre>
+
+<p>What is the most efficient way to do this?</p>
+",https://stackoverflow.com/questions/32480380,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.375,0.375,0.88754046
+6,34073280,Joining Pandas Dataframes on shared indexes,0.5796615,"<p>I have 3 <code>DataFrames</code> that have differing numbers of shared indexes. For example:</p>
+
+<pre><code>&gt;&gt;&gt; df0=pd.DataFrame(index=pd.MultiIndex.from_product([[1,2,3,4],[2011,2012],['A','B']], names=['Season','Year','Location']))
+&gt;&gt;&gt; df0['Value0']=np.random.randint(1,100,len(df0))
+&gt;&gt;&gt; 
+&gt;&gt;&gt; df1=pd.DataFrame(index=pd.MultiIndex.from_product([[2011,2012],['A','B']], names=['Year','Location']))
+&gt;&gt;&gt; df1['Value1']=np.random.randint(1,100,len(df1))
+&gt;&gt;&gt; 
+&gt;&gt;&gt; df2=pd.DataFrame(index=['A','B'])
+&gt;&gt;&gt; df2.index.name='Location'
+&gt;&gt;&gt; df2['Value2']=np.random.randint(1,100,len(df2))
+&gt;&gt;&gt; df0
+                      Value0
+Season Year Location        
+1      2011 A             18
+            B             63
+       2012 A             88
+            B             30
+2      2011 A             35
+            B             60
+       2012 A             61
+            B              4
+3      2011 A             70
+            B              9
+       2012 A             11
+            B             38
+4      2011 A             68
+            B             57
+       2012 A             13
+            B             35
+&gt;&gt;&gt; df1
+               Value1
+Year Location        
+2011 A             22
+     B             74
+2012 A             73
+     B             44
+&gt;&gt;&gt; df2
+          Value2
+Location        
+A             70
+B             85
+&gt;&gt;&gt; 
+</code></pre>
+
+<p>I am looking for the best way to join them on their common indexes. </p>
+
+<p>Things I have tried:</p>
+
+<p>1) <code>pd.concat([df0,df1,df2],1)</code> would be nice because it accepts a list of dataframes, but this appears to only work if the dataframes have the same number of indexes.</p>
+
+<p>2) Joining either of the multiindex dataframes with the single index <code>DataFrame</code> works: <code>df1.join(df2)</code> or <code>df0.join(df2)</code>. However joining the <code>DataFrame</code> with two indexes with the <code>DataFrame</code> with three indexes does not: <code>df0.join(df1)</code> and gives me the following error: ""NotImplementedError: merging with more than one level overlap on a multi-index is not implemented""</p>
+
+<p>At this point, the approach I have been taking is to reset the indexes and use <code>pd.merge()</code>. See below:</p>
+
+<pre><code>def JoinMulti(DFList):
+    FinalDF=DFList[0].reset_index()
+    for OtherDF in DFList[1:]:
+        FinalDF=pd.merge(FinalDF, OtherDF.reset_index(), how='outer')
+
+    #Now I want reindex it so that it's indexed the same as the `DataFrame` with the highest number of levels
+    NLevels=[x.index.nlevels for x in DFList]
+    MaxIndexPos=NLevels.index(max(NLevels))
+    FinalIndex=DFList[MaxIndexPos].index
+    FinalDF=FinalDF.set_index(FinalIndex.names).reindex(FinalIndex)
+    return FinalDF
+
+&gt;&gt;&gt; JoinMulti([df0,df1,df2])
+                      Value0  Value1  Value2
+Season Year Location                        
+1      2011 A             43       5      96
+            B             63      46      97
+       2012 A             68       6      96
+            B             23      99      97
+2      2011 A             66       5      96
+            B             30      46      97
+       2012 A             45       6      96
+            B             79      99      97
+3      2011 A             66       5      96
+            B             21      46      97
+       2012 A             86       6      96
+            B             11      99      97
+4      2011 A             95       5      96
+            B             58      46      97
+       2012 A             32       6      96
+            B             80      99      97
+&gt;&gt;&gt; 
+</code></pre>
+
+<p>Is this a reasonable approach? Are there any improvements that could be made or any exceptions that I'm forgetting about?</p>
+",https://stackoverflow.com/questions/34073280,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.47058823529411764,0.47058823529411764,0.8888864
+7,38807890,pandas merge dataframes on closest timestamp,0.57860273,"<p>I want to merge two dataframes on three columns: email, subject and timestamp. 
+The timestamps between the dataframes differ and I therefore need to identify the closest matching timestamp for a group of email &amp; subject. </p>
+
+<p>Below is a reproducible example using a function for closest match suggested for <a href=""http://stackoverflow.com/questions/24614474/pandas-merge-on-name-and-closest-date?noredirect=1&amp;lq=1"">this</a> question.</p>
+
+<pre><code>import numpy as np
+import pandas as pd
+from pandas.io.parsers import StringIO
+
+def find_closest_date(timepoint, time_series, add_time_delta_column=True):
+   # takes a pd.Timestamp() instance and a pd.Series with dates in it
+   # calcs the delta between `timepoint` and each date in `time_series`
+   # returns the closest date and optionally the number of days in its time delta
+   deltas = np.abs(time_series - timepoint)
+   idx_closest_date = np.argmin(deltas)
+   res = {""closest_date"": time_series.ix[idx_closest_date]}
+   idx = ['closest_date']
+   if add_time_delta_column:
+      res[""closest_delta""] = deltas[idx_closest_date]
+      idx.append('closest_delta')
+   return pd.Series(res, index=idx)
+
+
+a = """"""timestamp,email,subject
+2016-07-01 10:17:00,a@gmail.com,subject3
+2016-07-01 02:01:02,a@gmail.com,welcome
+2016-07-01 14:45:04,a@gmail.com,subject3
+2016-07-01 08:14:02,a@gmail.com,subject2
+2016-07-01 16:26:35,a@gmail.com,subject4
+2016-07-01 10:17:00,b@gmail.com,subject3
+2016-07-01 02:01:02,b@gmail.com,welcome
+2016-07-01 14:45:04,b@gmail.com,subject3
+2016-07-01 08:14:02,b@gmail.com,subject2
+2016-07-01 16:26:35,b@gmail.com,subject4
+""""""
+
+b = """"""timestamp,email,subject,clicks,var1
+2016-07-01 02:01:14,a@gmail.com,welcome,1,1
+2016-07-01 08:15:48,a@gmail.com,subject2,2,2
+2016-07-01 10:17:39,a@gmail.com,subject3,1,7
+2016-07-01 14:46:01,a@gmail.com,subject3,1,2
+2016-07-01 16:27:28,a@gmail.com,subject4,1,2
+2016-07-01 10:17:05,b@gmail.com,subject3,0,0
+2016-07-01 02:01:03,b@gmail.com,welcome,0,0
+2016-07-01 14:45:05,b@gmail.com,subject3,0,0
+2016-07-01 08:16:00,b@gmail.com,subject2,0,0
+2016-07-01 17:00:00,b@gmail.com,subject4,0,0
+""""""
+</code></pre>
+
+<p>Notice that for a@gmail.com the closest matched timestamp is 10:17:39, whereas for b@gmail.com the closest match is 10:17:05.</p>
+
+<pre><code>a = """"""timestamp,email,subject
+2016-07-01 10:17:00,a@gmail.com,subject3
+2016-07-01 10:17:00,b@gmail.com,subject3
+""""""
+
+b = """"""timestamp,email,subject,clicks,var1
+2016-07-01 10:17:39,a@gmail.com,subject3,1,7
+2016-07-01 10:17:05,b@gmail.com,subject3,0,0
+""""""
+df1 = pd.read_csv(StringIO(a), parse_dates=['timestamp'])
+df2 = pd.read_csv(StringIO(b), parse_dates=['timestamp'])
+
+df1[['closest', 'time_bt_x_and_y']] = df1.timestamp.apply(find_closest_date, args=[df2.timestamp])
+df1
+
+df3 = pd.merge(df1, df2, left_on=['email','subject','closest'], right_on=['email','subject','timestamp'],how='left')
+
+df3
+timestamp_x        email   subject             closest  time_bt_x_and_y         timestamp_y  clicks  var1
+  2016-07-01 10:17:00  a@gmail.com  subject3 2016-07-01 10:17:05         00:00:05                 NaT     NaN   NaN
+  2016-07-01 02:01:02  a@gmail.com   welcome 2016-07-01 02:01:03         00:00:01                 NaT     NaN   NaN
+  2016-07-01 14:45:04  a@gmail.com  subject3 2016-07-01 14:45:05         00:00:01                 NaT     NaN   NaN
+  2016-07-01 08:14:02  a@gmail.com  subject2 2016-07-01 08:15:48         00:01:46 2016-07-01 08:15:48     2.0   2.0
+  2016-07-01 16:26:35  a@gmail.com  subject4 2016-07-01 16:27:28         00:00:53 2016-07-01 16:27:28     1.0   2.0
+  2016-07-01 10:17:00  b@gmail.com  subject3 2016-07-01 10:17:05         00:00:05 2016-07-01 10:17:05     0.0   0.0
+  2016-07-01 02:01:02  b@gmail.com   welcome 2016-07-01 02:01:03         00:00:01 2016-07-01 02:01:03     0.0   0.0
+  2016-07-01 14:45:04  b@gmail.com  subject3 2016-07-01 14:45:05         00:00:01 2016-07-01 14:45:05     0.0   0.0
+  2016-07-01 08:14:02  b@gmail.com  subject2 2016-07-01 08:15:48         00:01:46                 NaT     NaN   NaN
+  2016-07-01 16:26:35  b@gmail.com  subject4 2016-07-01 16:27:28         00:00:53                 NaT     NaN   NaN
+</code></pre>
+
+<p>The result is wrong, mainly because the closest date is incorrect since it does not take into account email &amp; subject.</p>
+
+<p>The expected result is</p>
+
+<p><a href=""http://i.stack.imgur.com/DeVc5.png"" rel=""nofollow""><img src=""http://i.stack.imgur.com/DeVc5.png"" alt=""enter image description here""></a></p>
+
+<p>Amending the function to give the closest timesstamps for a given email and subject would be helpful. </p>
+
+<pre><code>df1.groupby(['email','subject'])['timestamp'].apply(find_closest_date, args=[df1.timestamp])
+</code></pre>
+
+<p>But that gives an error as the function is not defined for a group object. 
+What's the best way of doing this? </p>
+",https://stackoverflow.com/questions/38807890,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.47058823529411764,0.35294117647058826,0.88189554
+8,26220730,How to merge a list of dataframes by a single column?,0.5760387,"<p>I have a list of dataframes, each of which has a ""Name"" column and a ""Sample"" column.</p>
+
+<pre><code>df1:
+
+Name Sample1
+A 23
+B 445
+C 456
+
+df2:
+
+Name Sample2
+A 45
+B 984
+C 374
+</code></pre>
+
+<p>How can I merge all the dataframes in my list so they end up like so:</p>
+
+<pre><code>merged:
+
+Name Sample1 Sample2
+A 23 45
+B 445 984
+C 456 374
+</code></pre>
+
+<p>I have tried answers from similar questions on SO but none of them have produced the desired result. E.g. <code>merged.data.frame = Reduce(function(...) merge(..., all=T), list.of.data.frames)</code></p>
+
+<p>Edit:</p>
+
+<p>My original script is listed below</p>
+
+<pre><code># List all files in current working directory
+fs &lt;- list.files()
+
+# Load the data from each file into a list of data frames
+dfs &lt;- lapply(fs, read.table, header=TRUE, sep=""\t"")
+
+# Select only the Name and Concentration columns from the list of data frames
+dfs &lt;- lapply(dfs, subset, select=c(Name, Concentration))
+
+# Sort each dataframe alphabetically by the Name column
+dfs &lt;- lapply(dfs, function(df){df[order(df$Name),]})
+
+# Rename each Concentration heading with the basename of the filename where the data originates
+for (i in 1:length(dfs)){colnames(dfs[[i]])[2] &lt;- substr(fs[i], 1, nchar(fs[i]) - 4)}
+
+# Merge all the dataframes together by the Name column
+
+# Write merged dataframe out to a tab-delimited file
+write.table(dfs, ""."", sep=""\t"")
+</code></pre>
+",https://stackoverflow.com/questions/26220730,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.45454545454545453,0.45454545454545453,0.915707
+9,21923880,Merge dataframes on index,0.57567245,"<p>So I have two dataframes, in pandas:</p>
+
+<pre><code>x = pd.DataFrame([[1,2],[3,4]])
+&gt;&gt;&gt; x
+   0  1
+0  1  2
+1  3  4
+y = pd.DataFrame([[7,8],[5,6]])
+&gt;&gt;&gt; y
+   0  1
+0  7  8
+1  5  6
+</code></pre>
+
+<p>Clearly they are the same size. Now it seems you can do merges and joins on a selected column, but I can't seem to do it on an index. I want the outcome to be as:</p>
+
+<pre><code>   0  1  2  3
+0  7  8  1  2
+1  5  6  3  4
+</code></pre>
+",https://stackoverflow.com/questions/21923880,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.4,0.4,0.86362326
+10,34954380,merge and sum two dataframes where columns match python pandas,0.5671019,"<p>I might be approaching this is the wrong way. If I have two dataframes a and b:</p>
+
+<p>Dataframe A:</p>
+
+<pre><code>a b c
+1 2 4
+1 6 5
+1 8 7
+</code></pre>
+
+<p>and Dataframe B:</p>
+
+<pre><code>a b c d
+1 2 4 9
+1 6 5 7
+1 8 7 10
+</code></pre>
+
+<p>And I want to join them, but cruically sum the columns where the column name matchs, and keep the column names that don't match. So the final joined table would look like:</p>
+
+<pre><code>a   b   c   d
+2   4   8   9
+2   12  10  7
+2   16  14  10
+</code></pre>
+
+<p>Note: The indexs would always match (i.e the same number of records in the same order)</p>
+",https://stackoverflow.com/questions/34954380,numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,0.38095238095238093,0.2857142857142857,0.878662
+1,348170,How to undo 'git add' before commit?,0.51204425,"<p>I mistakenly added files using the command:</p>
+
+<pre><code>git add myfile.txt
+</code></pre>
+
+<p>I have not yet run <code>git commit</code>. Is there a way to undo this, so these files won't be included in the commit?</p>
+",https://stackoverflow.com/questions/348170,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.42105263157894735,0.42105263157894735,0.90558153
+2,14078820,how to undo git add before commit,0.51204425,"<blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href=""http://stackoverflow.com/questions/348170/undo-git-add-before-commit"">Undo git add before commit</a>  </p>
+</blockquote>
+
+
+
+<p>When i was working on my project I accidently added files using the following command</p>
+
+<pre><code>git add file
+</code></pre>
+
+<p>I haven't yet run </p>
+
+<pre><code>git commit.
+</code></pre>
+
+<p>How can I undo or remove these newly added files from the commit?</p>
+
+<p>Please help.</p>
+",https://stackoverflow.com/questions/14078820,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.42105263157894735,0.42105263157894735,0.8931206
+3,6459080,How can I undo a `git commit` locally and on a remote after `git push`,0.47044098,"<p>I have performed <code>git commit</code> followed by a <code>git push</code>.  How can I revert that change on both local and remote repositories?</p>
+
+<pre><code>$ git log
+commit 364705c23011b0fc6a7ca2d80c86cef4a7c4db7ac8
+Author: Michael Silver &lt;Michael Silver@gmail.com&gt;
+Date:   Tue Jun 11 12:24:23 2011 -0700
+</code></pre>
+",https://stackoverflow.com/questions/6459080,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.4444444444444444,0.4444444444444444,0.8902679
+4,1459150,"How to undo ""git commit --amend"" done instead of ""git commit""",0.4491559,"<p>I accidentally amended my previous commit. The commit should have been separate to keep history of the changes I made to a particular file.</p>
+
+<p>Is there a way to undo that last commit? If I do something like <code>git reset --hard HEAD^</code>, the first commit also is undone.</p>
+
+<p>(I have not yet pushed to any remote directories)</p>
+",https://stackoverflow.com/questions/1459150,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.34782608695652173,0.34782608695652173,0.8709424
+5,35991830,How can I undo a delete from a previous commit: A Gitastrophy,0.44062153,"<p>I've attached an image to illustrate my question.</p>
+
+<p>In <code>Commit C</code> hundreds of files were added. In <code>Commit D</code> a few files were added. When <code>D</code> tried to merge back to <code>develop</code> there was a merge conflict. The developer that resolved the conflict did so by deleting everything that was added in <code>C</code>. After which, several commits were added before it was realized.</p>
+
+<p>Now I'm trying to get additions from <code>C</code> back into the stream. But simply merging <code>C</code> to <code>develop</code> won't work because the git history shows the files in <code>C</code> were deleted in <code>D</code>.</p>
+
+<p><a href=""http://i.stack.imgur.com/9st8u.png"" rel=""nofollow""><img src=""http://i.stack.imgur.com/9st8u.png"" alt=""enter image description here""></a></p>
+
+<p>I don't know how to resolve this issue without combing through the files in <code>C</code>, adding them to a new branch, and creating a PR for that branch (which would be painful, there are hundreds of files).</p>
+
+<p>Also, force-pushing is unavailable. We could get them temporarily, but the bureaucratic powers at be would have to get involved so I'm trying to avoid that if possible.</p>
+
+<p>Does anyone know how to navigate this gitastrophy?</p>
+",https://stackoverflow.com/questions/35991830,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.4166666666666667,0.4166666666666667,0.8902517
+6,12959520,How can I delete a commit to git,0.43373248,"<p>There are a few commits on a remote branch that i would like to get rid of. For example if the history looks like:</p>
+
+<pre><code>A-&gt;B-&gt;C-&gt;D
+</code></pre>
+
+<p>I would like to delete C and D to give me:</p>
+
+<pre><code>A-&gt;B
+</code></pre>
+
+<p>where B is now HEAD?</p>
+",https://stackoverflow.com/questions/12959520,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.5,0.4,0.91780716
+7,18027410,Remove previous commit from git while keeping latest changes?,0.42079926,"<p>I unwittingly added api key information to a public bitbucket repo, and thought I would learn how to remove it down the road. 6 commits later, I'm now getting around to it, and don't quite understand how to even after reading things like - <a href=""http://goo.gl/Lf463C"" rel=""nofollow"">http://goo.gl/Lf463C</a>. </p>
+
+<p>I don't want to lose my HEAD commit, esp. if I'm learning by trial by fire, so I thought I'd ask the experts. I actually don't have a problem wiping the public repo, and recommitting my latest local repo as the initial either, but hate to lose the learning curve history that I accumulated. </p>
+
+<p>So to summarize, lets say I have 20 commits, and I need to remove a file from the 10th commit, without messing up the other commits, how would I do this? Thanks!</p>
+",https://stackoverflow.com/questions/18027410,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.2857142857142857,0.9043998
+8,1440050,How to split last commit into two in Git,0.40339664,"<p>I have two working branches, <strong>master</strong> and <strong>forum</strong> and I've just made some modifications in <strong>forum</strong> branch, that I'd like to cherry-pick into <strong>master</strong>. But unfortunately, the commit I want to cherry-pick also contains some modifications that I don't want.</p>
+
+<p>The solution would probably be to somehow delete the wrong commit and replace it with two separate commits, one with changes I want to pick in master, and others that doesn't belong there.</p>
+
+<p>I've tried doing</p>
+
+<pre><code>git reset --hard HEAD^
+</code></pre>
+
+<p>which deleted all changes, so I had to go back with</p>
+
+<pre><code>git reset ORIG_HEAD
+</code></pre>
+
+<p>So my question is, <strong>what is the best way to <em>split</em> last commit into two separate commits?</strong></p>
+",https://stackoverflow.com/questions/1440050,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.2857142857142857,0.8917103
+9,38501130,undo sp_recompile,0.3963777,"<p>I have marked one stored procedure for recompilation with sp_recompile. 
+syntax is</p>
+
+<pre><code>exec sp_recompile '[STORED PROCEDURE NAME]'
+</code></pre>
+
+<p>How can I undo this. </p>
+",https://stackoverflow.com/questions/38501130,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.14285714285714285,0.14285714285714285,0.7870671
+10,15235820,"Git Edits ""Lost in Space""",0.39578718,"<p>The following is a <code>gitk</code> representation of my repository:</p>
+
+<p><img src=""http://i.stack.imgur.com/t6Rhn.png"" alt=""Depiction of a Git repository""></p>
+
+<p>The part that confuses me is that rebellious pink triangle near the high-lighted entry. It's a little nebula of code that is not on any branch. The stash is empty, so it's not hiding there either.</p>
+
+<p>I don't need this code, but I'm bothered that it's still lurking... somewhere near the fringes of my known repository.</p>
+
+<p>How can I find it and extirpate it?</p>
+
+<p>The problem may have been caused by trying to rebase a branch and then trying to abort that operation through resets and checkouts.</p>
+",https://stackoverflow.com/questions/15235820,numpy-tfidf,How can I undo my last Git commit while keeping my edits?,0.23529411764705882,0.23529411764705882,0.82041466
+1,29797950,How can I get Date object from string?,0.6579732,"<p>Why following code is not work ?</p>
+
+<pre><code>var date = new Date(""31/01/2015""); // =&gt; return ""Invalid Date""
+alert(date); 
+</code></pre>
+
+<p><a href=""http://jsfiddle.net/fm3rnze5/"" rel=""nofollow"">http://jsfiddle.net/fm3rnze5/</a></p>
+
+<p>How can I get Date object from string ? </p>
+",https://stackoverflow.com/questions/29797950,numpy-tfidf,How can I turn a date string into a Java date object?,0.6,0.5,0.9385629
+2,19772640,How do I turn a string into a function?,0.62218946,"<p>How do I turn a string into a function?
+I've seen ""How to turn a String into a javascript function call?"" and a few others, but they didn't fit.
+I cannot use <code>eval</code> in any way.
+I cannot access the actual string. Consider it a predefined string that throws an error when you try to access the value.
+SOLUTION QUESTION: Is there a way to NOT use <code>eval</code> and yet make a <code>parseFunction</code> function, like <code>parseInt</code> and <code>parseFloat</code> but with functions?</p>
+",https://stackoverflow.com/questions/19772640,numpy-tfidf,How can I turn a date string into a Java date object?,0.6666666666666666,0.6666666666666666,0.9614821
+3,38002680,How can I turn this string into a datetime?,0.5961841,"<p>I have a date string that looks like this: </p>
+
+<p><code>Mon Jun 20 2016 00:00:00 GMT-0400 (Eastern Daylight Time)</code></p>
+
+<p>and I want to insert into a mysql <code>datetime</code> column like this <code>%Y-%m-%d %H:%i</code>. I tried using php <code>DateTime</code>, but it gives me an error because there are two time zones. I can't change the returned string because it's the return value for a function in an api I'm using. How can I get this to the right format? </p>
+",https://stackoverflow.com/questions/38002680,numpy-tfidf,How can I turn a date string into a Java date object?,0.6666666666666666,0.6666666666666666,0.95698947
+4,5277170,How to parse a string into a date object at JavaScript?,0.57901424,"<p>How to parse a string into a date object at JavaScript (without using any 3d party) that is at dd-MM-yyyy HH:mm (all of them numbers) format?</p>
+",https://stackoverflow.com/questions/5277170,numpy-tfidf,How can I turn a date string into a Java date object?,0.6086956521739131,0.6086956521739131,0.9449319
+5,39294700,Custom date string to Python date object,0.5757169,"<p>I am using Scrapy to parse data and getting date in <code>Jun 14, 2016
+</code> format, I have tried to parse it with <code>datetime.strftime</code> but </p>
+
+<p>what approach should I use to convert custom date strings and what to do in my case.</p>
+
+<p><strong>UPDATE</strong></p>
+
+<p>I want to parse UNIX timestamp to save in database.</p>
+",https://stackoverflow.com/questions/39294700,numpy-tfidf,How can I turn a date string into a Java date object?,0.42105263157894735,0.42105263157894735,0.9008461
+6,19085290,How can I turn a regular string into a keyword?,0.57511675,"<p>Recently, I have been programming in the language of Python. I've came across the problem of trying to convert a string into a keyword.</p>
+
+<p>Suppose I use a <code>raw_input()</code> phrase and turn that string into an object, list, or dictionary.</p>
+
+<p>For example, I can turn the string ""Foo"" into Foo and assign that name to a python structure. </p>
+
+<p>How would I do this?</p>
+",https://stackoverflow.com/questions/19085290,numpy-tfidf,How can I turn a date string into a Java date object?,0.7272727272727273,0.7272727272727273,0.96184605
+7,30408880,Can I turn a type parameter into a Class in Java?,0.5694206,"<p>I have a server that can return a few different kinds of objects, and I'm using GSON's fromJson to try and deal with it. So I want to write a method that sends a GET to the server and parses the result as an object of the right type. Basically I want to be able to do </p>
+
+<pre><code>Foo foo = getStuff(""foo_url"");
+</code></pre>
+
+<p>or</p>
+
+<pre><code>Bar[] bars = getStuff(""bar_url"");
+</code></pre>
+
+<p>and have it just work. So here's what I got so far (the ""get"" function is defined elsewhere and sends an HTTP GET request to the given URL and returns the response):</p>
+
+<pre><code>&lt;T&gt; T getStuff(String url) throws IOException {
+    CloseableHttpResponse response = get(url);
+    String body = EntityUtils.toString(response.getEntity());
+    response.close();
+    return gson.fromJson(body, /* ???? */);
+}
+</code></pre>
+
+<p>So I need to replace the /* ???? */ with a Class object that represents T so that getStuff will give me back a T. It didn't work to just put <code>T</code> in there, nor did <code>new Class&lt;T&gt;().class</code>, so I'm out of hacks.</p>
+
+<p>Can I do this?</p>
+",https://stackoverflow.com/questions/30408880,numpy-tfidf,How can I turn a date string into a Java date object?,0.6086956521739131,0.6086956521739131,0.9430655
+8,3513860,Can't turn array into a string error,0.5680251,"<p>I have a simple call </p>
+
+<pre><code>JSON.parse(Panda.get(""/videos/#{self.panda_video_id}/encodings.json""))
+</code></pre>
+
+<p>Which returns :</p>
+
+<pre><code>can't convert Array into String
+</code></pre>
+
+<p>This is because the <code>Panda.get(""/videos/#(self.panda_video_id}/encodings.json"")</code> call returns an array in the new Panda 1.0.0 gem. </p>
+
+<p>I also tried :</p>
+
+<pre><code>JSON.parse(Panda.get(""/videos/#{self.panda_video_id}/encodings.json"").to_s)
+</code></pre>
+
+<p>This returns:</p>
+
+<pre><code>705: unexpected token at 'created_at2010/07/19 20:28:13 +0000video_id4df3be7b6c6888ae86f7756c77c92d8bupdated_at2010/07/19 20:28:30 +0000started_encoding_at2010/07/19 20:28:21 +0000id6e2b35ad7d1ad9c9368b473b8acd0abcextname.mp4encoding_time0encoding_progress100file_size513300height110statussuccesswidth200profile_idf1eb0fe2406d3fa3530eb7324f410789'
+</code></pre>
+
+<p><strong>Question</strong></p>
+
+<p>How would you turn the call at the top so that it returns a string?</p>
+",https://stackoverflow.com/questions/3513860,numpy-tfidf,How can I turn a date string into a Java date object?,0.5,0.4,0.9067909
+9,27298560,How can you turn a String representation of a class into a bona fide Object?,0.5678962,"<p>I'm writing a program that needs to have Command Objects. A Command contains a String for its name, and an AbstractAction that represents what the Command actually does. Furthermore, a Command has a method, init(), used higher up in the program's hierarchy that instantiates variables for the Command's use (to provide access to the GUI, network, and so on), and a method, execute(), that executes the AbstractAction on a special Thread. Here is an example of creating and using a Command:</p>
+
+<pre><code>Command c = new Command(""Test"", 
+new AbstractAction() {
+    public void actionPerformed(ActionEvent a) {
+        System.out.println(""Hello world!"");
+    }
+});
+</code></pre>
+
+<p>At this point, calling ""c.execute();"" will print out ""Hello world!"", as expected.</p>
+
+<p>My goal is to have a text file with pairs of values, which can be parsed to generate a String name and an AbstractAction action. Once that has been done, another class will go through the found names and actions, create Command Objects for each one, and add them to the list of commands in the program, where they can then be used as normal. </p>
+
+<p>Right now, my problem is that I read in a String that represents the body of the private AbstractAction above- but there isn't an easy way to actually convert the String into an actual AbstractAction Object. </p>
+
+<p>One potential idea was creating a temporary java file with the AbstractAction String representation, compiling it, creating a new AbstractAction from it, and then get that reference using reflection, but that seems like overkill. Another was to directly modify the source of the file that parses through the file, so that it would have the code of the AbstractAction written out, but again, this is a bit crazy.</p>
+
+<p>I've tried a few other implementations, including forcing the user to create a subclass of Command, putting their source into a special program folder, and then creating the Commands on initialisation, but this ended up being a lot of work for the user (lots of redundant code).</p>
+
+<p>Please let me know if there's a better way to implement what I want to do- or if there's an easier way to turn the String of the source into an inner Object as above. </p>
+
+<p>Edit 1:
+Here is an example of what the text file would look like:</p>
+
+<pre><code>//Anything outside of quotes is a comment
+""Foo"", ""System.out.println(""Hello world!"");""
+""Bar"", ""network.sendOverAFile(new File(""test.txt""));""
+</code></pre>
+
+<p>From here, the parser (on startup) would read through the file and extract ""Foo"" as a String name, and ""System ... ;"" as a String action. I need to turn action into the code in the body of the AbstractAction, as seen above when creating the Command.
+The same would be done for Bar; Bar uses one of the variables passed by init().</p>
+
+<p>As for the subclass implementation I tried, the user would have to create their own subclass of Command, and put it into a source folder. A subclass would look something like this:</p>
+
+<pre><code>public class TestCommand extends Command {
+    public TestCommand() {
+        super(""Test"", new AbstractAction() {
+            public void actionPerformed(ActionEvent a) {
+                System.out.println(""Hello!"");
+            }
+        });
+    }
+}
+</code></pre>
+
+<p>This would then be put into a source directory, among every other subclassed Command, and compiled. The parser would go through the compiled code segments, and add the relevant information to an array. Every time a Command would normally be executed, the parser scans through the list of all names, and if there is a match, execute the relevant AbstractAction. This works, but involves a ton of references to external classes (which will probably slow down the program with dozens of commands), and is two or three times as much work for the users making the plugin. As a result, I felt it would be much easier to use the text file technique above, but I don't know how to turn a String representation of the code into the code itself; Ergo my initial question.</p>
+",https://stackoverflow.com/questions/27298560,numpy-tfidf,How can I turn a date string into a Java date object?,0.5925925925925926,0.5925925925925926,0.9344079
+10,12328130,how to convert string date in to Date class object,0.56432563,"<p>I have the date in the string format like this ""Sat Sep 8 10:13:09 GMT+0530 2012"", can anybody help me how to convert this string date in to Date class object.</p>
+",https://stackoverflow.com/questions/12328130,numpy-tfidf,How can I turn a date string into a Java date object?,0.45454545454545453,0.36363636363636365,0.922136
+1,20061970,Python unique values in a list,0.8567059,"<p>I am new to Python and  I am finding set() to be a bit confusing. Can someone offer some help with finding and creating a new list of unique numbers( another words eliminate duplicates)?</p>
+
+<pre><code>import string
+import re
+
+def go():
+        import re
+        file = open(""C:/Cryptography/Pollard/Pollard/newfile.txt"",""w"")
+        filename = ""C:/Cryptography/Pollard/Pollard/primeFactors.txt""
+        with open(filename, 'r') as f:
+                lines = f.read()
+
+                found = re.findall(r'[\d]+[^\d.\d+()+\s]+[^\s]+[\d+\w+\d]+[\d+\^+\d]+[\d+\w+\d]+', lines)
+                a = found
+                for i in range(5):
+                         a[i] = str(found[i])
+                         print(a[i].split('x'))
+</code></pre>
+
+<p>Now</p>
+
+<pre><code>print(a[i].split('x')) 
+</code></pre>
+
+<p>....gives the following output</p>
+
+<pre><code>['2', '3', '1451', '40591', '258983', '11409589', '8337580729',
+'1932261797039146667']
+
+['2897', '514081', '585530047', '108785617538783538760452408483163']
+
+['2', '3', '5', '19', '28087', '4947999059',
+'2182718359336613102811898933144207']
+
+['3', '5', '53', '293', '31159', '201911', '7511070764480753',
+'22798192180727861167']
+
+['2', '164493637239099960712719840940483950285726027116731']
+</code></pre>
+
+<p>How do I output a list of only non repeating numbers? I read on the forums that ""set()"" can do this, but I have tried this with no avail. Any help is much appreciated!</p>
+",https://stackoverflow.com/questions/20061970,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.5555555555555556,0.4444444444444444,0.8946555
+2,39748350,Python remove duplicates from the list?,0.8387724,"<p>I have list like this(they are dimension values) </p>
+
+<pre><code>val = [6'6 X 9'8, 6'6"" X 9'8""]
+</code></pre>
+
+<p>I am using the set function to remove the duplicates.</p>
+
+<pre><code>val = set(val)
+</code></pre>
+
+<p>Output:</p>
+
+<pre><code>{6'6 X 9'8, 6'6"" X 9'8""}
+</code></pre>
+
+<p>I want the any value in the output if both values are same(digits should be equal):</p>
+
+<pre><code>either 6'6 X 9'8 or 6'6"" X 9'8""
+
+
+Separate values are like this ` 6'6 X 9'8` and 6'6"" X 9'8""
+</code></pre>
+
+<p>I want to remove the duplicates if values are completely different. Here in my case the values actually are same but the units are different(see the unit of number 6, in first value 6 has no mark but in second value 6 has mark of "").However set function giving considering both values different.</p>
+
+<p>Is there any way i can only check duplicates if only numbers are same.</p>
+",https://stackoverflow.com/questions/39748350,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.3333333333333333,0.2222222222222222,0.8943103
+3,9180940,How to get rid of repetitive elements in a Python list?,0.8330413,"<blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href=""http://stackoverflow.com/questions/480214/how-do-you-remove-duplicates-from-a-list-in-python-whilst-preserving-order"">How do you remove duplicates from a list in Python whilst preserving order?</a>  </p>
+</blockquote>
+
+
+
+<p>I have list of integers in Python. Some of the values are present several times in the list. What is an elegant way to get list out of first list, where each element is presented once?</p>
+",https://stackoverflow.com/questions/9180940,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.43478260869565216,0.43478260869565216,0.93396354
+4,21634650,Python: separating a list by unique values,0.8192134,"<p>I have the following list of list. </p>
+
+<pre><code>xlist =[['instructor','plb','error0992'],['instruction','address','00x0993'],['data','address','017x112']]]
+</code></pre>
+
+<p>I am trying to implement a string algorithm where at one step it needs to separate the above list into several lists. Separation criteria is to first select the least number of unique token values and separate it using unique token value. (Here the token is an element of the inner list). For example, in the above xlist, the least number of unique token resides in the 2nd index => ('plb','address','address'). So i need to break this list into following two lists.</p>
+
+<pre><code>list1 = [['instruction','address','00x0993'],['data','address','017x112']]
+list2=  [['instructor','plb','error0992']]
+</code></pre>
+
+<p>I am new to python. This is my first project. Can anybody suggest me a good method? perhaps a suitable list comprehension? Or a brief explanation of the steps i should follow.  </p>
+",https://stackoverflow.com/questions/21634650,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.42105263157894735,0.21052631578947367,0.8948573
+5,26417670,"Finding unique entries, using a list. Python",0.8103268,"<p>I am using grok learning and I can't seem to get passed this problem. You need to make a program program where you can enter one word at a time, and be told how many unique words you have entered. You should not count duplicates. The program should stop asking for more words when you enter a blank line.</p>
+
+<p>This is my current code:</p>
+
+<pre><code>words = []
+word = input(""Word: "")
+while word != '': 
+    words.append(word)
+    word = input(""Word: "")
+print('You know', len(words), 'unique word(s)!')
+</code></pre>
+
+<p>It counts the amount of words you enter but I can't figure out how to make it check it the word is unique. Here are the desired outputs:</p>
+
+<pre><code>Word: Chat
+Word: Chien
+Word: Chat
+Word: Escargot
+Word: 
+You know 3 unique word(s)!
+</code></pre>
+
+<p>Here is another:</p>
+
+<pre><code>Word: Katze
+Word: Hund
+Word: Maus
+Word: Papagei
+Word: Schlange
+Word: 
+You know 5 unique word(s)!
+</code></pre>
+",https://stackoverflow.com/questions/26417670,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.42105263157894735,0.3157894736842105,0.89504904
+6,33171410,find unique value from python list,0.79791695,"<p>How do I find unique items for a list of lists?</p>
+
+<p>In the following example I expect only 2 items.</p>
+
+<pre><code>mylist=[[' Dish Towel .\n', '1.000', '149.000'],
+ [' Dish Towel .\n', '1.000', '149.000'],
+ [' Kitchentowel(mix designs) .\n', '1.000', '99.000'],
+ [' Kitchentowel(mix designs) .\n', '1.000', '99.000']]
+</code></pre>
+
+<p>Expected result:</p>
+
+<pre><code>newlist=[[' Dish Towel .\n', '1.000', '149.000'],
+ [' Kitchentowel(mix designs) .\n', '1.000', '99.000']]
+</code></pre>
+
+<p>I tried this but I got TypeError.</p>
+
+<pre><code>  output = set()
+  for x in mylist:
+       output.add(x)
+  print output
+</code></pre>
+",https://stackoverflow.com/questions/33171410,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.3333333333333333,0.3333333333333333,0.8819018
+7,2849450,How to remove duplicates from a list?,0.78991306,"<p>I want to remove duplicates from a list but what I am doing is not working:</p>
+
+<pre><code>List&lt;Customer&gt; listCustomer = new ArrayList&lt;Customer&gt;();    
+for (Customer customer: tmpListCustomer)
+{
+  if (!listCustomer.contains(customer)) 
+  {
+    listCustomer.add(customer);
+  }
+ }
+</code></pre>
+",https://stackoverflow.com/questions/2849450,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.3157894736842105,0.3157894736842105,0.91748947
+8,10370750,Removing duplicate elements from a List,0.7787299,"<p>I have developed an array list.</p>
+
+<pre><code>ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;();
+
+       list.add(""1"");
+       list.add(""2"");
+       list.add(""3"");
+       list.add(""3"");
+       list.add(""5"");
+       list.add(""6"");
+       list.add(""7"");
+       list.add(""7"");
+       list.add(""1"");
+       list.add(""10"");
+       list.add(""2"");
+       list.add(""12"");
+</code></pre>
+
+<p>But as seen above it contain many duplicate elements. I want to remove all duplicates from that list. For this I think first I need to convert the list into a set.</p>
+
+<p>Does Java provide the functionality of converting a list into a set? Are there other facilities to remove duplicates from a list?</p>
+",https://stackoverflow.com/questions/10370750,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.2222222222222222,0.2222222222222222,0.8852198
+9,33551570,How to show only unique values in a list?,0.7692446,"<p>If I have a list like the following: <code>1, 1, 1, 2, 3, 4, 4, 5, 5, 6</code>.</p>
+
+<p>I would like to somehow obtain the result of <code>2, 3, 6</code>. So that is, find the duplicate values, and not just remove the duplicates, but actually delete the values which were duplicate entirely (or rather, only return the values which weren't found to be duplicate).</p>
+
+<p>Is there a way to do this in Notepad++/Excel or something else?</p>
+",https://stackoverflow.com/questions/33551570,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.5714285714285714,0.5714285714285714,0.94824624
+10,4343560,Remove duplicates from list,0.76739264,"<p>I have datatype:</p>
+
+<pre><code>data SidesType = Sides Int Int Int deriving (Show)
+</code></pre>
+
+<p>And I need a function which get a list of SidesType and remove duplicates from it.</p>
+
+<pre><code>*Main&gt; let a = [Sides 3 4 5,Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+*Main&gt; removeDuplicateFromList [] a
+[Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+</code></pre>
+
+<p>Here is my solution:</p>
+
+<pre><code>removeElementFromList :: [SidesType] -&gt; SidesType -&gt; [SidesType]
+removeElementFromList lst element  = 
+                      let (Sides a b c) = element
+                      in [(Sides x y z) | (Sides x y z) &lt;- lst, (x /= a) || (y /= b)]
+
+removeDuplicateFromList :: [SidesType] -&gt; [SidesType] -&gt; [SidesType]
+removeDuplicateFromList inlist outlist 
+                        | (length outlist) == 0 = inlist
+                        | otherwise = 
+                          let element = head outlist
+                              b = tail outlist
+                              filtered = removeElementFromList b element
+                      in removeDuplicateFromList (inlist ++ [element]) filtered
+</code></pre>
+
+<p>I am just wondering if there is any other way to write this code in more haskell-way ?</p>
+",https://stackoverflow.com/questions/4343560,all-mpnet-base-v2,How can I keep only the unique items in a Python list?,0.125,0.125,0.86722076
+1,39748350,Python remove duplicates from the list?,0.9795481,"<p>I have list like this(they are dimension values) </p>
+
+<pre><code>val = [6'6 X 9'8, 6'6"" X 9'8""]
+</code></pre>
+
+<p>I am using the set function to remove the duplicates.</p>
+
+<pre><code>val = set(val)
+</code></pre>
+
+<p>Output:</p>
+
+<pre><code>{6'6 X 9'8, 6'6"" X 9'8""}
+</code></pre>
+
+<p>I want the any value in the output if both values are same(digits should be equal):</p>
+
+<pre><code>either 6'6 X 9'8 or 6'6"" X 9'8""
+
+
+Separate values are like this ` 6'6 X 9'8` and 6'6"" X 9'8""
+</code></pre>
+
+<p>I want to remove the duplicates if values are completely different. Here in my case the values actually are same but the units are different(see the unit of number 6, in first value 6 has no mark but in second value 6 has mark of "").However set function giving considering both values different.</p>
+
+<p>Is there any way i can only check duplicates if only numbers are same.</p>
+",https://stackoverflow.com/questions/39748350,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.6666666666666666,0.5333333333333333,0.93425983
+2,2849450,How to remove duplicates from a list?,0.930585,"<p>I want to remove duplicates from a list but what I am doing is not working:</p>
+
+<pre><code>List&lt;Customer&gt; listCustomer = new ArrayList&lt;Customer&gt;();    
+for (Customer customer: tmpListCustomer)
+{
+  if (!listCustomer.contains(customer)) 
+  {
+    listCustomer.add(customer);
+  }
+ }
+</code></pre>
+",https://stackoverflow.com/questions/2849450,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.75,0.75,0.9706657
+3,10370750,Removing duplicate elements from a List,0.90965116,"<p>I have developed an array list.</p>
+
+<pre><code>ArrayList&lt;String&gt; list = new ArrayList&lt;String&gt;();
+
+       list.add(""1"");
+       list.add(""2"");
+       list.add(""3"");
+       list.add(""3"");
+       list.add(""5"");
+       list.add(""6"");
+       list.add(""7"");
+       list.add(""7"");
+       list.add(""1"");
+       list.add(""10"");
+       list.add(""2"");
+       list.add(""12"");
+</code></pre>
+
+<p>But as seen above it contain many duplicate elements. I want to remove all duplicates from that list. For this I think first I need to convert the list into a set.</p>
+
+<p>Does Java provide the functionality of converting a list into a set? Are there other facilities to remove duplicates from a list?</p>
+",https://stackoverflow.com/questions/10370750,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.4,0.4,0.92056173
+4,4343560,Remove duplicates from list,0.90452373,"<p>I have datatype:</p>
+
+<pre><code>data SidesType = Sides Int Int Int deriving (Show)
+</code></pre>
+
+<p>And I need a function which get a list of SidesType and remove duplicates from it.</p>
+
+<pre><code>*Main&gt; let a = [Sides 3 4 5,Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+*Main&gt; removeDuplicateFromList [] a
+[Sides 3 4 5,Sides 5 12 13,Sides 6 8 10,Sides 6 8 10,Sides 8 15 17,Sides 9 12 15,Sides 5 12 13,Sides 9 12 15,Sides 12 16 20,Sides 8 15 17,Sides 15 20 25,Sides 12 16 20,Sides 15 20 25]
+</code></pre>
+
+<p>Here is my solution:</p>
+
+<pre><code>removeElementFromList :: [SidesType] -&gt; SidesType -&gt; [SidesType]
+removeElementFromList lst element  = 
+                      let (Sides a b c) = element
+                      in [(Sides x y z) | (Sides x y z) &lt;- lst, (x /= a) || (y /= b)]
+
+removeDuplicateFromList :: [SidesType] -&gt; [SidesType] -&gt; [SidesType]
+removeDuplicateFromList inlist outlist 
+                        | (length outlist) == 0 = inlist
+                        | otherwise = 
+                          let element = head outlist
+                              b = tail outlist
+                              filtered = removeElementFromList b element
+                      in removeDuplicateFromList (inlist ++ [element]) filtered
+</code></pre>
+
+<p>I am just wondering if there is any other way to write this code in more haskell-way ?</p>
+",https://stackoverflow.com/questions/4343560,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.6153846153846154,0.6153846153846154,0.9194
+5,8761960,Remove duplicates in list,0.90201354,"<p>I got a list of objects(ip, domainname). and want to find the duplicates in them and remove the ones that has not got www in front of the domainname.</p>
+
+<p>so if it is in the list</p>
+
+<pre><code> 192.168.0.0   www.stackoverflow.com
+ 192.168.0.1   stackoverflow.com
+</code></pre>
+
+<p>I want to remove stackoverflow.com.</p>
+
+<p>So far this is my code I am passing my list of objects to this function: </p>
+
+<pre><code>  static List&lt;ServerBindings&gt; removeDuplicates(List&lt;ServerBindings&gt; inputList)
+        {
+            Dictionary&lt;string, string&gt; uniqueStore = new Dictionary&lt;string, string&gt;();
+            List&lt;ServerBindings&gt; finalList = new List&lt;ServerBindings&gt;();
+            foreach (var currValue in inputList)
+            {
+                if (!uniqueStore.ContainsKey(currValue.DomainName))
+                {
+                        uniqueStore.Add(currValue.DomainName, currValue.IPAddress);
+                        finalList.Add(new ServerBindings { DomainName = uniqueStore.Keys.ToString(), IPAddress = uniqueStore.Values.ToString() });
+                }
+            }
+
+            return finalList;
+        }
+</code></pre>
+
+<p>I have tried linq but as im new to it i tried to groupby but dont know how to say select ones where it has www in front of domain name.</p>
+
+<p><strong>EDIT  :::</strong></p>
+
+<p>tested this again and seems not to work...I mean the linq query selects only the ones that have www in front and ignores the ones without....to clarify if in list we have www.test.com, test.com and test3.com the end result should be www.test.com and test3.com</p>
+",https://stackoverflow.com/questions/8761960,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.46153846153846156,0.46153846153846156,0.9158591
+6,9180940,How to get rid of repetitive elements in a Python list?,0.8929906,"<blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href=""http://stackoverflow.com/questions/480214/how-do-you-remove-duplicates-from-a-list-in-python-whilst-preserving-order"">How do you remove duplicates from a list in Python whilst preserving order?</a>  </p>
+</blockquote>
+
+
+
+<p>I have list of integers in Python. Some of the values are present several times in the list. What is an elegant way to get list out of first list, where each element is presented once?</p>
+",https://stackoverflow.com/questions/9180940,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.4,0.4,0.9500841
+7,6685710,Deleting repeats in a list python,0.88614166,"<blockquote>
+  <p><strong>Possible Duplicates:</strong><br>
+  <a href=""http://stackoverflow.com/questions/480214/how-do-you-remove-duplicates-from-a-list-in-python-whilst-preserving-order"">How do you remove duplicates from a list in Python whilst preserving order?</a><br>
+  <a href=""http://stackoverflow.com/questions/89178/in-python-what-is-the-fastest-algorithm-for-removing-duplicates-from-a-list-so-t"">In Python, what is the fastest algorithm for removing duplicates from a list so that all elements are unique <em>while preserving order</em>?</a>  </p>
+</blockquote>
+
+
+
+<p>I was wondering if there was a function which does the following:</p>
+
+<p>Take a list as an argument:</p>
+
+<pre><code>list = [ 3 , 5 , 6 , 4 , 6 , 2 , 7 , 6 , 5 , 3 ]
+</code></pre>
+
+<p>and deletes all the repeats in the list to obtain:</p>
+
+<pre><code>list = [ 3 , 5 , 6 , 4 , 2 , 7 ]
+</code></pre>
+
+<p>I know you can convert it into a dictionary and use the fact that dictionaries cannot have repeats but I was wondering if there was a better way of doing it.</p>
+
+<p>Thanks</p>
+",https://stackoverflow.com/questions/6685710,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.4,0.26666666666666666,0.890384
+8,33403850,Remove duplicates from the list,0.88007253,"<p>I have a main List to store different lists that could be added at any time to main List. The problem I have is to delete the same values from the lists in the main list. So for example:</p>
+
+<p><strong>Initial List of lists:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'r')], [('not', 'p'), 'q'], ['p', 'q'], ['q', 'q'],
+ ['r', 'q']]
+</code></pre>
+
+<p><strong>Desired return:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'r')], [('not', 'p'), 'q'], ['p', 'q'], ['q'], ['r', 'q']]
+</code></pre>
+
+<p><strong>Second example</strong></p>
+
+<p><strong>Initial:</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q'),
+  ('diamond', 'q')], [('not', 'p'), 'q'], ['p', 'q'], ['q', 'q'],
+ [('not', r'), 'q']]
+</code></pre>
+
+<p><strong>return</strong></p>
+
+<pre><code>[[('not', ('box', 'p')), ('diamond', 'p'), ('box', 'q'), ('diamond', 'q')],
+ [('not', 'p'), 'q'], ['p', 'q'], ['q'], [('not', r'), 'q']]
+</code></pre>
+
+<p>Importantly, <strong>order must be the same</strong> and only the list inside the main list need not to have duplicates. I have seen many suggestions on stack overflow but none of them work because checking element by element would just leave me with 'diamond' or 'box' values on its own. Where in fact I need <code>('diamond','q')</code> tuple to be added in full. This question is different to similar questions because I want to sort a single list inside the main list.</p>
+",https://stackoverflow.com/questions/33403850,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.5714285714285714,0.5714285714285714,0.92475927
+9,27068770,Delete duplicated elements in Python,0.87610984,"<p>I thought that in Python such a syntax:  </p>
+
+<pre><code>b=12
+a=b
+</code></pre>
+
+<p>made 'a' and 'b' exactly the same element. In fact:</p>
+
+<pre><code>id(b)
+&gt;&gt;&gt;31223540  
+id(a)
+&gt;&gt;&gt;31223540
+a is b
+&gt;&gt;&gt;True
+</code></pre>
+
+<p>But if I tell the interpreter to delete 'a', 'b' stays at its place.</p>
+
+<pre><code>del a
+b
+&gt;&gt;&gt;12
+</code></pre>
+
+<p>Why is that?</p>
+",https://stackoverflow.com/questions/27068770,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.14285714285714285,0.14285714285714285,0.91211724
+10,30631520,Remove duplicate from list,0.8663808,"<p>I am trying to remove duplicate from list but I get <code>false</code>, this is my code :</p>
+
+<pre><code>remov([],[]):-!.
+remov([T|Q],[T|R]):-not(member(T,R)),remov(Q,[T|R]).
+remov([T|Q],R):-member(T,R),!,remov(Q,R).
+
+member(E,[]):-!,fail.
+member(T,[T|Q]):-!.
+member(E,[T|Q]):-member(E,Q).
+</code></pre>
+",https://stackoverflow.com/questions/30631520,all-mpnet-base-v2,How do I remove duplicates from a Python list?,0.46153846153846156,0.46153846153846156,0.89724684
+1,38104350,Merging two Pandas dataframes on multiple differently-named columns,0.8169515,"<p>I have two Pandas dataframes that I would like to join on two columns. The columns are named differently in each df. </p>
+
+<pre><code>In [11]: df1
+Out[11]: 
+ID_1  ID_2  Hour
+132   235   1
+133   236   2
+134   237   3
+
+In [12]: df2
+Out[12]: 
+ID    Hour Price
+132   1    17.2
+133   2    14.6
+134   3    21.3
+</code></pre>
+
+<p>I would like to get</p>
+
+<pre><code>In [13]: df3
+Out[13]: 
+ID_1  ID_2  Hour  ID    Price 
+132   235   1     132   17.2
+133   236   2     133   14.6
+134   237   3     134   21.3
+</code></pre>
+
+<p>In SQL I would do something like the following:</p>
+
+<pre><code>select *
+from df1
+join df2 on df1.ID_1 = df2.ID
+and df1.Hour = df2.Hour
+</code></pre>
+
+<p>I know the way to join on differently-named columns is, but this doesn't seem to allow for a second join on condition.</p>
+
+<pre><code>pd.merge(df1, df2, left_on='ID_1', right_on='ID', how='left')
+</code></pre>
+
+<p>...and the syntax to join on multiple identically-named columns is, but they aren't identically named...</p>
+
+<pre><code>pd.merge(df1, df2, how='left', on=['ID', 'Hour'])
+</code></pre>
+",https://stackoverflow.com/questions/38104350,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.19047619047619047,0.19047619047619047,0.8971546
+2,36725720,Merging two dataframes with same column names but different number of columns in pandas,0.79632586,"<p>I have two pandas dataframes</p>
+
+<pre><code>df1 = DataFrame([[0,123,321],[0,1543,432]], columns=['A', 'B','C'])
+df2 = DataFrame([[1,124],[1,1544]], columns=['A', 'C'])
+</code></pre>
+
+<p>I want to merge these so that the new dataframe would look like below</p>
+
+<pre><code>A     |    B      |   C
+0         123        321
+0         1543       432
+1         null       124
+1         null       1544
+</code></pre>
+
+<p>I have tried using append and concat but nothing seems to work. Any help would be much appreciated.</p>
+",https://stackoverflow.com/questions/36725720,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.23076923076923078,0.15384615384615385,0.88281834
+3,37414090,How do I concatenate columns in two pandas dataframes with different indexes and non-unique keys,0.7843745,"<p>I have one dataframe called <code>products</code> that looks like this:</p>
+
+<pre><code>   order_number  sku  units revenue
+1  5000          754  1     20.0
+2  5000          900  4     30.0
+3  5001          754  2     40.0
+4  5002          754  10    200.0
+.  ...           ...  ..    ...
+</code></pre>
+
+<p>and another called <code>orders</code> that looks like this</p>
+
+<pre><code>   date    order_number  units revenue  country new_customer ...
+1  1-jan   5000          5     50.0     russia  yes          
+2  1-jan   5001          2     40.0     china   yes          
+3  2-jan   5002          10    200.0    france  no
+4  2-jan   5003          1     70.0     brazil  yes
+.  ....    ...           ..    ...      ...
+</code></pre>
+
+<p>I would like to create a single dataframe, which has the rows from the <code>products</code> dataframe but additionally has the columns from the <code>orders</code> dataframe, where the order number in <code>orders</code> matches the order number in <code>products</code>.</p>
+
+<p>I've tried to find a way to express this via both <code>pandas.concat</code> and <code>pandas.merge</code>, but I can't get around the problem that the key I'm joining on (order_number) is unique in the <code>orders</code> dataframe but not in the <code>products</code> dataframe.</p>
+
+<p>How do I do a many-to-one join like this in pandas?</p>
+",https://stackoverflow.com/questions/37414090,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.35714285714285715,0.35714285714285715,0.9128887
+4,32657760,"Join pandas tables, keeping one index",0.7829933,"<p>What I want to do is join two dataframes on columns and keep the index of one of them (but the index is unrelated to whether I join them or not).</p>
+
+<p>For example, if <code>df1</code> is the dataframe that has certain timestamps as its index that I would like to keep, then to join with <code>df2</code> on the 'key' column, my expected code would be</p>
+
+<pre><code>df3 = pd.merge(df1, df2, on='key', left_index=True)
+</code></pre>
+
+<p>I would then expect df3 to have all rows of df1 and df2 where <code>df3[key] == df1[key] == df2[key]</code> and <code>df3[key].index == df1[key].index</code>.</p>
+
+<p>However, this is not the case. In fact, you find that the index of <code>df3</code> is actually the index of <code>df2</code>. The reverse is true for <code>right_index=True</code>.</p>
+
+<p>I've considered submitting a bug report, but rereading the documentation leads me to believe that (while completely counter intuitive) this may not be incorrect behavior.</p>
+
+<p>What <em>is</em> the proper way to join two tables, keeping one of the indices?</p>
+
+<p>EDIT:</p>
+
+<p>I am doing an inner join on 'key'. That is not the issue. The issue is that I want the resulting rows to have the index of one of the dataframes.</p>
+
+<p>For example, if I have the following sets of data in two dataframes:</p>
+
+<pre><code>df1 = pd.DataFrame(np.arange(4).reshape(2,2))
+df2 = pd.DataFrame(np.arange(4).reshape(2,2), columns=[0,2])
+df2.index = df2.index.map(lambda x: x + 10)
+</code></pre>
+
+<p>That is,</p>
+
+<pre><code>&gt;&gt;&gt; df1
+   0  1
+0  0  1
+1  2  3
+&gt;&gt;&gt; df2
+    0  2
+10  0  1
+11  2  3
+</code></pre>
+
+<p>I can run <code>pd.merge(df1, df2, on=0)</code> which (as expected) yields</p>
+
+<pre><code>&gt;&gt;&gt; pd.merge(df1,df2,on=0)
+   0  1  2
+0  0  1  1
+1  2  3  3
+</code></pre>
+
+<p>Notice, however, that <code>df2</code> has a different index. In my actual data, this is timestamp data that I want to keep. It isn't used in the joining at all, but it <em>does</em> need to persist. I <em>could</em> just add a column to <code>df2</code> to keep it around, but that isn't what I want to do. :)</p>
+
+<p>What I would like is to do something like <code>pd.merge(df1, df2, on=0, right_index=True)</code> and receive:</p>
+
+<pre><code>    0  1  2
+10  0  1  1
+11  2  3  3
+</code></pre>
+
+<p>However, I actually get the <strong><em>opposite</em></strong> of this:</p>
+
+<pre><code>&gt;&gt;&gt; pd.merge(df1,df2,on=0,right_index=True)
+   0  1  2
+0  0  1  1
+1  2  3  3
+</code></pre>
+
+<p>while reversing them inexplicably works.</p>
+
+<pre><code>&gt;&gt;&gt; pd.merge(df1,df2,on=0,left_index=True)
+    0  1  2
+10  0  1  1
+11  2  3  3
+</code></pre>
+",https://stackoverflow.com/questions/32657760,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.2222222222222222,0.882276
+5,34954380,merge and sum two dataframes where columns match python pandas,0.7711059,"<p>I might be approaching this is the wrong way. If I have two dataframes a and b:</p>
+
+<p>Dataframe A:</p>
+
+<pre><code>a b c
+1 2 4
+1 6 5
+1 8 7
+</code></pre>
+
+<p>and Dataframe B:</p>
+
+<pre><code>a b c d
+1 2 4 9
+1 6 5 7
+1 8 7 10
+</code></pre>
+
+<p>And I want to join them, but cruically sum the columns where the column name matchs, and keep the column names that don't match. So the final joined table would look like:</p>
+
+<pre><code>a   b   c   d
+2   4   8   9
+2   12  10  7
+2   16  14  10
+</code></pre>
+
+<p>Note: The indexs would always match (i.e the same number of records in the same order)</p>
+",https://stackoverflow.com/questions/34954380,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.18181818181818182,0.18181818181818182,0.87599075
+6,38439070,python pandas merge/vlookup tables,0.7709315,"<p>I was writing the Python code below to merge two tables, which could be done in Excel using Vlookup, but wanted to automate this process for a larger data set. However, it seems the output data is too big and contains all columns from both tables. I just wanted to use the second table, df_pos to lookup some columns. Would you take a look if my code is efficient or feasible to perform this task?</p>
+
+<p>Thank you!</p>
+
+<pre><code>def weighted(mwa=""mwa.csv"",mwa2=""mwa.csv"",output=""WeightedMWA.csv""):
+    df=pd.read_csv(mwa, thousands="","")
+    df['Keyword']=df['Keyword'].replace('+','')
+    df_pos=pd.read_csv(""mwa.csv"", thousands="","")
+    df_pos['Keyword']=df_pos['Keyword'].replace('+','')
+    sumImp=df_pos['Impr.'].sum()
+    sumPos=df_pos.groupby(by=['Keyword'])['Avg. Pos.'].sum()
+    df_pos['WeightedPos']=sumPos/sumImp
+    mergedDF=pd.merge(left=df, right=df_pos, how=""left"", left_on=""Keyword"",right_on=""Keyword"")
+    mergedDF.to_csv(output)
+</code></pre>
+",https://stackoverflow.com/questions/38439070,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.23529411764705882,0.23529411764705882,0.8507986
+7,28907680,Merging two dataframes but different column values,0.7702639,"<p>Sorry I am new to R and would greatly appreciate some help with this. I am trying to merge the following two dataframes(labourproductivity and Depressiondframe) based on Time:        </p>
+
+<pre><code>Time            LabourProductivity
+1 2004 Q1   96.6
+2      Q2   96.9
+3      Q3   96.9
+4      Q4   97.1
+5 2005 Q1   97.6
+6      Q2   99.0
+</code></pre>
+
+<p>and </p>
+
+<pre><code>Time    DepressionCount
+1 2004          875
+2 2004.25   820
+3 2004.5    785
+4 2004.75   857
+5 2005          844
+6 2005.25   841
+</code></pre>
+
+<p>Since they both have different values for time I do not know how to merge them. Ideally it would look like:</p>
+
+<pre><code>Time    DepressionCount LabourProductivity
+1 2004  875             96.6
+2 2004  820             96.9
+3 2004  785             96.9
+4 2004  857             97.1
+5 2005  844             97.6
+6 2005  841             99.0
+</code></pre>
+",https://stackoverflow.com/questions/28907680,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.21052631578947367,0.21052631578947367,0.8806571
+8,35916910,Merging dataframe tables using two keys,0.76829505,"<p>I am trying to merge two tables together where one table is the data set and another explains test results in more details based on two keys from the first table. Data table </p>
+
+<p>results_items:</p>
+
+<pre><code>Test ID | Vehicle ID | Test Class ID | Test Result | RfR ID
+17           28             2               F          530
+22           33             2               P          548
+44           49             4               F          7003
+52           54             4               F          8553
+</code></pre>
+
+<p>Second Table</p>
+
+<p>item_detail</p>
+
+<pre><code>RfR ID  Test Class ID    RfR Desc Marker                     RfR Insp Man Desc         
+4               1        missing                             an obligatory lamp missing     
+4               2        missing                             an obligatory lamp missing     
+5               1        damaged and function impaired       so damaged or deteriorated that its function is impaired
+</code></pre>
+
+<p>I am trying to merge them using inner join on RfR ID and Test Class ID so that each row in the first table has a description associated with it it like so:</p>
+
+<pre><code>Test ID | Vehicle ID | Test Class ID | Test Result | RfR ID  |   RfR Insp Man Desc
+17           28             2               F          530       an obligatory lamp missing
+22           33             2               P          548       an obligatory lamp missing
+44           49             4               F          7003      so damaged or deteriorated that its function is impaired
+52           54             4               F          8553      so damaged or deteriorated that its function is impaired
+</code></pre>
+
+<p>I tried using the following logic:</p>
+
+<pre><code>results_items_desc = pd.merge(
+    results_items,
+    item_detail,
+    how = 'inner',
+    on = ['Test Class ID','RfR ID']
+)
+</code></pre>
+
+<p>As this is what I would do in SQL, however the output table is empty. My only theory is that it could be something to with the order of columns, however this has never affected my results in sql</p>
+",https://stackoverflow.com/questions/35916910,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.2222222222222222,0.8933726
+9,31750540,Pandas merge dataframes on same column,0.7672086,"<p>I am writing a scraper and I want loop through a list of links and merge all results as columns to a dataframe on same key (like a left join).</p>
+
+<p>I run this code in the Ipython Notebook, the resulting csv that comes from the dataframe does not make sense, however if after running the script I merge df and df2 on the mutual column ""questions"", I get the join that I need, but in the script there's something wrong.</p>
+
+<p>Here's the whole script, there's log in with requests but you don't have to make a user, you can run it as a guest and you just won't get all answers in the review.</p>
+
+<pre><code>import requests
+from bs4 import BeautifulSoup as bs
+import csv
+import pandas as pd
+
+get_url = 'https://www.g2crowd.com/login?form=login'
+post_url = 'https://www.g2crowd.com/user_sessions'
+review_url = 'https://www.g2crowd.com/survey_responses/salesforce-crm-review-29972'
+
+links = []
+
+with open(""links.csv"", ""r"") as f:
+    spamreader = csv.reader(f, delimiter=',')
+    for row in spamreader:
+        links.append(row)
+links = links[1:]
+
+s = requests.Session()
+r = s.get(get_url)
+soup = bs(r.text)
+token = soup.select('input[name=""authenticity_token""]')[0]['value']
+username = 'email@gmail.com'
+password = 'password'
+
+payload = {""user_session[login_email]"": ""email@gmail.com"", ""user_session[password]"": ""password""}
+payload['authenticity_token'] = token
+Referer = dict(Referer=get_url)
+r = s.post(post_url, data=payload, headers=Referer)
+print r.status_code
+
+df = pd.read_csv(""data.csv"")
+#df = df.set_index('questions')
+for link in links:
+    r = s.get(link[0])
+    soup = bs(r.text)
+    title = soup.title.contents[0]
+    question_wrapper = soup.findAll(""div"", class_=""question-wrapper"")
+    print len(question_wrapper)
+    questions = []
+    answers = []
+    scraped_titles = []
+    tricky_title = 'Salesforce CRM Review by G2 Crowd User in Transportation/Trucking/Railroad - March 13, 2013'
+    with open(""scraped_titles.csv"", ""r"") as f:
+        spamreader = csv.reader(f, delimiter=',')
+        for row in spamreader:
+            scraped_titles.append(row[0])
+        scraped_titles = set(scraped_titles)
+        if (title not in scraped_titles and title != tricky_title):
+            for question in question_wrapper:
+                q = question.label.contents[0]
+                a = question.div.contents[0].text
+                questions.append(q)
+                answers.append(a)
+                #qa = zip(questions, answers)
+                qa = dict(questions=questions, answers=answers)
+                df2 = pd.DataFrame(qa)
+                #df2 = df2.set_index('questions', inplace=True)
+                #df2.to_csv(title + "".csv"", encoding='utf-8')
+                df = pd.merge(df, df2, how='left', on='questions')
+
+            with open(""scraped_titles.csv"", ""a"") as csvwriter:
+                spamreader = csv.writer(csvwriter, delimiter=',')
+                spamreader.writerow([unicode(title).encode(""utf-8"")])
+        else:
+            pass
+df.to_csv(""all_data.csv"", encoding='utf-8')
+</code></pre>
+
+<p>I also tried to save every review to .csv and then merge everything with Pandas, but I get a weird, rare undocumented error:</p>
+
+<blockquote>
+  <p>Error: new-line character seen in unquoted field - do you need to open 
+  the file in universal-newline mode?</p>
+</blockquote>
+
+<p>I have been trying to find my error for a pretty while, if somebody can point it out it would be extremely helpful.
+Also, I hope I have formatted the post according to the rules, if not please help me to correct it.</p>
+",https://stackoverflow.com/questions/31750540,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.2222222222222222,0.2222222222222222,0.8812645
+10,32250200,How can I merge two pandas DataFrames based on a function instead of just where values are equal?,0.7582724,"<p>I have two DataFrames that each have a column for firstname. I'd like to merge the columns on those strings, but on the Levenshtein distance as opposed to just where the strings are equal.</p>
+
+<p>I'm basically trying to replicate the following SQL if I could do Levenshtein distance in SQL:</p>
+
+<pre><code>SELECT 
+    *
+FROM dataset_a a
+    JOIN dataset_b b on Levenshtein(a.firstname,b.firstname) &lt;= 3
+</code></pre>
+
+<p>Is it possible to merge DataFrames based on functions like this?</p>
+",https://stackoverflow.com/questions/32250200,all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,0.3333333333333333,0.3333333333333333,0.9184225
+1,38104350,Merging two Pandas dataframes on multiple differently-named columns,0.8906213,"<p>I have two Pandas dataframes that I would like to join on two columns. The columns are named differently in each df. </p>
+
+<pre><code>In [11]: df1
+Out[11]: 
+ID_1  ID_2  Hour
+132   235   1
+133   236   2
+134   237   3
+
+In [12]: df2
+Out[12]: 
+ID    Hour Price
+132   1    17.2
+133   2    14.6
+134   3    21.3
+</code></pre>
+
+<p>I would like to get</p>
+
+<pre><code>In [13]: df3
+Out[13]: 
+ID_1  ID_2  Hour  ID    Price 
+132   235   1     132   17.2
+133   236   2     133   14.6
+134   237   3     134   21.3
+</code></pre>
+
+<p>In SQL I would do something like the following:</p>
+
+<pre><code>select *
+from df1
+join df2 on df1.ID_1 = df2.ID
+and df1.Hour = df2.Hour
+</code></pre>
+
+<p>I know the way to join on differently-named columns is, but this doesn't seem to allow for a second join on condition.</p>
+
+<pre><code>pd.merge(df1, df2, left_on='ID_1', right_on='ID', how='left')
+</code></pre>
+
+<p>...and the syntax to join on multiple identically-named columns is, but they aren't identically named...</p>
+
+<pre><code>pd.merge(df1, df2, how='left', on=['ID', 'Hour'])
+</code></pre>
+",https://stackoverflow.com/questions/38104350,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.4,0.4,0.9144571
+2,36725720,Merging two dataframes with same column names but different number of columns in pandas,0.8812957,"<p>I have two pandas dataframes</p>
+
+<pre><code>df1 = DataFrame([[0,123,321],[0,1543,432]], columns=['A', 'B','C'])
+df2 = DataFrame([[1,124],[1,1544]], columns=['A', 'C'])
+</code></pre>
+
+<p>I want to merge these so that the new dataframe would look like below</p>
+
+<pre><code>A     |    B      |   C
+0         123        321
+0         1543       432
+1         null       124
+1         null       1544
+</code></pre>
+
+<p>I have tried using append and concat but nothing seems to work. Any help would be much appreciated.</p>
+",https://stackoverflow.com/questions/36725720,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.32,0.24,0.8889962
+3,31750540,Pandas merge dataframes on same column,0.877546,"<p>I am writing a scraper and I want loop through a list of links and merge all results as columns to a dataframe on same key (like a left join).</p>
+
+<p>I run this code in the Ipython Notebook, the resulting csv that comes from the dataframe does not make sense, however if after running the script I merge df and df2 on the mutual column ""questions"", I get the join that I need, but in the script there's something wrong.</p>
+
+<p>Here's the whole script, there's log in with requests but you don't have to make a user, you can run it as a guest and you just won't get all answers in the review.</p>
+
+<pre><code>import requests
+from bs4 import BeautifulSoup as bs
+import csv
+import pandas as pd
+
+get_url = 'https://www.g2crowd.com/login?form=login'
+post_url = 'https://www.g2crowd.com/user_sessions'
+review_url = 'https://www.g2crowd.com/survey_responses/salesforce-crm-review-29972'
+
+links = []
+
+with open(""links.csv"", ""r"") as f:
+    spamreader = csv.reader(f, delimiter=',')
+    for row in spamreader:
+        links.append(row)
+links = links[1:]
+
+s = requests.Session()
+r = s.get(get_url)
+soup = bs(r.text)
+token = soup.select('input[name=""authenticity_token""]')[0]['value']
+username = 'email@gmail.com'
+password = 'password'
+
+payload = {""user_session[login_email]"": ""email@gmail.com"", ""user_session[password]"": ""password""}
+payload['authenticity_token'] = token
+Referer = dict(Referer=get_url)
+r = s.post(post_url, data=payload, headers=Referer)
+print r.status_code
+
+df = pd.read_csv(""data.csv"")
+#df = df.set_index('questions')
+for link in links:
+    r = s.get(link[0])
+    soup = bs(r.text)
+    title = soup.title.contents[0]
+    question_wrapper = soup.findAll(""div"", class_=""question-wrapper"")
+    print len(question_wrapper)
+    questions = []
+    answers = []
+    scraped_titles = []
+    tricky_title = 'Salesforce CRM Review by G2 Crowd User in Transportation/Trucking/Railroad - March 13, 2013'
+    with open(""scraped_titles.csv"", ""r"") as f:
+        spamreader = csv.reader(f, delimiter=',')
+        for row in spamreader:
+            scraped_titles.append(row[0])
+        scraped_titles = set(scraped_titles)
+        if (title not in scraped_titles and title != tricky_title):
+            for question in question_wrapper:
+                q = question.label.contents[0]
+                a = question.div.contents[0].text
+                questions.append(q)
+                answers.append(a)
+                #qa = zip(questions, answers)
+                qa = dict(questions=questions, answers=answers)
+                df2 = pd.DataFrame(qa)
+                #df2 = df2.set_index('questions', inplace=True)
+                #df2.to_csv(title + "".csv"", encoding='utf-8')
+                df = pd.merge(df, df2, how='left', on='questions')
+
+            with open(""scraped_titles.csv"", ""a"") as csvwriter:
+                spamreader = csv.writer(csvwriter, delimiter=',')
+                spamreader.writerow([unicode(title).encode(""utf-8"")])
+        else:
+            pass
+df.to_csv(""all_data.csv"", encoding='utf-8')
+</code></pre>
+
+<p>I also tried to save every review to .csv and then merge everything with Pandas, but I get a weird, rare undocumented error:</p>
+
+<blockquote>
+  <p>Error: new-line character seen in unquoted field - do you need to open 
+  the file in universal-newline mode?</p>
+</blockquote>
+
+<p>I have been trying to find my error for a pretty while, if somebody can point it out it would be extremely helpful.
+Also, I hope I have formatted the post according to the rules, if not please help me to correct it.</p>
+",https://stackoverflow.com/questions/31750540,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.5882352941176471,0.47058823529411764,0.91199905
+4,28907680,Merging two dataframes but different column values,0.864761,"<p>Sorry I am new to R and would greatly appreciate some help with this. I am trying to merge the following two dataframes(labourproductivity and Depressiondframe) based on Time:        </p>
+
+<pre><code>Time            LabourProductivity
+1 2004 Q1   96.6
+2      Q2   96.9
+3      Q3   96.9
+4      Q4   97.1
+5 2005 Q1   97.6
+6      Q2   99.0
+</code></pre>
+
+<p>and </p>
+
+<pre><code>Time    DepressionCount
+1 2004          875
+2 2004.25   820
+3 2004.5    785
+4 2004.75   857
+5 2005          844
+6 2005.25   841
+</code></pre>
+
+<p>Since they both have different values for time I do not know how to merge them. Ideally it would look like:</p>
+
+<pre><code>Time    DepressionCount LabourProductivity
+1 2004  875             96.6
+2 2004  820             96.9
+3 2004  785             96.9
+4 2004  857             97.1
+5 2005  844             97.6
+6 2005  841             99.0
+</code></pre>
+",https://stackoverflow.com/questions/28907680,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.3333333333333333,0.3333333333333333,0.8867151
+5,37855450,Merge Pandas DataFrames in Python,0.8497497,"<p>I have two pandas dataframes. The first one contains 3401 row 1 column, the second one is 4 row with 3 column. </p>
+
+<p>But what I got is (exemple output of my script): </p>
+
+<pre><code> DataFrame1      |     DataFrame2 
+</code></pre>
+
+<hr>
+
+<pre><code> - email1        |     -Id1  -Project1 -Descr1
+ - email2        |     -Id2  -Project2 -Descr2
+ - email3        |     -Id3  -Project3 -Descr3
+ - email4        |     -Id4  -Project4 -Descr4
+ - email5        |     -None -None     -None 
+  ... ....       |      ... ...   
+ - email3401     |     -None -None     -None
+</code></pre>
+
+<p>What I want to do is for every mail, I want to get something like that : </p>
+
+<pre><code> - mail1, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4
+ - mail2, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4
+ ... ...
+ - mail3401, Id1, Project1, Descr1, Id2, Project2, ... , Id4, Project4, Descr4 
+</code></pre>
+
+<p>Thanks for Advices !</p>
+
+<p>Here is my code : </p>
+
+<pre><code>     path = r""/Users/kd/path""
+     allFiles = glob.glob(path + ""/*.csv"")
+     frame = pd.DataFrame()
+     file_names = []
+     j=0
+     for file_ in allFiles:
+         name = os.path.splitext(file_)[0]
+         i = int(name[-1])
+         file_names.append(name)
+         df = pd.read_csv(file_, index_col = None, header = 0)
+         if j&gt;0:
+            globals()[""self.dfInternautes%s""%i] =   pd.concat([globals([""self.dfInternautes%s""%i], df], axis=1)
+         else: 
+            globals()[""self.dfInternautes%s""%i] = df
+         j += 1
+</code></pre>
+",https://stackoverflow.com/questions/37855450,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.375,0.375,0.89900166
+6,32250200,How can I merge two pandas DataFrames based on a function instead of just where values are equal?,0.84774125,"<p>I have two DataFrames that each have a column for firstname. I'd like to merge the columns on those strings, but on the Levenshtein distance as opposed to just where the strings are equal.</p>
+
+<p>I'm basically trying to replicate the following SQL if I could do Levenshtein distance in SQL:</p>
+
+<pre><code>SELECT 
+    *
+FROM dataset_a a
+    JOIN dataset_b b on Levenshtein(a.firstname,b.firstname) &lt;= 3
+</code></pre>
+
+<p>Is it possible to merge DataFrames based on functions like this?</p>
+",https://stackoverflow.com/questions/32250200,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.5517241379310345,0.5517241379310345,0.9323411
+7,37414090,How do I concatenate columns in two pandas dataframes with different indexes and non-unique keys,0.8370785,"<p>I have one dataframe called <code>products</code> that looks like this:</p>
+
+<pre><code>   order_number  sku  units revenue
+1  5000          754  1     20.0
+2  5000          900  4     30.0
+3  5001          754  2     40.0
+4  5002          754  10    200.0
+.  ...           ...  ..    ...
+</code></pre>
+
+<p>and another called <code>orders</code> that looks like this</p>
+
+<pre><code>   date    order_number  units revenue  country new_customer ...
+1  1-jan   5000          5     50.0     russia  yes          
+2  1-jan   5001          2     40.0     china   yes          
+3  2-jan   5002          10    200.0    france  no
+4  2-jan   5003          1     70.0     brazil  yes
+.  ....    ...           ..    ...      ...
+</code></pre>
+
+<p>I would like to create a single dataframe, which has the rows from the <code>products</code> dataframe but additionally has the columns from the <code>orders</code> dataframe, where the order number in <code>orders</code> matches the order number in <code>products</code>.</p>
+
+<p>I've tried to find a way to express this via both <code>pandas.concat</code> and <code>pandas.merge</code>, but I can't get around the problem that the key I'm joining on (order_number) is unique in the <code>orders</code> dataframe but not in the <code>products</code> dataframe.</p>
+
+<p>How do I do a many-to-one join like this in pandas?</p>
+",https://stackoverflow.com/questions/37414090,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.4444444444444444,0.4444444444444444,0.9185965
+8,36538780,Merging dataframes on indexes in PANDAS,0.8192109,"<p>I have two dataframes and each one has two index columns. I would like to merge them. For example, the first dataframe is the following:</p>
+
+<pre><code>                       V1
+
+    A      1/1/2012    12
+           2/1/2012    14
+    B      1/1/2012    15
+           2/1/2012    8
+    C      1/1/2012    17
+           2/1/2012    9
+</code></pre>
+
+<p>The second dataframe is the following:</p>
+
+<pre><code>                       V2
+
+    A      1/1/2012    15
+           3/1/2012    21             
+    B      1/1/2012    24
+           2/1/2012    9
+    D      1/1/2012    7
+           2/1/2012    16
+</code></pre>
+
+<p>and as result I would like to get the following:</p>
+
+<pre><code>                       V1   V2
+
+    A      1/1/2012    12   15
+           2/1/2012    14   N/A
+           3/1/2012    N/A  21           
+    B      1/1/2012    15   24
+           2/1/2012    8    9
+    C      1/1/2012    7    N/A
+           2/1/2012    16   N/A
+    D      1/1/2012    N/A  7
+           2/1/2012    N/A  16
+</code></pre>
+
+<p>I have tried a few version usig pd.merge and .join, but nothing seems to work. Do you have any suggestions? Thank you very much.</p>
+",https://stackoverflow.com/questions/36538780,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.35294117647058826,0.23529411764705882,0.8718146
+9,34954380,merge and sum two dataframes where columns match python pandas,0.818643,"<p>I might be approaching this is the wrong way. If I have two dataframes a and b:</p>
+
+<p>Dataframe A:</p>
+
+<pre><code>a b c
+1 2 4
+1 6 5
+1 8 7
+</code></pre>
+
+<p>and Dataframe B:</p>
+
+<pre><code>a b c d
+1 2 4 9
+1 6 5 7
+1 8 7 10
+</code></pre>
+
+<p>And I want to join them, but cruically sum the columns where the column name matchs, and keep the column names that don't match. So the final joined table would look like:</p>
+
+<pre><code>a   b   c   d
+2   4   8   9
+2   12  10  7
+2   16  14  10
+</code></pre>
+
+<p>Note: The indexs would always match (i.e the same number of records in the same order)</p>
+",https://stackoverflow.com/questions/34954380,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.38095238095238093,0.2857142857142857,0.878662
+10,30616060,How to concat two DataFrames by comparing overlapping columns in pandas?,0.8151467,"<p><code>df1</code> and <code>df2</code> are the two <code>DataFrame</code> objects from measurement with their own relative time stamps (no absolute time). The last <code>n</code> values of <code>df1['voltage']</code> are the first <code>n</code> of <code>df2['voltage']</code>, i. e. there is overlapping data. <code>n</code> is unknown to me.</p>
+
+<p>I now want <code>df3</code>, which concatenates <code>df1</code> and <code>df2</code> in such a way that the redundant data is left out.</p>
+
+<p>Is there a way to do this using pandas? I've tried looking into the <code>merge</code>
+, <code>join</code> and <code>concat</code> methods, but I didn't find any solutions to my question -- the lack of an absolute time in order to compare the two objects seems to be the problem. A short example (in general, time and voltage are floats, not ints):</p>
+
+<p>df1</p>
+
+<pre><code>      name          value          dim         time          voltage
+       abc            000            s            0                5
+       ghi            001            m            1                6
+       NaN            NaN          NaN            2                5
+       NaN            NaN          NaN            3                6
+       NaN            NaN          NaN            4                7
+       NaN            NaN          NaN            5                7
+       NaN            NaN          NaN            6                6
+       NaN            NaN          NaN            7                7
+       NaN            NaN          NaN            8                7
+       NaN            NaN          NaN            9                6
+</code></pre>
+
+<p>df2</p>
+
+<pre><code>      name          value          dim         time          voltage
+       abc            000            s            0                7
+       ghi            001            m            1                6
+       NaN            NaN          NaN            2                7
+       NaN            NaN          NaN            3                7
+       NaN            NaN          NaN            4                6
+       NaN            NaN          NaN            5                4
+       NaN            NaN          NaN            6                2
+       NaN            NaN          NaN            7                6
+       NaN            NaN          NaN            8                7
+       NaN            NaN          NaN            9                7
+</code></pre>
+
+<p>In this example, the last 5 values of <code>df1</code> are present in <code>df2</code>. The operation should deliver</p>
+
+<p>df3</p>
+
+<pre><code>      name          value          dim         time          voltage
+       abc            000            s            0                5
+       def            001            m            1                6
+       NaN            NaN          NaN            2                5
+       NaN            NaN          NaN            3                6
+       NaN            NaN          NaN            4                7
+       NaN            NaN          NaN            5                7
+       NaN            NaN          NaN            6                6
+       NaN            NaN          NaN            7                7
+       NaN            NaN          NaN            8                7
+       NaN            NaN          NaN            9                6
+       NaN            NaN          NaN           10                4
+       NaN            NaN          NaN           11                2
+       NaN            NaN          NaN           12                6
+       NaN            NaN          NaN           13                7
+       NaN            NaN          NaN           14                7
+</code></pre>
+
+<p>It <em>feels</em> like a simple and common problem, but I cannot find anything and my only idea right now is something along the lines of</p>
+
+<pre><code>for i in xrange(1, len(df1['voltage'])):
+    l1 = df1['voltage'][-i:].values
+    l2 = df2['voltage'][:i].values
+    if np.allclose(l1, l2):
+        n = i
+</code></pre>
+
+<p>and then using <code>concat</code>. This is excruciatingly slow (especially since I cannot <code>break</code> after one match is found; there could be others later).</p>
+
+<p>Is there a fast (and preferably easy) way to do this in pandas? </p>
+",https://stackoverflow.com/questions/30616060,all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,0.36363636363636365,0.2727272727272727,0.9353257
+1,22254300,How can I edit a previous commit and without erasing the commits ahead of it in git?,0.7861446,"<p>I attempted to branch from a previous commit (not HEAD), but when I committed those changes, rather than keeping the change in the branch it obliterated my commits past that point in HEAD.  I can see how this could be useful, but I thought the point of a VC was to keep all commits forever so that you could always go back to a previous state if you wanted to.</p>
+
+<p>How do I edit a previous commit and submit it without erasing the commits ahead of it on the master?</p>
+
+<p>Thanks!</p>
+
+<p>EDIT:</p>
+
+<p><img src=""http://i.stack.imgur.com/YMg3v.jpg"" alt=""This is the image that lead me to believe my other changes had been deleted""></p>
+
+<p>This is the image that lead me to believe my other changes had been deleted</p>
+
+<p><img src=""http://i.stack.imgur.com/WGGM4.jpg"" alt=""Here are the hidden branches I thought had been deleted""></p>
+
+<p>Here are the hidden branches I thought had been deleted.  Why does gitk not show the other branch(HEAD,master)</p>
+",https://stackoverflow.com/questions/22254300,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.3448275862068966,0.27586206896551724,0.9163259
+2,35734830,I made mistakes and want to simply go back a few commits on Git,0.7825078,"<p>I have used git reset [SHA] and it works but when I try to make a push to origin master I get this message ! ""[rejected] HEAD -> master (non-fast-forward)"". I have no idea what to do at this point? If I make a pull it seems to bring back all the changes I tried to get rid of. </p>
+",https://stackoverflow.com/questions/35734830,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.15384615384615385,0.15384615384615385,0.86530364
+3,18027410,Remove previous commit from git while keeping latest changes?,0.7785486,"<p>I unwittingly added api key information to a public bitbucket repo, and thought I would learn how to remove it down the road. 6 commits later, I'm now getting around to it, and don't quite understand how to even after reading things like - <a href=""http://goo.gl/Lf463C"" rel=""nofollow"">http://goo.gl/Lf463C</a>. </p>
+
+<p>I don't want to lose my HEAD commit, esp. if I'm learning by trial by fire, so I thought I'd ask the experts. I actually don't have a problem wiping the public repo, and recommitting my latest local repo as the initial either, but hate to lose the learning curve history that I accumulated. </p>
+
+<p>So to summarize, lets say I have 20 commits, and I need to remove a file from the 10th commit, without messing up the other commits, how would I do this? Thanks!</p>
+",https://stackoverflow.com/questions/18027410,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.2857142857142857,0.9043998
+4,11149020,"After using git commit -a, how to revert it back",0.75583816,"<blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href=""http://stackoverflow.com/questions/927358/git-undo-last-commit"">Git undo last commit</a>  </p>
+</blockquote>
+
+
+
+<p>After using git commit , how can I discard this commit and revert to my original state?</p>
+",https://stackoverflow.com/questions/11149020,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.2727272727272727,0.18181818181818182,0.87313557
+5,1459150,"How to undo ""git commit --amend"" done instead of ""git commit""",0.7517361,"<p>I accidentally amended my previous commit. The commit should have been separate to keep history of the changes I made to a particular file.</p>
+
+<p>Is there a way to undo that last commit? If I do something like <code>git reset --hard HEAD^</code>, the first commit also is undone.</p>
+
+<p>(I have not yet pushed to any remote directories)</p>
+",https://stackoverflow.com/questions/1459150,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.34782608695652173,0.34782608695652173,0.8709424
+6,29862310,Git: how to go back to a previous commit,0.7486216,"<p>I am in this situation in <code>master</code>:</p>
+
+<pre><code>     --c1--c2--c3--c4
+</code></pre>
+
+<p>I am in <code>c4</code>, but I don't like it, I would like go back to <code>c1</code> and work on that in master:</p>
+
+<pre><code>        ______________   
+       /              \
+    --c1--c2--c3--c4   c6
+</code></pre>
+
+<p>Please how do I achieve that?</p>
+
+<p>Thanks! :-)</p>
+",https://stackoverflow.com/questions/29862310,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.2857142857142857,0.19047619047619047,0.88204575
+7,4795600,Reverting part of a commit with git,0.7303931,"<p>I want to revert a particular commit in git.  Unfortunately, our organization still uses CVS as a standard, so when I commit back to CVS multiple git commits are rolled into one.  In this case I would love to single out the original git commit, but that is impossible.</p>
+
+<p>Is there an approach similar to <code>git add --patch</code> that would allow me to selectively edit diffs to decide which parts of a commit to revert?</p>
+",https://stackoverflow.com/questions/4795600,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.21052631578947367,0.10526315789473684,0.86168796
+8,18008460,Git revert lastet commit,0.72753376,"<p>I wanted to change my gitignore to ignore some of my files and I did as  this <a href=""http://stackoverflow.com/questions/11451535/gitignore-not-working"">Question</a>
+said.Now when I was through with these steps I saw a long list of deleted files. At the moment, I committed the code but I am afraid that this will delete all the files.I want to completely revert the commit before I push the code.</p>
+
+<p>So my questions are:</p>
+
+<ol>
+<li>If I push the code with the lasted change that I made. Will it delete the files in the main repo.(Intrestingly files are there in my machine.they are not deleted. Am I just being a chicken!!)</li>
+<li>How do I revert the latest commit that I just did, not just edit that log and stuffs but ignore the commit totally.</li>
+</ol>
+",https://stackoverflow.com/questions/18008460,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.25,0.25,0.8349335
+9,6794110,git revert back to certain commit,0.7239133,"<p>how do i revert all my files on my local copy back to a certain commit?</p>
+
+<pre><code>commit 4a155e5b3b4548f5f8139b5210b9bb477fa549de
+Author: John Doe &lt;Doe.John.10@gmail.com&gt;
+Date:   Thu Jul 21 20:51:38 2011 -0500
+</code></pre>
+
+<p>This is the commit i'd like to revert back to. any help would be a lifesaver!</p>
+",https://stackoverflow.com/questions/6794110,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.2222222222222222,0.2222222222222222,0.85324806
+10,1969740,"GIT undo a commit that isn't the most recent, rebase all commits since",0.7236374,"<p>Earlier on, I committed some code which at the time seemed like a good idea, but in fact it made things worse. I'd like to remove the change from the history as it is not helpful, and rebase all commits since - they should all merge without issues.</p>
+
+<p>I tried creating a new branch (called <code>newMaster</code>) immediately before the bad commit (with gitx), checking it out and running:</p>
+
+<pre><code>git rebase -i master
+</code></pre>
+
+<p>Which AFAICS should have given me a list of the commits on master and the option to merge or not merge them, but instead it said noop, and fast forwarded newMaster to be equal to master.</p>
+
+<p>What is the easiest way to do what I need?</p>
+",https://stackoverflow.com/questions/1969740,all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,0.23076923076923078,0.15384615384615385,0.8495859
+1,6979120,How to convert java.lang.string To java.util.date in java,0.89677274,"<blockquote>
+  <p><strong>Possible Duplicate:</strong><br>
+  <a href=""http://stackoverflow.com/questions/999172/how-to-parse-date-in-java"">how to parse date in java?</a>  </p>
+</blockquote>
+
+
+
+<p>I am getting ""<code>Mon Aug 01 00:00:00 IST 2011</code>"" (java.lang.String) as string and i need to convert it to ""<code>01-08-2011</code>"" Date(java.Util.Date) ,how to do this</p>
+",https://stackoverflow.com/questions/6979120,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.2,0.2,0.87590283
+2,8854780,Parse Date String to Some Java Object,0.8758138,"<p>I am working in a project that reads files and processes data. There I got to work with dates for example:</p>
+
+<ol>
+<li>2012-01-10 23:13:26</li>
+<li>January 13, 2012</li>
+</ol>
+
+<p>I found the package Joda, kinda interesting package but don't know if it is the easiest around.</p>
+
+<p>I was able to parse the first example to a DateTime object (Joda) reg-ex and String manipulation. (Ex: by replacing the space by '-' and passing it to constructor.</p>
+
+<pre><code>new DateTime(""2012-01-10 23:13:26"".replace(' ', '-'))
+</code></pre>
+
+<p>I guess it worked, but the problem is with the second format. How can I use such an input to extract a an object, preferably a Joda object. I sure can write a function to change the format to what Joda supports, but was wondering if there would be some other way (even some native Java library) to do it.</p>
+
+<p>If there are any thing better than Joda out there, please let me know it as well.</p>
+
+<p>Thank you.</p>
+",https://stackoverflow.com/questions/8854780,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.42105263157894735,0.42105263157894735,0.8815829
+3,11446420,Parse a String to Date in Java,0.86729085,"<p>I'm trying to parse a string to a date, this is what I have:</p>
+
+<pre><code>SimpleDateFormat sdf = new SimpleDateFormat(""EEE MMM dd yyyy HH:mm:ss zZ (zzzz)"");
+Date date = new Date();
+try {
+    date = sdf.parse(time);
+} catch (ParseException e) {
+    e.printStackTrace();
+}
+</code></pre>
+
+<p>the string to parse is this:</p>
+
+<pre><code>Sun Jul 15 2012 12:22:00 GMT+0300 (FLE Daylight Time)
+</code></pre>
+
+<p>I followed the <a href=""http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html"" rel=""nofollow"">http://docs.oracle.com/javase/7/docs/api/java/text/SimpleDateFormat.html</a></p>
+
+<p>Pretty sure I've done everything by the book. But it is giving me <code>ParseException</code>.</p>
+
+<pre><code>java.text.ParseException: Unparseable date: 
+""Sun Jul 15 2012 12:22:00 GMT+0300 (FLE Daylight Time)""
+</code></pre>
+
+<p>What am I doing wrong?  Patterns I Have tried:</p>
+
+<pre><code>EEE MMM dd yyyy HH:mm:ss zzz
+EEE MMM dd yyyy HH:mm:ss zZ (zzzz)
+</code></pre>
+",https://stackoverflow.com/questions/11446420,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.42105263157894735,0.3157894736842105,0.8820148
+4,36172920,How to convert string of type YY/MM/DD to java.util.Date?,0.86673045,"<p>I have searched  but did not find the exact format(YY/MM/DD) for parsing the String.</p>
+
+<p>How can I convert a string of type YY/MM/DD to <code>java.util.Date</code>. I have strings in the format ""160310"", ""160211"".</p>
+",https://stackoverflow.com/questions/36172920,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.17391304347826086,0.17391304347826086,0.8918542
+5,26522840,Convert Date String Formats in Java,0.85228646,"<p>I am receiving Date Strings in this Format <code>dd-MMM-yyyy</code> I am intending to convert the Strings to format <code>yyyy-MM-dd</code> by trying to parse the String but I am getting an error </p>
+
+<pre><code>Unparseable date: 01-AUG-2014
+</code></pre>
+
+<p>I am trying to do:</p>
+
+<pre><code>SimpleDateFormat form new SimpleDateFormat (""yyyy-MM-dd"");
+String datefrom = ""01-AUG-2014""
+Date dfrom = form.parse(datefrom);//getting error here
+</code></pre>
+
+<p>How can I convert the String <code>01-AUG-2014</code> to <code>2014-08-01</code>?</p>
+",https://stackoverflow.com/questions/26522840,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.3333333333333333,0.3333333333333333,0.88103575
+6,34825920,String to Date Parsing Java,0.8514087,"<p>I am trying to parse UTC TimeZone in my Date, for this first i am formatting it with SimpleDateFormat and then i am passing ""UTC"" in formatter TimeZone. But the problem is that when i am trying to parse that string to Date, it again change the time without UTC format. </p>
+
+<pre><code>private Date getDateUTC_Converter(Date dateString) {
+
+        SimpleDateFormat formatter = new SimpleDateFormat(""EEE MMM dd HH:mm:ss Z yyyy"");
+        formatter.setTimeZone(TimeZone.getTimeZone(""UTC""));
+
+        // dateString = Mon Feb 01 13:00:00 GMT+04:00 2016
+        Date value = null;
+
+        try {//  Mon Feb 01 13:00:00 GMT+04:00 2016
+        // After UTC  Mon Feb 01 09:00:00 +0000 2016
+            String abc = formatter.format(dateString);
+            value = formatter.parse(abc);
+       // After i am getting this   Mon Feb 01 13:00:00 GMT+04:00 2016 here.
+
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+
+        return value;
+        }
+</code></pre>
+",https://stackoverflow.com/questions/34825920,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.35294117647058826,0.23529411764705882,0.86209863
+7,17292170,convert java.util.Date directly into desired format?,0.8503594,"<p>How to convert java.util.Date directly into desired Date format ?
+I have tried to convert the date into string first and then again into date but it still takes date format as Mar 10,2011, i want this format as 10-03-2011 </p>
+",https://stackoverflow.com/questions/17292170,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.1111111111111111,0.1111111111111111,0.8757816
+8,36539930,Convert string to DateTime object with Java 8,0.8485641,"<p>I want to covert the following string with a zoned offset to a type DateTime with the new Java 8 time library in the simplest way possible:</p>
+
+<pre><code>2016-04-11T22:56:00.000-0500
+</code></pre>
+
+<p>I've experimented with the ISO_OFFSET_DATE_TIME format and ZonedDateTime objects, but I just can't seem to find a simple way to do it. Thanks in advance.</p>
+",https://stackoverflow.com/questions/36539930,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.3,0.2,0.9031748
+9,21711030,Java converting a Date to a different format,0.8449817,"<p>I have a date string in this format:</p>
+
+<pre><code>String fieldAsString = ""11/26/2011 14:47:31"";
+</code></pre>
+
+<p>I am trying to convert it to a Date type object in this format: <strong>""yyyy.MM.dd HH:mm:ss""</strong></p>
+
+<p>I tried using the following code: </p>
+
+<pre><code>SimpleDateFormat sdf = new SimpleDateFormat(""yyyy.MM.dd HH:mm:ss"");
+Date newFormat = sdf.parse(fieldAsString);
+</code></pre>
+
+<p><em>However, this throws an exception that it is an Unparsable date.</em> </p>
+
+<p>So I tried something like this: </p>
+
+<pre><code>Date date = new SimpleDateFormat(""MM/dd/yyyy HH:mm:ss"").parse(fieldAsString);
+String newFormat = new SimpleDateFormat(""yyyy.MM.dd HH:mm:ss"").format(date)
+</code></pre>
+
+<p>However, this new format is now in the 'String' format but I want my function to return the new formatted date as a 'Date' object type. How would I do this? </p>
+
+<p>Thanks!</p>
+",https://stackoverflow.com/questions/21711030,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.4,0.3,0.89436346
+10,23521160,String to Date parse java,0.84235245,"<p>I want to parse a string  <code>Thu Apr 03 07:53:53 BST 2014</code> to a Date object in java. I don't know how to handle the 'BST' part - i have tried this </p>
+
+<pre><code>date = new SimpleDateFormat(""E MMM dd HH:mm:ss yyyy"", Locale.ENGLISH).parse(string);
+</code></pre>
+
+<p>but getting Unparseable date: ""Thu Apr 03 07:53:53 BST 2014""</p>
+",https://stackoverflow.com/questions/23521160,all-mpnet-base-v2,How can I turn a date string into a Java date object?,0.35294117647058826,0.23529411764705882,0.84620667

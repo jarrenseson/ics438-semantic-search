@@ -1,0 +1,13 @@
+model,query,search_ms,including_body_load_ms
+numpy-tfidf,How can I keep only the unique items in a Python list?,172.10189998149872,9116.42610002309
+numpy-tfidf,How do I remove duplicates from a Python list?,107.36890009138733,11148.948299931362
+numpy-tfidf,How do I combine two pandas tables using a column they share?,110.85389996878803,9470.83050000947
+numpy-tfidf,How do I merge two pandas DataFrames on a shared column?,112.3800000641495,9998.651099973358
+numpy-tfidf,How can I undo my last Git commit while keeping my edits?,105.3617000579834,9793.967499979772
+numpy-tfidf,How can I turn a date string into a Java date object?,95.03680001944304,9900.13900003396
+all-mpnet-base-v2,How can I keep only the unique items in a Python list?,9508.717800024897,19150.461700046435
+all-mpnet-base-v2,How do I remove duplicates from a Python list?,183.14930004999042,9616.789299994707
+all-mpnet-base-v2,How do I combine two pandas tables using a column they share?,176.7247999086976,9157.172199920751
+all-mpnet-base-v2,How do I merge two pandas DataFrames on a shared column?,172.6271000225097,8944.176000077277
+all-mpnet-base-v2,How can I undo my last Git commit while keeping my edits?,179.8675999743864,8444.948100019246
+all-mpnet-base-v2,How can I turn a date string into a Java date object?,177.61350004002452,8969.160199980251
