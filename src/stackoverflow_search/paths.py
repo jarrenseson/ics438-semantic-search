@@ -4,9 +4,8 @@ ROOT = Path(__file__).resolve().parents[2]
 DATA = ROOT / "data"
 EMBEDDINGS = DATA / "embeddings"
 MPNET = EMBEDDINGS / "all-mpnet-base-v2"
-TFIDF = EMBEDDINGS / "numpy-tfidf"
 CACHE = DATA / "cache" / "all-mpnet-base-v2"
-RESULTS = ROOT / "results" / "model_comparison"
+RESULTS = ROOT / "results" / "mpnet"
 
 
 def questions_path():

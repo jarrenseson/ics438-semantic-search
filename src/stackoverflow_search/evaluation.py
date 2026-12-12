@@ -1,8 +1,9 @@
-"""Common evaluation metrics and paired ranking benchmarks for both models."""
+"""Evaluation metrics and paired ranking benchmarks for semantic search."""
 from collections import Counter
+import re
 import numpy as np
 import pandas as pd
-from .tfidf import TOKEN_PATTERN as token_pattern
+token_pattern = re.compile(r"\w+(?:\.\w+)*(?:\+\+|#)?")
 
 
 def evaluate_models(engines, queries, *, k=10, repetitions=3, include_bertscore=True):
@@ -46,7 +47,7 @@ def evaluate_models(engines, queries, *, k=10, repetitions=3, include_bertscore=
         median_end_to_end_ms=("search_ms", "median"),
         mean_end_to_end_ms=("search_ms", "mean"),
         mean_returned_count=("returned_count", "mean")).join(quality).reset_index()
-    # A query with no known terms is retained in timings with zero returned rows.
+    # Searches with zero returned rows remain in the timing report.
     summary["k"] = k
     summary = summary.rename(columns={name: name.replace("_at_10", f"_at_{k}") for name in quality.columns})
     for repetition in range(repetitions):

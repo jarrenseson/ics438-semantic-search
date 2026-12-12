@@ -1,121 +1,61 @@
 model,repetition,query,method,end_to_end_ms
-numpy-tfidf,1,How can I keep only the unique items in a Python list?,full,202.72519998252392
-numpy-tfidf,1,How can I keep only the unique items in a Python list?,partial,91.61759994458407
 all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,full,308.34820005111396
 all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,partial,172.80140006914735
 all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,partial,168.12829999253154
 all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,full,308.58359998092055
-numpy-tfidf,1,How can I undo my last Git commit while keeping my edits?,partial,90.72269999887794
-numpy-tfidf,1,How can I undo my last Git commit while keeping my edits?,full,128.3083000453189
-numpy-tfidf,1,How do I find values that occur more than once in a SQL table?,full,163.7041000649333
-numpy-tfidf,1,How do I find values that occur more than once in a SQL table?,partial,88.20519992150366
 all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,full,298.80519991274923
 all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,partial,178.8121999707073
 all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,partial,173.85889997240156
 all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,full,304.6535999746993
-numpy-tfidf,1,How can I order a Python dictionary by its values?,partial,90.96089995000511
-numpy-tfidf,1,How can I order a Python dictionary by its values?,full,147.08400005474687
-numpy-tfidf,1,How do I check whether a JavaScript array contains a value?,full,140.90560004115105
-numpy-tfidf,1,How do I check whether a JavaScript array contains a value?,partial,88.98360002785921
 all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,full,309.54040004871786
 all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,partial,173.43490000348538
 all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,partial,177.07570001948625
 all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,full,303.59660007525235
-numpy-tfidf,1,How can I place a div in the horizontal center of a page?,partial,90.79819999169558
-numpy-tfidf,1,How can I place a div in the horizontal center of a page?,full,164.1009000595659
-numpy-tfidf,1,How do I read a large text file one line at a time in Python?,full,160.54690000601113
-numpy-tfidf,1,How do I read a large text file one line at a time in Python?,partial,88.60379992984235
 all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,full,303.17560001276433
 all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,partial,184.09440002869815
 all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,partial,177.72099992725998
 all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,full,312.9542999668047
-numpy-tfidf,1,How can I turn a date string into a Java date object?,partial,92.26140007376671
-numpy-tfidf,1,How can I turn a date string into a Java date object?,full,155.67770006600767
-numpy-tfidf,1,How do I combine two pandas tables using a column they share?,full,145.17519995570183
-numpy-tfidf,1,How do I combine two pandas tables using a column they share?,partial,91.98110003490001
 all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,full,314.4953000592068
 all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,partial,187.0593000203371
 all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,partial,176.5091000124812
 all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,full,310.962799936533
-numpy-tfidf,1,How can I change the name of my current local Git branch?,partial,90.18209995701909
-numpy-tfidf,1,How can I change the name of my current local Git branch?,full,142.3672999953851
 all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,partial,169.59549998864532
 all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,full,305.7383999694139
-numpy-tfidf,2,How can I keep only the unique items in a Python list?,partial,89.693000074476
-numpy-tfidf,2,How can I keep only the unique items in a Python list?,full,161.752299987711
-numpy-tfidf,2,How can I undo my last Git commit while keeping my edits?,full,127.07559997215867
-numpy-tfidf,2,How can I undo my last Git commit while keeping my edits?,partial,93.21909991558641
 all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,full,302.8082000091672
 all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,partial,178.4009999828413
 all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,partial,178.58160007745028
 all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,full,310.6442999560386
-numpy-tfidf,2,How do I find values that occur more than once in a SQL table?,partial,91.25349996611476
-numpy-tfidf,2,How do I find values that occur more than once in a SQL table?,full,168.42000000178814
-numpy-tfidf,2,How can I order a Python dictionary by its values?,full,141.73839997965842
-numpy-tfidf,2,How can I order a Python dictionary by its values?,partial,90.85459995549172
 all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,full,306.32520001381636
 all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,partial,175.63900002278388
 all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,partial,171.06399999465793
 all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,full,315.11159997899085
-numpy-tfidf,2,How do I check whether a JavaScript array contains a value?,partial,94.48640001937747
-numpy-tfidf,2,How do I check whether a JavaScript array contains a value?,full,143.37019994854927
-numpy-tfidf,2,How can I place a div in the horizontal center of a page?,full,166.79489996749908
-numpy-tfidf,2,How can I place a div in the horizontal center of a page?,partial,89.17499997187406
 all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,full,311.4551999606192
 all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,partial,174.7423999477178
 all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,partial,176.3300000457093
 all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,full,317.58160004392266
-numpy-tfidf,2,How do I read a large text file one line at a time in Python?,partial,92.97480003442615
-numpy-tfidf,2,How do I read a large text file one line at a time in Python?,full,162.55990008357912
-numpy-tfidf,2,How can I turn a date string into a Java date object?,full,145.00009990297258
-numpy-tfidf,2,How can I turn a date string into a Java date object?,partial,90.44289996381849
 all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,full,310.83830003626645
 all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,partial,172.47600003611296
 all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,partial,176.55660002492368
 all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,full,327.115899999626
-numpy-tfidf,2,How do I combine two pandas tables using a column they share?,partial,99.50660006143153
-numpy-tfidf,2,How do I combine two pandas tables using a column they share?,full,153.9121000096202
-numpy-tfidf,2,How can I change the name of my current local Git branch?,full,154.43160000722855
-numpy-tfidf,2,How can I change the name of my current local Git branch?,partial,94.46880000177771
 all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,full,308.41080006211996
 all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,partial,168.51210000459105
-numpy-tfidf,3,How can I keep only the unique items in a Python list?,full,180.27839995920658
-numpy-tfidf,3,How can I keep only the unique items in a Python list?,partial,102.97329991590232
 all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,full,313.9273999258876
 all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,partial,171.99360008817166
 all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,partial,174.86330005340278
 all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,full,317.6324999658391
-numpy-tfidf,3,How can I undo my last Git commit while keeping my edits?,partial,94.2474000621587
-numpy-tfidf,3,How can I undo my last Git commit while keeping my edits?,full,131.03209994733334
-numpy-tfidf,3,How do I find values that occur more than once in a SQL table?,full,160.5818000389263
-numpy-tfidf,3,How do I find values that occur more than once in a SQL table?,partial,89.34619999490678
 all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,full,303.6708999425173
 all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,partial,173.3764000236988
 all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,partial,169.4966999348253
 all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,full,315.2212999993935
-numpy-tfidf,3,How can I order a Python dictionary by its values?,partial,94.77049997076392
-numpy-tfidf,3,How can I order a Python dictionary by its values?,full,159.38560001086444
-numpy-tfidf,3,How do I check whether a JavaScript array contains a value?,full,143.05690000765026
-numpy-tfidf,3,How do I check whether a JavaScript array contains a value?,partial,88.9533000299707
 all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,full,303.5995000973344
 all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,partial,167.69230004865676
 all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,partial,173.892299993895
 all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,full,310.6118000578135
-numpy-tfidf,3,How can I place a div in the horizontal center of a page?,partial,89.24450003542006
-numpy-tfidf,3,How can I place a div in the horizontal center of a page?,full,167.51220007427037
-numpy-tfidf,3,How do I read a large text file one line at a time in Python?,full,165.34340009093285
-numpy-tfidf,3,How do I read a large text file one line at a time in Python?,partial,89.88480002153665
 all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,full,306.5645999740809
 all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,partial,174.7899999609217
 all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,partial,176.05899996124208
 all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,full,314.48079994879663
-numpy-tfidf,3,How can I turn a date string into a Java date object?,partial,92.17600000556558
-numpy-tfidf,3,How can I turn a date string into a Java date object?,full,152.11160003673285
-numpy-tfidf,3,How do I combine two pandas tables using a column they share?,full,143.69890000671148
-numpy-tfidf,3,How do I combine two pandas tables using a column they share?,partial,89.39910004846752
 all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,full,315.3305999003351
 all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,partial,174.74529996979982
 all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,partial,173.05680003482848
 all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,full,310.9188999515027
-numpy-tfidf,3,How can I change the name of my current local Git branch?,partial,91.76290000323206
-numpy-tfidf,3,How can I change the name of my current local Git branch?,full,146.00299997255206

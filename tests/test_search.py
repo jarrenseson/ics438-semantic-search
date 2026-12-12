@@ -7,7 +7,6 @@ import numpy as np
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from stackoverflow_search.tfidf import fit_csv, TfidfIndex, tokenize
 from stackoverflow_search.search import SearchEngine, cosine_similarity, top_indices
 from stackoverflow_search.evaluation import evaluate_models, token_f1, rouge_l_f1
 from stackoverflow_search.posts import load_posts
@@ -26,9 +25,6 @@ class SearchTests(unittest.TestCase):
                                       "Body": ["sort list", "python", "python sort", ""]})
         cls.csv = cls.folder / "Questions.csv"
         cls.questions.to_csv(cls.csv, index=False)
-        for field in ("title", "body"):
-            fit_csv(cls.csv, cls.folder / "tfidf" / field, field=field.title(), min_df=1, chunksize=2)
-        cls.tfidf = SearchEngine("numpy-tfidf", cls.questions, tfidf_folder=cls.folder / "tfidf")
         mpnet = cls.folder / "mpnet"
         mpnet.mkdir()
         dense = np.zeros((4, 768), dtype=np.float32)
@@ -44,14 +40,10 @@ class SearchTests(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         # Close mmap handles before Windows removes the fixture arrays.
-        for engine in (cls.tfidf, cls.mpnet):
+        for engine in (cls.mpnet,):
             for matrix, inverse in engine.fields.values():
-                if isinstance(matrix, TfidfIndex):
-                    for name in ("values", "indices", "indptr", "idf", "question_ids"):
-                        getattr(matrix, name)._mmap.close()
-                else:
-                    matrix._mmap.close()
-                    inverse._mmap.close()
+                matrix._mmap.close()
+                inverse._mmap.close()
             engine.fields.clear()
         for path in sorted(cls.folder.rglob("*"), key=lambda p: len(p.parts), reverse=True):
             if path.is_file():
@@ -59,25 +51,6 @@ class SearchTests(unittest.TestCase):
             else:
                 path.rmdir()
         cls.folder.rmdir()
-
-    def test_idf_and_normalized_sublinear_tf(self):
-        index, _ = self.tfidf.load_field("title")
-        np.testing.assert_allclose(index.idf, np.log(5 / 3) + 1)
-        dense = np.zeros(index.shape)
-        for row in range(4):
-            lo, hi = index.indptr[row:row + 2]
-            dense[row, index.indices[lo:hi]] = index.values[lo:hi]
-        expected = np.zeros(3)
-        expected[index.vocabulary["python"]] = 1 + np.log(2)
-        expected[index.vocabulary["list"]] = 1
-        expected /= np.linalg.norm(expected)
-        np.testing.assert_allclose(dense[0], expected, rtol=1e-6)
-        np.testing.assert_allclose(np.linalg.norm(dense, axis=1), [1, 1, 1, 0], atol=1e-6)
-        query = index.encode("python sort")
-        np.testing.assert_allclose(cosine_similarity(query, index), dense @ query, atol=1e-6)
-
-    def test_tokenization(self):
-        self.assertEqual(tokenize("C++ C# pandas.DataFrame"), ["c++", "c#", "pandas.dataframe"])
 
     def test_ties_and_selection(self):
         for scores in (np.zeros(5), np.array([1, 0, 1, 1, -1])):
@@ -92,36 +65,29 @@ class SearchTests(unittest.TestCase):
             cosine_similarity([1, 0], np.ones(3))
 
     def test_search_weights_and_ranking(self):
-        for engine in (self.tfidf, self.mpnet):
+        for engine in (self.mpnet,):
             for weight in (0, 0.8, 1):
                 full, _ = engine.search("python list", title_weight=weight, method="full", k=3)
                 partial, _ = engine.search("python list", title_weight=weight, method="partial", k=3)
                 pd.testing.assert_frame_equal(full, partial)
 
-    def test_out_of_vocabulary(self):
-        hits, _ = self.tfidf.search("unseenword", k=3)
-        self.assertTrue(hits.empty)
-        with self.assertRaises(ValueError):
-            self.tfidf.search("unseenword", k=0)
-
-    def test_pruning(self):
-        output = self.folder / "pruned"
-        metadata = fit_csv(self.csv, output, min_df=2, max_features=1)
-        self.assertEqual(metadata["features"], 1)
-        # All three terms have equal document frequency; ties use term order.
-        import json
-        self.assertEqual(json.loads((output / "vocabulary.json").read_text()), {"list": 0})
+    def test_invalid_search_settings(self):
+        for query, options in (("", {}), ("python", {"k": 0}),
+                               ("python", {"title_weight": 2}), ("python", {"method": "unknown"})):
+            with self.assertRaises(ValueError):
+                self.mpnet.search(query, **options)
 
     def test_row_alignment(self):
-        engine = SearchEngine("numpy-tfidf", self.questions.iloc[::-1], tfidf_folder=self.folder / "tfidf")
+        engine = SearchEngine(questions=self.questions.iloc[::-1], mpnet_folder=self.folder / "mpnet",
+                              cache_folder=self.folder / "cache")
         with self.assertRaisesRegex(ValueError, "Question rows differ"):
             engine.search("python", k=3)
 
     def test_evaluation_reports(self):
-        reports = evaluate_models([self.tfidf, self.mpnet], ["python list", "sort"], k=3, repetitions=1, include_bertscore=False)
+        reports = evaluate_models([self.mpnet], ["python list", "sort"], k=3, repetitions=1, include_bertscore=False)
         self.assertEqual(len(reports), 5)
-        self.assertEqual(len(reports["quality_and_latency_summary"]), 4)
-        self.assertEqual(len(reports["sorting_benchmark"]), 8)
+        self.assertEqual(len(reports["quality_and_latency_summary"]), 2)
+        self.assertEqual(len(reports["sorting_benchmark"]), 4)
         self.assertIn("mean_token_f1_at_3", reports["quality_and_latency_summary"])
         self.assertTrue(reports["ranked_results_and_quality"]["bertscore_f1"].isna().all())
 
@@ -130,7 +96,7 @@ class SearchTests(unittest.TestCase):
         self.assertEqual(rouge_l_f1("python list", "list python"), 0.5)
 
     def test_posts_preserve_similarity_order(self):
-        hits, _ = self.tfidf.search("python list", k=3)
+        hits, _ = self.mpnet.search("python list", k=3)
         posts = load_posts(hits, self.csv)
         self.assertEqual(posts["question_id"].tolist(), hits["question_id"].tolist())
         self.assertTrue(posts["similarity"].is_monotonic_decreasing)

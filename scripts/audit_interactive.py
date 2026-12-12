@@ -10,7 +10,6 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 from stackoverflow_search.evaluation import token_f1, rouge_l_f1
-from stackoverflow_search.tfidf import vectorize
 
 QUERIES = [
     "How can I keep only the unique items in a Python list?",
@@ -29,59 +28,44 @@ def main():
     setup = "\n".join(line for line in "".join(notebook["cells"][1]["source"]).splitlines()
                       if not line.startswith("%pip"))
     frames, times, checks, html = [], [], [], []
-    for choice in ("1", "2"):
-        scope = {}
-        exec(setup, scope)
-        with patch("builtins.input", return_value=choice):
-            exec("".join(notebook["cells"][2]["source"]), scope)
-        for question in QUERIES:
-            rendered = []
-            scope["display"] = rendered.append
-            with patch("builtins.input", return_value=question):
-                exec("".join(notebook["cells"][3]["source"]), scope)
-            posts = scope["posts"].copy()
-            assert len(posts) == len(rendered) == 10
-            assert posts["similarity"].is_monotonic_decreasing
-            assert posts["body"].notna().all()
-            full, _ = scope["engine"].search(question, method="full")
-            assert full["question_id"].tolist() == posts["question_id"].tolist()
-            engine = scope["engine"]
-            matrix, _ = engine.load_field("title")
-            rows = engine.questions.index[engine.questions["Id"].isin(posts["question_id"])].to_numpy()
-            row_by_id = dict(zip(engine.questions.loc[rows, "Id"], rows))
-            rows = [row_by_id[i] for i in posts["question_id"]]
-            if choice == "1":
-                query = matrix.encode(question).astype(np.float64)
-                query /= np.linalg.norm(query)
-                independent = []
-                for row, title in zip(rows, posts["title"]):
-                    lo, hi = matrix.indptr[row:row + 2]
-                    indices, values = vectorize(title, matrix.vocabulary, matrix.idf)
-                    np.testing.assert_array_equal(indices, matrix.indices[lo:hi])
-                    np.testing.assert_allclose(values, matrix.values[lo:hi], atol=1e-6)
-                    document = np.zeros(matrix.shape[1], dtype=np.float64)
-                    document[indices] = values
-                    independent.append(document.dot(query) / np.linalg.norm(document))
-            else:
-                query = engine.encoder.encode(question, convert_to_numpy=True).astype(np.float64)
-                documents = np.asarray(matrix[rows], dtype=np.float64)
-                independent = (documents @ query) / (np.linalg.norm(documents, axis=1) * np.linalg.norm(query))
-                # Verify the old embedding files against freshly encoded raw titles.
-                fresh = engine.encoder.encode(posts["title"].tolist(), convert_to_numpy=True)
-                agreement = np.sum(fresh * documents, axis=1) / (np.linalg.norm(fresh, axis=1) * np.linalg.norm(documents, axis=1))
-                assert agreement.min() > 0.9999, agreement
-            error = float(np.max(np.abs(np.array(independent) - posts["similarity"].to_numpy())))
-            assert error < 1e-5, error
-            checks.append(dict(model=engine.name, query=question, cosine_max_error=error,
-                               full_partial_identical=True, returned=10))
-            posts["model"], posts["query"] = engine.name, question
-            posts["token_f1"] = [token_f1(question, title) for title in posts["title"]]
-            posts["rouge_l_f1"] = [rouge_l_f1(question, title) for title in posts["title"]]
-            frames.append(posts)
-            times.append(dict(model=engine.name, query=question, search_ms=scope["search_ms"],
-                              including_body_load_ms=scope["elapsed_ms"]))
-            html.extend(item.data for item in rendered)
-            print(engine.name, question, "TOP:", posts.iloc[0]["title"], flush=True)
+    scope = {}
+    exec(setup, scope)
+    exec("".join(notebook["cells"][2]["source"]), scope)
+    for question in QUERIES:
+        rendered = []
+        scope["display"] = rendered.append
+        with patch("builtins.input", return_value=question):
+            exec("".join(notebook["cells"][3]["source"]), scope)
+        posts = scope["posts"].copy()
+        assert len(posts) == len(rendered) == 10
+        assert posts["similarity"].is_monotonic_decreasing
+        assert posts["body"].notna().all()
+        full, _ = scope["engine"].search(question, method="full")
+        assert full["question_id"].tolist() == posts["question_id"].tolist()
+        engine = scope["engine"]
+        matrix, _ = engine.load_field("title")
+        rows = engine.questions.index[engine.questions["Id"].isin(posts["question_id"])].to_numpy()
+        row_by_id = dict(zip(engine.questions.loc[rows, "Id"], rows))
+        rows = [row_by_id[i] for i in posts["question_id"]]
+        query = engine.encoder.encode(question, convert_to_numpy=True).astype(np.float64)
+        documents = np.asarray(matrix[rows], dtype=np.float64)
+        independent = (documents @ query) / (np.linalg.norm(documents, axis=1) * np.linalg.norm(query))
+        # Verify the old embedding files against freshly encoded raw titles.
+        fresh = engine.encoder.encode(posts["title"].tolist(), convert_to_numpy=True)
+        agreement = np.sum(fresh * documents, axis=1) / (np.linalg.norm(fresh, axis=1) * np.linalg.norm(documents, axis=1))
+        assert agreement.min() > 0.9999, agreement
+        error = float(np.max(np.abs(np.array(independent) - posts["similarity"].to_numpy())))
+        assert error < 1e-5, error
+        checks.append(dict(model=engine.name, query=question, cosine_max_error=error,
+                           full_partial_identical=True, returned=10))
+        posts["model"], posts["query"] = engine.name, question
+        posts["token_f1"] = [token_f1(question, title) for title in posts["title"]]
+        posts["rouge_l_f1"] = [rouge_l_f1(question, title) for title in posts["title"]]
+        frames.append(posts)
+        times.append(dict(model=engine.name, query=question, search_ms=scope["search_ms"],
+                          including_body_load_ms=scope["elapsed_ms"]))
+        html.extend(item.data for item in rendered)
+        print(engine.name, question, "TOP:", posts.iloc[0]["title"], flush=True)
     results = pd.concat(frames, ignore_index=True)
     from bert_score import BERTScorer
     scorer = BERTScorer(model_type="roberta-base", num_layers=10, batch_size=16)
@@ -90,7 +74,7 @@ def main():
     # Recompute token matching directly from the scorer's model on selected pairs.
     import torch
     manual_checks = []
-    for position in (0, 1, 60, 61):
+    for position in (0, 1, 30, 31):
         row = results.iloc[position]
         vectors = []
         for text in (row["title"], row["query"]):

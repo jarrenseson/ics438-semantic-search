@@ -1,48 +1,6 @@
 {
   "search": [
     {
-      "model": "numpy-tfidf",
-      "query": "How can I keep only the unique items in a Python list?",
-      "cosine_max_error": 4.12324157039734e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
-      "model": "numpy-tfidf",
-      "query": "How do I remove duplicates from a Python list?",
-      "cosine_max_error": 5.0974911514067855e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
-      "model": "numpy-tfidf",
-      "query": "How do I combine two pandas tables using a column they share?",
-      "cosine_max_error": 2.6292787169701626e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
-      "model": "numpy-tfidf",
-      "query": "How do I merge two pandas DataFrames on a shared column?",
-      "cosine_max_error": 4.095074124244036e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
-      "model": "numpy-tfidf",
-      "query": "How can I undo my last Git commit while keeping my edits?",
-      "cosine_max_error": 3.037060125610225e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
-      "model": "numpy-tfidf",
-      "query": "How can I turn a date string into a Java date object?",
-      "cosine_max_error": 3.3160097556717005e-08,
-      "full_partial_identical": true,
-      "returned": 10
-    },
-    {
       "model": "all-mpnet-base-v2",
       "query": "How can I keep only the unique items in a Python list?",
       "cosine_max_error": 1.6196837893112104e-07,
@@ -87,20 +45,6 @@
   ],
   "bertscore": [
     {
-      "title": "Python's append() only allows unique items in a list?",
-      "query": "How can I keep only the unique items in a Python list?",
-      "independent_f1": 0.9142976403236389,
-      "reported_f1": 0.9142977,
-      "error": 5.967636107495622e-08
-    },
-    {
-      "title": "How can I swap items in a Python list?",
-      "query": "How can I keep only the unique items in a Python list?",
-      "independent_f1": 0.9617688655853271,
-      "reported_f1": 0.96176887,
-      "error": 4.4146728495064735e-09
-    },
-    {
       "title": "Python unique values in a list",
       "query": "How can I keep only the unique items in a Python list?",
       "independent_f1": 0.8946555256843567,
@@ -114,5 +58,6 @@
       "reported_f1": 0.8943103,
       "error": 1.7439575195066226e-07
     }
-  ]
+  ],
+  "notes": "Retained MPNet checks from the original audit. Checks were not rerun during cleanup."
 }

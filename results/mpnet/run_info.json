@@ -3,11 +3,8 @@
   "documents": 1264216,
   "dataset": "stackoverflow/stacksample/versions/2",
   "models": [
-    "numpy-tfidf",
     "all-mpnet-base-v2"
   ],
-  "tfidf_features_per_field": 50000,
-  "tfidf_min_df": 2,
   "k": 10,
   "queries": 10,
   "benchmark_repetitions": 3,
@@ -22,5 +19,5 @@
     "torch": "2.15.0",
     "bert-score": "0.3.13"
   },
-  "notes": "Quality measures compare query wording with retrieved titles. No human relevance labels. Warm-up excludes initial loading; disk cache and host load affect timings. Existing MPNet arrays were reused."
+  "notes": "Quality measures compare query wording with retrieved titles. No human relevance labels. Warm-up excludes initial loading; disk cache and host load affect timings. Existing MPNet arrays were reused. Saved reports retain only MPNet rows from this run; measurements were not repeated during cleanup."
 }

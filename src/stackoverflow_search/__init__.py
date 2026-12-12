@@ -1,1 +1,1 @@
-"""NumPy TF-IDF and MPNet question retrieval."""
+"""MPNet semantic question retrieval."""
