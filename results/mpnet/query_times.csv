@@ -1,21 +1,21 @@
 model,configuration,query,search_ms,returned_count
-all-mpnet-base-v2,Title only,How can I keep only the unique items in a Python list?,169.2366999341175,10
-all-mpnet-base-v2,80% title + 20% body,How can I keep only the unique items in a Python list?,309.40340005327016,10
-all-mpnet-base-v2,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,320.0939000817016,10
-all-mpnet-base-v2,Title only,How can I undo my last Git commit while keeping my edits?,180.80729991197586,10
-all-mpnet-base-v2,Title only,How do I find values that occur more than once in a SQL table?,180.88210001587868,10
-all-mpnet-base-v2,80% title + 20% body,How do I find values that occur more than once in a SQL table?,323.9093000302091,10
-all-mpnet-base-v2,80% title + 20% body,How can I order a Python dictionary by its values?,328.99249996989965,10
-all-mpnet-base-v2,Title only,How can I order a Python dictionary by its values?,172.53370000980794,10
-all-mpnet-base-v2,Title only,How do I check whether a JavaScript array contains a value?,168.56959997676313,10
-all-mpnet-base-v2,80% title + 20% body,How do I check whether a JavaScript array contains a value?,316.1281000357121,10
-all-mpnet-base-v2,80% title + 20% body,How can I place a div in the horizontal center of a page?,314.90749993827194,10
-all-mpnet-base-v2,Title only,How can I place a div in the horizontal center of a page?,173.4504000050947,10
-all-mpnet-base-v2,Title only,How do I read a large text file one line at a time in Python?,174.80930010788143,10
-all-mpnet-base-v2,80% title + 20% body,How do I read a large text file one line at a time in Python?,312.81170004513115,10
-all-mpnet-base-v2,80% title + 20% body,How can I turn a date string into a Java date object?,318.24389996472746,10
-all-mpnet-base-v2,Title only,How can I turn a date string into a Java date object?,170.716300024651,10
-all-mpnet-base-v2,Title only,How do I combine two pandas tables using a column they share?,177.48169996775687,10
-all-mpnet-base-v2,80% title + 20% body,How do I combine two pandas tables using a column they share?,310.9973000828177,10
-all-mpnet-base-v2,80% title + 20% body,How can I change the name of my current local Git branch?,329.28069995250553,10
-all-mpnet-base-v2,Title only,How can I change the name of my current local Git branch?,174.15890004485846,10
+all-mpnet-base-v2,Title only,How can I keep only the unique items in a Python list?,182.6361999846995,10
+all-mpnet-base-v2,80% title + 20% body,How can I keep only the unique items in a Python list?,311.2213999265805,10
+all-mpnet-base-v2,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,316.81580003350973,10
+all-mpnet-base-v2,Title only,How can I undo my last Git commit while keeping my edits?,184.5537000335753,10
+all-mpnet-base-v2,Title only,How do I find values that occur more than once in a SQL table?,177.19850002322346,10
+all-mpnet-base-v2,80% title + 20% body,How do I find values that occur more than once in a SQL table?,320.9806999657303,10
+all-mpnet-base-v2,80% title + 20% body,How can I order a Python dictionary by its values?,318.45200003590435,10
+all-mpnet-base-v2,Title only,How can I order a Python dictionary by its values?,175.2390000037849,10
+all-mpnet-base-v2,Title only,How do I check whether a JavaScript array contains a value?,176.41319998074323,10
+all-mpnet-base-v2,80% title + 20% body,How do I check whether a JavaScript array contains a value?,333.17830006126314,10
+all-mpnet-base-v2,80% title + 20% body,How can I place a div in the horizontal center of a page?,322.4906000541523,10
+all-mpnet-base-v2,Title only,How can I place a div in the horizontal center of a page?,179.79730002116412,10
+all-mpnet-base-v2,Title only,How do I read a large text file one line at a time in Python?,186.92260002717376,10
+all-mpnet-base-v2,80% title + 20% body,How do I read a large text file one line at a time in Python?,319.41779993940145,10
+all-mpnet-base-v2,80% title + 20% body,How can I turn a date string into a Java date object?,315.6924999784678,10
+all-mpnet-base-v2,Title only,How can I turn a date string into a Java date object?,180.89020007755607,10
+all-mpnet-base-v2,Title only,How do I combine two pandas tables using a column they share?,177.07800003699958,10
+all-mpnet-base-v2,80% title + 20% body,How do I combine two pandas tables using a column they share?,326.9888999639079,10
+all-mpnet-base-v2,80% title + 20% body,How can I change the name of my current local Git branch?,326.0782000143081,10
+all-mpnet-base-v2,Title only,How can I change the name of my current local Git branch?,201.3648001011461,10

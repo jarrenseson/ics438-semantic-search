@@ -1,61 +1,61 @@
 model,repetition,query,method,end_to_end_ms
-all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,full,308.34820005111396
-all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,partial,172.80140006914735
-all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,partial,168.12829999253154
-all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,full,308.58359998092055
-all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,full,298.80519991274923
-all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,partial,178.8121999707073
-all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,partial,173.85889997240156
-all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,full,304.6535999746993
-all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,full,309.54040004871786
-all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,partial,173.43490000348538
-all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,partial,177.07570001948625
-all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,full,303.59660007525235
-all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,full,303.17560001276433
-all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,partial,184.09440002869815
-all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,partial,177.72099992725998
-all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,full,312.9542999668047
-all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,full,314.4953000592068
-all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,partial,187.0593000203371
-all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,partial,176.5091000124812
-all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,full,310.962799936533
-all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,partial,169.59549998864532
-all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,full,305.7383999694139
-all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,full,302.8082000091672
-all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,partial,178.4009999828413
-all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,partial,178.58160007745028
-all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,full,310.6442999560386
-all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,full,306.32520001381636
-all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,partial,175.63900002278388
-all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,partial,171.06399999465793
-all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,full,315.11159997899085
-all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,full,311.4551999606192
-all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,partial,174.7423999477178
-all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,partial,176.3300000457093
-all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,full,317.58160004392266
-all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,full,310.83830003626645
-all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,partial,172.47600003611296
-all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,partial,176.55660002492368
-all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,full,327.115899999626
-all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,full,308.41080006211996
-all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,partial,168.51210000459105
-all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,full,313.9273999258876
-all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,partial,171.99360008817166
-all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,partial,174.86330005340278
-all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,full,317.6324999658391
-all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,full,303.6708999425173
-all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,partial,173.3764000236988
-all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,partial,169.4966999348253
-all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,full,315.2212999993935
-all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,full,303.5995000973344
-all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,partial,167.69230004865676
-all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,partial,173.892299993895
-all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,full,310.6118000578135
-all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,full,306.5645999740809
-all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,partial,174.7899999609217
-all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,partial,176.05899996124208
-all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,full,314.48079994879663
-all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,full,315.3305999003351
-all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,partial,174.74529996979982
-all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,partial,173.05680003482848
-all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,full,310.9188999515027
+all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,full,327.2586000384763
+all-mpnet-base-v2,1,How can I keep only the unique items in a Python list?,partial,174.21359999570996
+all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,partial,187.6349999802187
+all-mpnet-base-v2,1,How can I undo my last Git commit while keeping my edits?,full,323.4614999964833
+all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,full,317.7733999909833
+all-mpnet-base-v2,1,How do I find values that occur more than once in a SQL table?,partial,191.0873999586329
+all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,partial,193.5307999374345
+all-mpnet-base-v2,1,How can I order a Python dictionary by its values?,full,314.04500000644475
+all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,full,318.1368999648839
+all-mpnet-base-v2,1,How do I check whether a JavaScript array contains a value?,partial,171.59799998626113
+all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,partial,185.03759999293834
+all-mpnet-base-v2,1,How can I place a div in the horizontal center of a page?,full,326.61290001124144
+all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,full,317.4321000697091
+all-mpnet-base-v2,1,How do I read a large text file one line at a time in Python?,partial,177.4169000564143
+all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,partial,184.36030007433146
+all-mpnet-base-v2,1,How can I turn a date string into a Java date object?,full,318.5149999335408
+all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,full,339.49409995693713
+all-mpnet-base-v2,1,How do I combine two pandas tables using a column they share?,partial,185.10140001308173
+all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,partial,179.95569994673133
+all-mpnet-base-v2,1,How can I change the name of my current local Git branch?,full,320.43929991777986
+all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,partial,185.76329993084073
+all-mpnet-base-v2,2,How can I keep only the unique items in a Python list?,full,322.6438999408856
+all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,full,318.69550002738833
+all-mpnet-base-v2,2,How can I undo my last Git commit while keeping my edits?,partial,179.97870000544935
+all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,partial,189.27790003363043
+all-mpnet-base-v2,2,How do I find values that occur more than once in a SQL table?,full,330.27659996878356
+all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,full,335.8293999917805
+all-mpnet-base-v2,2,How can I order a Python dictionary by its values?,partial,192.07129999995232
+all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,partial,207.9009999288246
+all-mpnet-base-v2,2,How do I check whether a JavaScript array contains a value?,full,343.275299994275
+all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,full,325.765100074932
+all-mpnet-base-v2,2,How can I place a div in the horizontal center of a page?,partial,189.03400003910065
+all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,partial,188.16599994897842
+all-mpnet-base-v2,2,How do I read a large text file one line at a time in Python?,full,327.63640000484884
+all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,full,335.48250002786517
+all-mpnet-base-v2,2,How can I turn a date string into a Java date object?,partial,183.03149996791035
+all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,partial,177.55460005719215
+all-mpnet-base-v2,2,How do I combine two pandas tables using a column they share?,full,320.87409996893257
+all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,full,315.3847000794485
+all-mpnet-base-v2,2,How can I change the name of my current local Git branch?,partial,177.02189995907247
+all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,full,318.96810000762343
+all-mpnet-base-v2,3,How can I keep only the unique items in a Python list?,partial,183.16389992833138
+all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,partial,184.09830005839467
+all-mpnet-base-v2,3,How can I undo my last Git commit while keeping my edits?,full,331.5902999602258
+all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,full,347.9536999948323
+all-mpnet-base-v2,3,How do I find values that occur more than once in a SQL table?,partial,183.1135000102222
+all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,partial,184.47999993804842
+all-mpnet-base-v2,3,How can I order a Python dictionary by its values?,full,313.80209990311414
+all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,full,317.2529999865219
+all-mpnet-base-v2,3,How do I check whether a JavaScript array contains a value?,partial,181.57539993990213
+all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,partial,178.57889994047582
+all-mpnet-base-v2,3,How can I place a div in the horizontal center of a page?,full,351.0380999650806
+all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,full,394.4933000020683
+all-mpnet-base-v2,3,How do I read a large text file one line at a time in Python?,partial,224.4078000076115
+all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,partial,197.54209998063743
+all-mpnet-base-v2,3,How can I turn a date string into a Java date object?,full,337.29609998408705
+all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,full,307.7248999616131
+all-mpnet-base-v2,3,How do I combine two pandas tables using a column they share?,partial,175.85690005216748
+all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,partial,185.85410004016012
+all-mpnet-base-v2,3,How can I change the name of my current local Git branch?,full,318.21970001328737
