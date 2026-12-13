@@ -31,6 +31,10 @@ In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to sea
 
 ## Update the project
 
+The vectorizer uses all CPUs available to the process, within any Slurm allocation. It selects all visible CUDA/ROCm GPUs or Intel XPU devices and adds CPU encoding workers. On Apple Metal, it uses one MPS process with CPU input preparation. With no supported GPU, it uses CPU workers. PyTorch must support the installed GPU for detection to work. Restart the kernel before running the resource setup so worker thread limits take effect.
+
+The resource summary cell shows the selected devices and thread limits. Set `USE_CPU_WITH_GPU = False` to use GPU encoding only if mixed CPU/GPU workers are slower. Adjust `batch_size` in the encoding cell for the available device memory. Each worker needs model memory; a high CPU count can require substantial RAM. The output remains float32 `.npy` with the existing filenames.
+
 - Change text preparation and embedding generation in `notebooks/vectorizer.ipynb`.
 - Change interactive search and ranking in `notebooks/liveQuery.ipynb`. The evaluation section in `notebooks/vectorizer.ipynb` includes the same search setup; keep those support cells in sync when changing search behavior.
 - Change evaluation queries, quality metrics, and benchmarks at the end of `notebooks/vectorizer.ipynb`.
