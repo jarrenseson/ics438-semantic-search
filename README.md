@@ -7,8 +7,8 @@ This project creates question embeddings, searches for related questions, and me
 ```text
 finalfinal/
 |-- notebooks/
-|   |-- vectorizer.ipynb      # Create and check the embedding files
-|   `-- liveQuery.ipynb       # Search questions and run evaluations
+|   |-- vectorizer.ipynb      # Create embeddings and run evaluations
+|   `-- liveQuery.ipynb       # Search questions interactively
 |-- data/
 |   |-- raw/                 # Optional local Questions.csv
 |   |-- embeddings/          # Title and question-body .npy files
@@ -22,19 +22,26 @@ finalfinal/
 
 1. Open a notebook in Jupyter or VS Code. Start its kernel in this project folder or a folder below it.
 2. Select your Python environment. The first cell installs the packages from `requirements.txt` in the active kernel and sets the project paths.
-3. Run `notebooks/vectorizer.ipynb` from top to bottom to create embeddings. Skip this step if the files in `data/embeddings/` are already available.
+3. Run `notebooks/vectorizer.ipynb` from top to bottom to create embeddings and run evaluations. If the files in `data/embeddings/` are already available, run the first setup cell, then start at **Evaluation and search benchmark**.
 4. Run `notebooks/liveQuery.ipynb` from top to bottom. Enter a programming question when prompted.
 
-The vectorizer downloads the Stack Overflow sample dataset through KaggleHub. The search notebook uses `data/raw/Questions.csv` if present. Otherwise, it uses the KaggleHub download. Keep question rows in the same order as the rows used to create the embeddings.
+The vectorizer downloads version 2 of the Stack Overflow sample dataset through KaggleHub. The search notebook uses `data/raw/Questions.csv` if present. Otherwise, it downloads the same version. Keep question rows in the same order as the rows used to create the embeddings.
 
-In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to search scores. Set `RUN_EVALUATION` to `False` to skip the evaluation. Evaluation writes CSV files to `results/`.
+In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to search scores. Evaluation and benchmarking are at the end of `vectorizer.ipynb`. Set `RUN_EVALUATION` to `False` there to skip the evaluation. Evaluation writes CSV files to `results/`.
 
 ## Update the project
 
 - Change text preparation and embedding generation in `notebooks/vectorizer.ipynb`.
-- Change search, ranking, and evaluation in `notebooks/liveQuery.ipynb`.
+- Change interactive search and ranking in `notebooks/liveQuery.ipynb`. The evaluation section in `notebooks/vectorizer.ipynb` includes the same search setup; keep those support cells in sync when changing search behavior.
+- Change evaluation queries, quality metrics, and benchmarks at the end of `notebooks/vectorizer.ipynb`.
 - Change required Python packages in `requirements.txt`.
 - Keep large generated files in `data/embeddings/`. Incomplete runs use `.partial.npy` files in that folder.
 - Keep inverse-magnitude caches in `data/cache/`. Cache names include the embedding file's modification time and size. The search notebook creates a new cache when these values change.
 
 The notebooks retain their saved outputs. These outputs describe earlier runs. Run the cells again to obtain current results.
+
+## Assignment checks
+
+See [the requirements review](docs/requirements-review.md) for the assignment checklist, validation results, and limits of the review.
+
+Run `python scripts/verify_requirements.py` from the project root to repeat the checks. Install `requirements.txt` first. The check needs the embedding files, cached StackSample version 2, and cached MPNet and RoBERTa models. It runs without network access and leaves the result CSV files in place.

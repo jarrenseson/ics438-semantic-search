@@ -24,7 +24,7 @@ rank,question_id,title,similarity,configuration,query,token_f1,bertscore_f1,roug
 3,18027410,Remove previous commit from git while keeping latest changes?,0.7379347,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.38095238095238093,0.9043998,0.2857142857142857
 4,22254300,How can I edit a previous commit and without erasing the commits ahead of it in git?,0.7324647,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.3448275862068966,0.91632605,0.27586206896551724
 5,35734830,I made mistakes and want to simply go back a few commits on Git,0.7123298,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.15384615384615385,0.86530364,0.15384615384615385
-6,18008460,Git revert lastet commit,0.6970692,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.25,0.83493364,0.25
+6,18008460,Git revert lastet commit,0.6970692,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.25,0.8349335,0.25
 7,14078820,how to undo git add before commit,0.6939846,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.42105263157894735,0.8931206,0.42105263157894735
 8,6794110,git revert back to certain commit,0.6917757,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.2222222222222222,0.85324806,0.2222222222222222
 9,22682870,Git - Undo pushed commits,0.6883249,80% title + 20% body,How can I undo my last Git commit while keeping my edits?,0.25,0.8521849,0.125
@@ -36,7 +36,7 @@ rank,question_id,title,similarity,configuration,query,token_f1,bertscore_f1,roug
 5,1459150,"How to undo ""git commit --amend"" done instead of ""git commit""",0.7517361,Title only,How can I undo my last Git commit while keeping my edits?,0.34782608695652173,0.8709424,0.34782608695652173
 6,29862310,Git: how to go back to a previous commit,0.7486216,Title only,How can I undo my last Git commit while keeping my edits?,0.2857142857142857,0.88204575,0.19047619047619047
 7,4795600,Reverting part of a commit with git,0.7303931,Title only,How can I undo my last Git commit while keeping my edits?,0.21052631578947367,0.86168796,0.10526315789473684
-8,18008460,Git revert lastet commit,0.72753376,Title only,How can I undo my last Git commit while keeping my edits?,0.25,0.83493364,0.25
+8,18008460,Git revert lastet commit,0.72753376,Title only,How can I undo my last Git commit while keeping my edits?,0.25,0.8349335,0.25
 9,6794110,git revert back to certain commit,0.7239133,Title only,How can I undo my last Git commit while keeping my edits?,0.2222222222222222,0.85324806,0.2222222222222222
 10,1969740,"GIT undo a commit that isn't the most recent, rebase all commits since",0.7236374,Title only,How can I undo my last Git commit while keeping my edits?,0.23076923076923078,0.8495859,0.15384615384615385
 1,29669370,How can I find the values in a table that occur more than once?,0.92050475,Title only,How do I find values that occur more than once in a SQL table?,0.8571428571428571,0.971443,0.6428571428571429
@@ -104,7 +104,7 @@ rank,question_id,title,similarity,configuration,query,token_f1,bertscore_f1,roug
 3,4982280,How do i float a div to the center?,0.7853271,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5454545454545454,0.9287234,0.5454545454545454
 4,24038790,Positioning a Div at the center of the web page bneath a div,0.7850991,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5384615384615384,0.9071539,0.46153846153846156
 5,4666330,Center div horizontally,0.7758894,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.25,0.8157201,0.125
-6,15886740,centering div horizontally,0.7707038,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.125,0.8270247,0.125
+6,15886740,centering div horizontally,0.7707038,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.125,0.82702476,0.125
 7,12309900,How do I float a div in the center of the screen,0.75317085,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.64,0.9518915,0.64
 8,19903130,Align contents of a div in the center,0.75251126,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.5714285714285714,0.8839739,0.47619047619047616
 9,12698750,Create a fixed div in the centre of a page,0.751097,80% title + 20% body,How can I place a div in the horizontal center of a page?,0.6086956521739131,0.930714,0.6086956521739131
@@ -115,7 +115,7 @@ rank,question_id,title,similarity,configuration,query,token_f1,bertscore_f1,roug
 4,16975370,call div and put it in center of page?,0.8298876,Title only,How can I place a div in the horizontal center of a page?,0.45454545454545453,0.90931875,0.45454545454545453
 5,12309900,How do I float a div in the center of the screen,0.82288635,Title only,How can I place a div in the horizontal center of a page?,0.64,0.9518915,0.64
 6,23824950,Div in the center?,0.8137841,Title only,How can I place a div in the horizontal center of a page?,0.47058823529411764,0.88244784,0.47058823529411764
-7,15886740,centering div horizontally,0.8087764,Title only,How can I place a div in the horizontal center of a page?,0.125,0.8270247,0.125
+7,15886740,centering div horizontally,0.8087764,Title only,How can I place a div in the horizontal center of a page?,0.125,0.82702476,0.125
 8,24314380,"Centering div in the middle of the page, special case",0.80576223,Title only,How can I place a div in the horizontal center of a page?,0.43478260869565216,0.8878972,0.43478260869565216
 9,12698750,Create a fixed div in the centre of a page,0.8053373,Title only,How can I place a div in the horizontal center of a page?,0.6086956521739131,0.930714,0.6086956521739131
 10,4666330,Center div horizontally,0.80212986,Title only,How can I place a div in the horizontal center of a page?,0.25,0.8157201,0.125
