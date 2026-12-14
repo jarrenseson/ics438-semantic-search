@@ -1,21 +1,21 @@
 configuration,query,search_ms
-Title only,How can I keep only the unique items in a Python list?,282.0155000081286
-80% title + 20% body,How can I keep only the unique items in a Python list?,519.3806999595836
-80% title + 20% body,How can I undo my last Git commit while keeping my edits?,548.5927000408992
-Title only,How can I undo my last Git commit while keeping my edits?,302.9979000566527
-Title only,How do I find values that occur more than once in a SQL table?,293.14709990285337
-80% title + 20% body,How do I find values that occur more than once in a SQL table?,545.618399977684
-80% title + 20% body,How can I order a Python dictionary by its values?,533.9355999603868
-Title only,How can I order a Python dictionary by its values?,285.51479999441653
-Title only,How do I check whether a JavaScript array contains a value?,284.17990007437766
-80% title + 20% body,How do I check whether a JavaScript array contains a value?,510.2233000798151
-80% title + 20% body,How can I place a div in the horizontal center of a page?,517.8203999530524
-Title only,How can I place a div in the horizontal center of a page?,292.6059999736026
-Title only,How do I read a large text file one line at a time in Python?,259.71120002213866
-80% title + 20% body,How do I read a large text file one line at a time in Python?,546.2095000548288
-80% title + 20% body,How can I turn a date string into a Java date object?,591.0364999435842
-Title only,How can I turn a date string into a Java date object?,356.8080998957157
-Title only,How do I combine two pandas tables using a column they share?,418.06309996172786
-80% title + 20% body,How do I combine two pandas tables using a column they share?,943.9759999513626
-80% title + 20% body,How can I change the name of my current local Git branch?,637.9311000928283
-Title only,How can I change the name of my current local Git branch?,364.19130000285804
+Title only,How can I keep only the unique items in a Python list?,224.15220004040748
+80% title + 20% body,How can I keep only the unique items in a Python list?,441.1754999309778
+80% title + 20% body,How can I undo my last Git commit while keeping my edits?,487.7258000196889
+Title only,How can I undo my last Git commit while keeping my edits?,276.5631000511348
+Title only,How do I find values that occur more than once in a SQL table?,252.26580002345145
+80% title + 20% body,How do I find values that occur more than once in a SQL table?,510.4167000390589
+80% title + 20% body,How can I order a Python dictionary by its values?,504.2762999655679
+Title only,How can I order a Python dictionary by its values?,288.9494999544695
+Title only,How do I check whether a JavaScript array contains a value?,275.9883999824524
+80% title + 20% body,How do I check whether a JavaScript array contains a value?,412.67770004924387
+80% title + 20% body,How can I place a div in the horizontal center of a page?,421.9392000231892
+Title only,How can I place a div in the horizontal center of a page?,216.57340007368475
+Title only,How do I read a large text file one line at a time in Python?,209.76230001542717
+80% title + 20% body,How do I read a large text file one line at a time in Python?,486.75059992820024
+80% title + 20% body,How can I turn a date string into a Java date object?,492.2454000916332
+Title only,How can I turn a date string into a Java date object?,254.61309996899217
+Title only,How do I combine two pandas tables using a column they share?,249.47669997345656
+80% title + 20% body,How do I combine two pandas tables using a column they share?,482.76599997188896
+80% title + 20% body,How can I change the name of my current local Git branch?,428.4989000298083
+Title only,How can I change the name of my current local Git branch?,220.501400064677

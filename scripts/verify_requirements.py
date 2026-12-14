@@ -34,10 +34,10 @@ def run_cell(index, definitions_only=False, notebook=nb):
     exec(compile(tree, f'notebook:cell{index}', 'exec'), ns)
 
 # Load the actual model, question rows and both complete embedding files.
-for live_index, vector_index in ((1, 8), (2, 9)):
-    assert nb['cells'][live_index]['source'] == vectorizer['cells'][vector_index]['source']
 run_cell(1)
 run_cell(2)
+# Full evaluation includes body scoring and needs both converted files.
+ns['body_embeddings'], ns['body_inverse'] = ns['open_embeddings']('post_embeddings.float16.npy')
 run_cell(10, notebook=vectorizer)
 run_cell(11, notebook=vectorizer)
 run_cell(12, True, notebook=vectorizer)

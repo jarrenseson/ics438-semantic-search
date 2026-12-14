@@ -29,6 +29,8 @@ The vectorizer downloads version 2 of the Stack Overflow sample dataset through 
 
 In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to search scores. Evaluation and benchmarking are at the end of `vectorizer.ipynb`. Set `RUN_EVALUATION` to `False` there to skip the evaluation. Evaluation writes CSV files to `results/`.
 
+Interactive search reads `data/embeddings/title_embeddings.float16.npy`. Body-only and combined searches also need `post_embeddings.float16.npy`; that file is loaded when needed. Create these float16 copies with the conversion cell after generation. Search uses float32 calculations in small blocks while keeping the stored arrays in float16. Integer int16 arrays are not supported by this loader.
+
 ## Update the project
 
 The vectorizer uses all CPUs available to the process, within any Slurm allocation. It selects all visible CUDA/ROCm GPUs or Intel XPU devices and adds CPU encoding workers. On Apple Metal, it uses one MPS process with CPU input preparation. With no supported GPU, it uses CPU workers. PyTorch must support the installed GPU for detection to work. Restart the kernel before running the resource setup so worker thread limits take effect.
@@ -36,7 +38,7 @@ The vectorizer uses all CPUs available to the process, within any Slurm allocati
 The resource summary cell shows the selected devices and thread limits. Set `USE_CPU_WITH_GPU = False` to use GPU encoding only if mixed CPU/GPU workers are slower. Adjust `batch_size` in the encoding cell for the available device memory. Each worker needs model memory; a high CPU count can require substantial RAM. The output remains float32 `.npy` with the existing filenames.
 
 - Change text preparation and embedding generation in `notebooks/vectorizer.ipynb`.
-- Change interactive search and ranking in `notebooks/liveQuery.ipynb`. The evaluation section in `notebooks/vectorizer.ipynb` includes the same search setup; keep those support cells in sync when changing search behavior.
+- Change interactive search and ranking in `notebooks/liveQuery.ipynb`. Its loader uses float16 copies. The evaluation section in `notebooks/vectorizer.ipynb` retains its float32 loader; account for that storage difference when changing shared search behavior.
 - Change evaluation queries, quality metrics, and benchmarks at the end of `notebooks/vectorizer.ipynb`.
 - Change required Python packages in `requirements.txt`.
 - Keep large generated files in `data/embeddings/`. Incomplete runs use `.partial.npy` files in that folder.
