@@ -1,53 +1,61 @@
 # Stack Overflow semantic search
 
-This project creates question embeddings, searches for related questions, and measures search quality and speed.
+This project retrieves ten semantically similar StackSample questions for a programming question. It uses MPNet representations, explicit cosine scoring, deterministic top-k selection, and token and semantic quality metrics.
 
-## Folder structure
+## Project structure
 
 ```text
-finalfinal/
-|-- notebooks/
-|   |-- vectorizer.ipynb      # Create embeddings and run evaluations
-|   `-- liveQuery.ipynb       # Search questions interactively
-|-- data/
-|   |-- raw/                 # Optional local Questions.csv
-|   |-- embeddings/          # Title and question-body .npy files
-|   `-- cache/               # Cached inverse vector magnitudes
-|-- results/                 # Saved evaluation and benchmark CSV files
-|-- requirements.txt
-`-- README.md
+notebooks/vectorizer.ipynb    Preserved generation, original evaluation, conversion
+notebooks/liveQuery.ipynb     Interactive entry point
+src/stackoverflow_search/
+  paths.py                   Project paths, pinned dataset, model identity
+  embeddings.py              Float16 mappings, norm caches, block scoring
+  ranking.py                 Cosine utility and deterministic top-k selection
+  search.py                  SearchEngine orchestration and result construction
+  evaluation.py              Metrics, timing, benchmarks, explicit CSV export
+scripts/verify_requirements.py  Full-corpus integration check
+tests/                       Component and vectorizer resource checks
+docs/                        Architecture, execution flow, historical review
+data/                        Local source, arrays, and disposable caches
+results/                     Evaluation and benchmark CSV artifacts
 ```
 
-## Run the notebooks
+## Run interactive search
 
-1. Open a notebook in Jupyter or VS Code. Start its kernel in this project folder or a folder below it.
-2. Select your Python environment. The first cell installs the packages from `requirements.txt` in the active kernel and sets the project paths.
-3. Run `notebooks/vectorizer.ipynb` from top to bottom to create embeddings and run evaluations. If the files in `data/embeddings/` are already available, run the first setup cell, then start at **Evaluation and search benchmark**.
-4. Run `notebooks/liveQuery.ipynb` from top to bottom. Enter a programming question when prompted.
+1. Install dependencies: `python -m pip install -r requirements.txt`.
+2. Provide `data/embeddings/title_embeddings.float16.npy` and `post_embeddings.float16.npy`. Each must contain one 768-dimensional float16 row per source question, in source row order.
+3. Open `notebooks/liveQuery.ipynb`. Start its kernel in the project folder or below it.
+4. Run setup and initialization, then enter a question. Set `TITLE_WEIGHT` to 1 for titles, 0 for bodies, or a value between them for weighted scoring.
 
-The vectorizer downloads version 2 of the Stack Overflow sample dataset through KaggleHub. The search notebook uses `data/raw/Questions.csv` if present. Otherwise, it downloads the same version. Keep question rows in the same order as the rows used to create the embeddings.
+The application uses `data/raw/Questions.csv` when present; otherwise it downloads StackSample version 2 through KaggleHub. Local IDs, row order, and text must match the embedding source. Shape validation alone cannot establish that correspondence.
 
-In `liveQuery.ipynb`, change `TITLE_WEIGHT` to set the title contribution to search scores. Evaluation and benchmarking are at the end of `vectorizer.ipynb`. Set `RUN_EVALUATION` to `False` there to skip the evaluation. Evaluation writes CSV files to `results/`.
+Title-only search does not require the post file. Body scoring loads it on first use. MPNet encodes queries on the selected device; corpus scoring uses NumPy on CPU with float32 blocks read from float16 storage. Integer int16 arrays are not supported.
 
-Interactive search reads `data/embeddings/title_embeddings.float16.npy`. Body-only and combined searches also need `post_embeddings.float16.npy`; that file is loaded when needed. Create these float16 copies with the conversion cell after generation. Search uses float32 calculations in small blocks while keeping the stored arrays in float16. Integer int16 arrays are not supported by this loader.
+## Generate embeddings
 
-## Update the project
+`notebooks/vectorizer.ipynb` remains self-contained and unchanged by the application refactor. It prepares data, selects resources, writes float32 arrays, runs its original evaluation, and provides a final float16 conversion cell. Use those float16 outputs for application search.
 
-The vectorizer uses all CPUs available to the process, within any Slurm allocation. It selects all visible CUDA/ROCm GPUs or Intel XPU devices and adds CPU encoding workers. On Apple Metal, it uses one MPS process with CPU input preparation. With no supported GPU, it uses CPU workers. PyTorch must support the installed GPU for detection to work. Restart the kernel before running the resource setup so worker thread limits take effect.
+If finished float32 arrays already exist, run the first setup cell and start at **Evaluation and search benchmark** to repeat its original evaluation. That evaluation still requires the float32 arrays.
 
-The resource summary cell shows the selected devices and thread limits. Set `USE_CPU_WITH_GPU = False` to use GPU encoding only if mixed CPU/GPU workers are slower. Adjust `batch_size` in the encoding cell for the available device memory. Each worker needs model memory; a high CPU count can require substantial RAM. The output remains float32 `.npy` with the existing filenames.
+## Evaluate the application
 
-- Change text preparation and embedding generation in `notebooks/vectorizer.ipynb`.
-- Change interactive search and ranking in `notebooks/liveQuery.ipynb`. Its loader uses float16 copies. The evaluation section in `notebooks/vectorizer.ipynb` retains its float32 loader; account for that storage difference when changing shared search behavior.
-- Change evaluation queries, quality metrics, and benchmarks at the end of `notebooks/vectorizer.ipynb`.
-- Change required Python packages in `requirements.txt`.
-- Keep large generated files in `data/embeddings/`. Incomplete runs use `.partial.npy` files in that folder.
-- Keep inverse-magnitude caches in `data/cache/`. Cache names include the embedding file's modification time and size. The search notebook creates a new cache when these values change.
+From a notebook with `engine` initialized:
 
-The notebooks retain their saved outputs. These outputs describe earlier runs. Run the cells again to obtain current results.
+```python
+from stackoverflow_search.evaluation import run_evaluation
 
-## Assignment checks
+evaluation = run_evaluation(engine)
+display(evaluation.summary)
+# Optional: save to a separate folder to preserve earlier measurements.
+evaluation.save(paths.results / "float16")
+```
 
-See [the requirements review](docs/requirements-review.md) for the assignment checklist, validation results, and limits of the review.
+Saving is explicit. The save call writes the five established CSV artifacts and replaces same-named files in the selected directory. The original vectorizer evaluation and application evaluation use different storage precision and scoring paths. Identify the path when reporting measurements.
 
-Run `python scripts/verify_requirements.py` from the project root to repeat the checks. Install `requirements.txt` first. The check needs the embedding files, cached StackSample version 2, and cached MPNet and RoBERTa models. It runs without network access and leaves the result CSV files in place.
+## Verification and design
+
+Run `python -m unittest discover -s tests` for component tests and a small real-model CPU-worker test. The latter needs cached MPNet weights. Run `python scripts/verify_requirements.py` for full-corpus search and evaluation checks. The script uses cached StackSample version 2, MPNet, and RoBERTa, runs offline, and leaves the saved CSVs in place.
+
+- [Technical architecture](docs/technical-architecture.md): components, interfaces, storage, and design decisions.
+- [Code flow](docs/code-flow.md): generation, initialization, query, and evaluation sequences.
+- [Historical assignment review](docs/requirements-review.md): the earlier assessment and recorded measurements.

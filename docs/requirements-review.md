@@ -1,5 +1,7 @@
 # Assignment codebase review
 
+This is a historical review of the earlier notebook implementation. The current application design is documented in [Technical architecture](technical-architecture.md) and [Code flow](code-flow.md). Interactive search now lives in `src/stackoverflow_search/`; the vectorizer notebook remains self-contained.
+
 Reviewed on December 13, 2026, on `main`, against pages 1-2 of `Final assignment.pdf`. Topic 3 is the StackOverflow Duplicate Question Detector. The technical code requirements pass the checks below. This review does not establish individual authorship or grade the separate video and report.
 
 | Requirement | Implementation and evidence | Status |
