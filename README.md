@@ -23,7 +23,7 @@ results/                     Evaluation and benchmark CSV artifacts
 ## Run interactive search
 
 1. Install dependencies: `python -m pip install -r requirements.txt`.
-2. Provide `data/embeddings/title_embeddings.float16.npy` and `post_embeddings.float16.npy`. Each must contain one 768-dimensional float16 row per source question, in source row order.
+2. Download `post_embeddings.float16` and `title_embeddings.float16.npy` from the [embedding release](https://github.com/jarrenseson/ics438-semantic-search/releases/tag/embedding). Put both files in `data/embeddings/`. Rename `post_embeddings.float16` to `post_embeddings.float16.npy` so the application can load it. Each file must contain one 768-dimensional float16 row per source question, in source row order.
 3. Open `notebooks/liveQuery.ipynb`. Start its kernel in the project folder or below it.
 4. Run setup and initialization, then enter a question. Set `TITLE_WEIGHT` to 1 for titles, 0 for bodies, or a value between them for weighted scoring.
 
