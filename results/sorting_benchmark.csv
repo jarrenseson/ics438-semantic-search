@@ -1,61 +1,61 @@
 repetition,query,method,end_to_end_ms
-1,How can I keep only the unique items in a Python list?,full,393.0338000645861
-1,How can I keep only the unique items in a Python list?,partial,256.4509999938309
-1,How can I undo my last Git commit while keeping my edits?,partial,268.41849996708333
-1,How can I undo my last Git commit while keeping my edits?,full,382.5230000074953
-1,How do I find values that occur more than once in a SQL table?,full,401.07140003237873
-1,How do I find values that occur more than once in a SQL table?,partial,259.299400029704
-1,How can I order a Python dictionary by its values?,partial,263.3443999802694
-1,How can I order a Python dictionary by its values?,full,389.2756999703124
-1,How do I check whether a JavaScript array contains a value?,full,388.311899965629
-1,How do I check whether a JavaScript array contains a value?,partial,290.2223999844864
-1,How can I place a div in the horizontal center of a page?,partial,276.933400076814
-1,How can I place a div in the horizontal center of a page?,full,394.47719999589026
-1,How do I read a large text file one line at a time in Python?,full,400.2743000164628
-1,How do I read a large text file one line at a time in Python?,partial,270.9679000545293
-1,How can I turn a date string into a Java date object?,partial,272.9075000388548
-1,How can I turn a date string into a Java date object?,full,402.74849999696016
-1,How do I combine two pandas tables using a column they share?,full,418.9200000837445
-1,How do I combine two pandas tables using a column they share?,partial,279.75499990861863
-1,How can I change the name of my current local Git branch?,partial,259.8529999377206
-1,How can I change the name of my current local Git branch?,full,390.7207000302151
-2,How can I keep only the unique items in a Python list?,partial,270.3007999807596
-2,How can I keep only the unique items in a Python list?,full,418.3443000074476
-2,How can I undo my last Git commit while keeping my edits?,full,415.502900024876
-2,How can I undo my last Git commit while keeping my edits?,partial,266.98179997038096
-2,How do I find values that occur more than once in a SQL table?,partial,284.1382999904454
-2,How do I find values that occur more than once in a SQL table?,full,385.90440002735704
-2,How can I order a Python dictionary by its values?,full,400.19449999090284
-2,How can I order a Python dictionary by its values?,partial,277.99279999453574
-2,How do I check whether a JavaScript array contains a value?,partial,269.9692000169307
-2,How do I check whether a JavaScript array contains a value?,full,394.90750001277775
-2,How can I place a div in the horizontal center of a page?,full,383.99060000665486
-2,How can I place a div in the horizontal center of a page?,partial,249.41660009790212
-2,How do I read a large text file one line at a time in Python?,partial,246.70519994106144
-2,How do I read a large text file one line at a time in Python?,full,400.45249997638166
-2,How can I turn a date string into a Java date object?,full,399.76219995878637
-2,How can I turn a date string into a Java date object?,partial,261.30879996344447
-2,How do I combine two pandas tables using a column they share?,partial,277.08799997344613
-2,How do I combine two pandas tables using a column they share?,full,431.01930001284927
-2,How can I change the name of my current local Git branch?,full,389.41190007608384
-2,How can I change the name of my current local Git branch?,partial,269.14649992249906
-3,How can I keep only the unique items in a Python list?,full,378.38139990344644
-3,How can I keep only the unique items in a Python list?,partial,253.14980000257492
-3,How can I undo my last Git commit while keeping my edits?,partial,249.64239995460957
-3,How can I undo my last Git commit while keeping my edits?,full,398.15380005165935
-3,How do I find values that occur more than once in a SQL table?,full,391.5399999823421
-3,How do I find values that occur more than once in a SQL table?,partial,286.88879997935146
-3,How can I order a Python dictionary by its values?,partial,276.83680003974587
-3,How can I order a Python dictionary by its values?,full,411.42060002312064
-3,How do I check whether a JavaScript array contains a value?,full,413.43289997894317
-3,How do I check whether a JavaScript array contains a value?,partial,298.881100025028
-3,How can I place a div in the horizontal center of a page?,partial,280.68929992150515
-3,How can I place a div in the horizontal center of a page?,full,407.57239994127303
-3,How do I read a large text file one line at a time in Python?,full,426.2491000117734
-3,How do I read a large text file one line at a time in Python?,partial,271.8220999231562
-3,How can I turn a date string into a Java date object?,partial,260.8054999727756
-3,How can I turn a date string into a Java date object?,full,398.4552000183612
-3,How do I combine two pandas tables using a column they share?,full,371.35210004635155
-3,How do I combine two pandas tables using a column they share?,partial,260.83049993030727
-3,How can I change the name of my current local Git branch?,partial,261.07989996671677
-3,How can I change the name of my current local Git branch?,full,368.5426999581978
+1,How can I keep only the unique items in a Python list?,full,2464.937199954875
+1,How can I keep only the unique items in a Python list?,partial,2356.283299974166
+1,How can I undo my last Git commit while keeping my edits?,partial,3157.8931999392807
+1,How can I undo my last Git commit while keeping my edits?,full,3144.7306000627577
+1,How do I find values that occur more than once in a SQL table?,full,3605.1907000364736
+1,How do I find values that occur more than once in a SQL table?,partial,3125.3041999880224
+1,How can I order a Python dictionary by its values?,partial,2566.904900013469
+1,How can I order a Python dictionary by its values?,full,2749.6986999176443
+1,How do I check whether a JavaScript array contains a value?,full,2963.5608000680804
+1,How do I check whether a JavaScript array contains a value?,partial,2652.5115999393165
+1,How can I place a div in the horizontal center of a page?,partial,2603.507300023921
+1,How can I place a div in the horizontal center of a page?,full,3577.0084999967366
+1,How do I read a large text file one line at a time in Python?,full,3957.763399928808
+1,How do I read a large text file one line at a time in Python?,partial,3575.5926000420004
+1,How can I turn a date string into a Java date object?,partial,3461.9140999857336
+1,How can I turn a date string into a Java date object?,full,3402.1190999774262
+1,How do I combine two pandas tables using a column they share?,full,3521.8916999874637
+1,How do I combine two pandas tables using a column they share?,partial,3459.1613000957295
+1,How can I change the name of my current local Git branch?,partial,3331.416800036095
+1,How can I change the name of my current local Git branch?,full,3309.5392999239266
+2,How can I keep only the unique items in a Python list?,partial,3096.5976000297815
+2,How can I keep only the unique items in a Python list?,full,3349.2745000403374
+2,How can I undo my last Git commit while keeping my edits?,full,3514.3441000254825
+2,How can I undo my last Git commit while keeping my edits?,partial,3448.514199932106
+2,How do I find values that occur more than once in a SQL table?,partial,3321.7696000356227
+2,How do I find values that occur more than once in a SQL table?,full,3401.064799982123
+2,How can I order a Python dictionary by its values?,full,3429.930599988438
+2,How can I order a Python dictionary by its values?,partial,3499.444799963385
+2,How do I check whether a JavaScript array contains a value?,partial,3364.2515999963507
+2,How do I check whether a JavaScript array contains a value?,full,3369.1139000002295
+2,How can I place a div in the horizontal center of a page?,full,3586.2030999269336
+2,How can I place a div in the horizontal center of a page?,partial,3296.0920999757946
+2,How do I read a large text file one line at a time in Python?,partial,3473.907700041309
+2,How do I read a large text file one line at a time in Python?,full,3483.441499993205
+2,How can I turn a date string into a Java date object?,full,3248.5118000768125
+2,How can I turn a date string into a Java date object?,partial,3029.7263000393286
+2,How do I combine two pandas tables using a column they share?,partial,3330.6960000190884
+2,How do I combine two pandas tables using a column they share?,full,3383.569800062105
+2,How can I change the name of my current local Git branch?,full,3400.069799972698
+2,How can I change the name of my current local Git branch?,partial,3181.822800077498
+3,How can I keep only the unique items in a Python list?,full,3313.8401999603957
+3,How can I keep only the unique items in a Python list?,partial,3242.73960001301
+3,How can I undo my last Git commit while keeping my edits?,partial,3408.995300065726
+3,How can I undo my last Git commit while keeping my edits?,full,3787.2422999935225
+3,How do I find values that occur more than once in a SQL table?,full,3306.0670000268146
+3,How do I find values that occur more than once in a SQL table?,partial,3267.3190999776125
+3,How can I order a Python dictionary by its values?,partial,3825.0708000268787
+3,How can I order a Python dictionary by its values?,full,3606.9756998913363
+3,How do I check whether a JavaScript array contains a value?,full,3331.9546000566334
+3,How do I check whether a JavaScript array contains a value?,partial,2713.2853999501094
+3,How can I place a div in the horizontal center of a page?,partial,2474.2606999352574
+3,How can I place a div in the horizontal center of a page?,full,2834.4770000549033
+3,How do I read a large text file one line at a time in Python?,full,2696.174400043674
+3,How do I read a large text file one line at a time in Python?,partial,2465.2637999970466
+3,How can I turn a date string into a Java date object?,partial,2826.9010999938473
+3,How can I turn a date string into a Java date object?,full,2726.5764999901876
+3,How do I combine two pandas tables using a column they share?,full,3398.901700042188
+3,How do I combine two pandas tables using a column they share?,partial,3873.683199984953
+3,How can I change the name of my current local Git branch?,partial,3638.0323000485078
+3,How can I change the name of my current local Git branch?,full,4042.270499980077

@@ -1,31 +1,31 @@
 repetition,query,full,partial,speedup
-1,How can I change the name of my current local Git branch?,390.7207000302151,259.8529999377206,1.503622048326784
-1,How can I keep only the unique items in a Python list?,393.0338000645861,256.4509999938309,1.5325882920091587
-1,How can I order a Python dictionary by its values?,389.2756999703124,263.3443999802694,1.478200030072704
-1,How can I place a div in the horizontal center of a page?,394.47719999589026,276.933400076814,1.424447899337793
-1,How can I turn a date string into a Java date object?,402.74849999696016,272.9075000388548,1.475769262257796
-1,How can I undo my last Git commit while keeping my edits?,382.5230000074953,268.41849996708333,1.425099238891525
-1,How do I check whether a JavaScript array contains a value?,388.311899965629,290.2223999844864,1.3379804590768523
-1,How do I combine two pandas tables using a column they share?,418.9200000837445,279.75499990861863,1.4974531294188982
-1,How do I find values that occur more than once in a SQL table?,401.07140003237873,259.299400029704,1.5467502045374348
-1,How do I read a large text file one line at a time in Python?,400.2743000164628,270.9679000545293,1.4772019118718933
-2,How can I change the name of my current local Git branch?,389.41190007608384,269.14649992249906,1.446839918736507
-2,How can I keep only the unique items in a Python list?,418.3443000074476,270.3007999807596,1.5476990820494276
-2,How can I order a Python dictionary by its values?,400.19449999090284,277.99279999453574,1.4395858453843737
-2,How can I place a div in the horizontal center of a page?,383.99060000665486,249.41660009790212,1.5395551052172516
-2,How can I turn a date string into a Java date object?,399.76219995878637,261.30879996344447,1.5298459141625185
-2,How can I undo my last Git commit while keeping my edits?,415.502900024876,266.98179997038096,1.556296721615376
-2,How do I check whether a JavaScript array contains a value?,394.90750001277775,269.9692000169307,1.462787236425532
-2,How do I combine two pandas tables using a column they share?,431.01930001284927,277.08799997344613,1.555532177698618
-2,How do I find values that occur more than once in a SQL table?,385.90440002735704,284.1382999904454,1.3581569258362345
-2,How do I read a large text file one line at a time in Python?,400.45249997638166,246.70519994106144,1.6232025108187864
-3,How can I change the name of my current local Git branch?,368.5426999581978,261.07989996671677,1.4116088599895307
-3,How can I keep only the unique items in a Python list?,378.38139990344644,253.14980000257492,1.4946936552965782
-3,How can I order a Python dictionary by its values?,411.42060002312064,276.83680003974587,1.4861485176972584
-3,How can I place a div in the horizontal center of a page?,407.57239994127303,280.68929992150515,1.4520411004454064
-3,How can I turn a date string into a Java date object?,398.4552000183612,260.8054999727756,1.5277867992045961
-3,How can I undo my last Git commit while keeping my edits?,398.15380005165935,249.64239995460957,1.5948965405077518
-3,How do I check whether a JavaScript array contains a value?,413.43289997894317,298.881100025028,1.3832687980080465
-3,How do I combine two pandas tables using a column they share?,371.35210004635155,260.83049993030727,1.423729587397084
-3,How do I find values that occur more than once in a SQL table?,391.5399999823421,286.88879997935146,1.364779663794902
-3,How do I read a large text file one line at a time in Python?,426.2491000117734,271.8220999231562,1.5681178981851496
+1,How can I change the name of my current local Git branch?,3309.5392999239266,3331.416800036095,0.9934329741892605
+1,How can I keep only the unique items in a Python list?,2464.937199954875,2356.283299974166,1.0461124093108414
+1,How can I order a Python dictionary by its values?,2749.6986999176443,2566.904900013469,1.071211753853139
+1,How can I place a div in the horizontal center of a page?,3577.0084999967366,2603.507300023921,1.373919135914799
+1,How can I turn a date string into a Java date object?,3402.1190999774262,3461.9140999857336,0.9827277632311692
+1,How can I undo my last Git commit while keeping my edits?,3144.7306000627577,3157.8931999392807,0.9958318413438504
+1,How do I check whether a JavaScript array contains a value?,2963.5608000680804,2652.5115999393165,1.1172659151182902
+1,How do I combine two pandas tables using a column they share?,3521.8916999874637,3459.1613000957295,1.018134569177216
+1,How do I find values that occur more than once in a SQL table?,3605.1907000364736,3125.3041999880224,1.1535487329682308
+1,How do I read a large text file one line at a time in Python?,3957.763399928808,3575.5926000420004,1.1068832058446252
+2,How can I change the name of my current local Git branch?,3400.069799972698,3181.822800077498,1.0685918146949869
+2,How can I keep only the unique items in a Python list?,3349.2745000403374,3096.5976000297815,1.0815982354336662
+2,How can I order a Python dictionary by its values?,3429.930599988438,3499.444799963385,0.9801356489533214
+2,How can I place a div in the horizontal center of a page?,3586.2030999269336,3296.0920999757946,1.08801665461753
+2,How can I turn a date string into a Java date object?,3248.5118000768125,3029.7263000393286,1.0722129586539364
+2,How can I undo my last Git commit while keeping my edits?,3514.3441000254825,3448.514199932106,1.0190893516096504
+2,How do I check whether a JavaScript array contains a value?,3369.1139000002295,3364.2515999963507,1.0014452842955872
+2,How do I combine two pandas tables using a column they share?,3383.569800062105,3330.6960000190884,1.015874700075514
+2,How do I find values that occur more than once in a SQL table?,3401.064799982123,3321.7696000356227,1.0238713726399478
+2,How do I read a large text file one line at a time in Python?,3483.441499993205,3473.907700041309,1.0027444022049816
+3,How can I change the name of my current local Git branch?,4042.270499980077,3638.0323000485078,1.1111145164725942
+3,How can I keep only the unique items in a Python list?,3313.8401999603957,3242.73960001301,1.0219260898861877
+3,How can I order a Python dictionary by its values?,3606.9756998913363,3825.0708000268787,0.9429827285460939
+3,How can I place a div in the horizontal center of a page?,2834.4770000549033,2474.2606999352574,1.1455854268424792
+3,How can I turn a date string into a Java date object?,2726.5764999901876,2826.9010999938473,0.9645107499502271
+3,How can I undo my last Git commit while keeping my edits?,3787.2422999935225,3408.995300065726,1.1109555650958227
+3,How do I check whether a JavaScript array contains a value?,3331.9546000566334,2713.2853999501094,1.2280147897887557
+3,How do I combine two pandas tables using a column they share?,3398.901700042188,3873.683199984953,0.8774340916818885
+3,How do I find values that occur more than once in a SQL table?,3306.0670000268146,3267.3190999776125,1.011859233476604
+3,How do I read a large text file one line at a time in Python?,2696.174400043674,2465.2637999970466,1.093665675878948
