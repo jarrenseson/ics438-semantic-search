@@ -16,8 +16,8 @@ The dataset downloads through KaggleHub if `data/raw/Questions.csv` is missing. 
 ## Notebooks
 
 - [liveQuery.ipynb](notebooks/liveQuery.ipynb): interactive search.
-- [evaluation.ipynb](notebooks/evaluation.ipynb): evaluation and ranking benchmarks using float16 embeddings. Run cells in order.
-- [vectorizer.ipynb](notebooks/vectorizer.ipynb): generate embeddings and convert them to float16. Saved output from the earlier evaluation remains visible here.
+- [evaluation.ipynb](notebooks/evaluation.ipynb): run evaluation and ranking benchmarks with float16 embeddings.
+- [vectorizer.ipynb](notebooks/vectorizer.ipynb): generate and convert embeddings; retains saved evaluation output.
 
 ## Tests
 
