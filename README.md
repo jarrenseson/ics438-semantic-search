@@ -4,9 +4,9 @@ Find the ten most similar Stack Overflow questions using MPNet and cosine simila
 
 ## Setup
 
-1. Install dependencies: `python -m pip install -r requirements.txt`.
-2. Download `post_embeddings.float16` and `title_embeddings.float16.npy` from the [embedding release](https://github.com/jarrenseson/ics438-semantic-search/releases/tag/embedding).
-3. Put both files in `data/embeddings/`. Rename `post_embeddings.float16` to `post_embeddings.float16.npy`.
+1. Download **Source code (zip)**, `post_embeddings.float16.npy`, and `title_embeddings.float16.npy` from the [release](https://github.com/jarrenseson/ics438-semantic-search/releases/tag/embedding).
+2. Extract the source ZIP and put both embedding files in its `data/embeddings/` folder.
+3. From the project folder, install dependencies: `python -m pip install -r requirements.txt`.
 4. Open `notebooks/liveQuery.ipynb` and run its cells. Start the kernel in the project folder or a subfolder.
 
 Set `TITLE_WEIGHT` to `1` for titles, `0` for bodies, or a value between them for both.
